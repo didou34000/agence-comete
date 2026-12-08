@@ -32,6 +32,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             index = os.path.join(local, 'index.html')
             if os.path.exists(index):
                 return index
+            # Dossier sans index.html mais page du même nom (realisations/ et realisations.html) :
+            # Vercel sert la page, pas le dossier.
+            avec = local.rstrip('/\\') + '.html'
+            if os.path.exists(avec):
+                return avec
 
         # cleanUrls : on tente le .html quand l'URL n'a pas d'extension
         if not os.path.exists(local) and not os.path.splitext(chemin)[1]:

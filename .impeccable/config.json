@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.2, 1.6, 0.4, 1)",
+        "createdAt": "2026-12-08T16:27:04.948Z",
+        "reason": "Agent: coup de tampon « Bon pour accord » qui frappe le papier, le léger rebond est le sujet de l'animation (0,42 s, coupé en mouvement réduit)"
+      }
+    ]
+  }
+}

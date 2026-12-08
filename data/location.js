@@ -54,13 +54,13 @@ export const packs = [
 ];
 export const faqs = [
  ['Quel matériel vidéo peut-on louer à Montpellier ?', 'Une Insta360 X5 pour la vidéo 360°, des Ray-Ban Meta Gen 2 pour filmer en POV et un drone DJI Mini 2 SE pour les vues aériennes. Chaque demande fait l’objet d’une confirmation de disponibilité.'],
- ['Peut-on louer le matériel uniquement pour une demi-journée ?', 'Oui. Les trois appareils sont proposés à la demi-journée ou à la journée. Pour plusieurs jours, indiquez les dates dans votre message : nous vous préparons un tarif adapté. Les horaires sont fixés ensemble.'],
+ ['Peut-on louer le matériel uniquement pour une demi-journée ?', 'Oui. Les trois appareils sont proposés à la demi-journée ou à la journée. Pour plusieurs jours, indiquez les dates dans votre message : je vous prépare un tarif adapté. Les horaires sont fixés ensemble.'],
  ['Comment fonctionne la caution ?', `Un dépôt de garantie est demandé lors du retrait du matériel. Sauf incident, il n’est pas encaissé. Comptez ${products[0].deposit} € pour la X5, ${products[1].deposit} € pour les Ray-Ban Meta et ${products[2].deposit} € pour le DJI. Le mode de dépôt est précisé avant la location.`],
  ['Les accessoires sont-ils inclus ?', 'Chaque fiche distingue le matériel de base fourni des options. La disponibilité et le tarif des accessoires sont confirmés avant la réservation. Aucune option n’est ajoutée sans votre accord.'],
  ['Peut-on louer une Insta360 pour filmer une voiture ?', 'Oui, avec un support adapté. Demandez le pack voiture : X5 et support à ventouse, sous réserve de disponibilité. La fixation doit être sécurisée et utilisée conformément aux consignes du fabricant.'],
  ['Comment utiliser les Ray-Ban Meta pendant une location ?', 'Prévoyez un smartphone compatible, l’application Meta AI et un compte Meta. Associez les lunettes, puis transférez vos contenus avant de les rendre. Les lunettes sont réinitialisées entre deux locations.'],
- ['Faut-il une carte SD ?', 'La X5 et le DJI nécessitent une carte microSD compatible. Demandez-nous si une carte est disponible pour votre créneau. Les Ray-Ban Meta utilisent leur stockage interne.'],
+ ['Faut-il une carte SD ?', 'La X5 et le DJI nécessitent une carte microSD compatible. Demandez-moi si une carte est disponible pour votre créneau. Les Ray-Ban Meta utilisent leur stockage interne.'],
  ['Où récupérer le matériel ?', 'Le retrait se fait sur rendez-vous à Montpellier. L’adresse et le créneau vous sont communiqués lors de la confirmation. La location est proposée à Montpellier et aux alentours.'],
- ['Peut-on louer plusieurs appareils en même temps ?', 'Oui. Sélectionnez plusieurs appareils dans le formulaire ou demandez un pack. Nous vérifions leur disponibilité ensemble et vous communiquons le tarif.'],
+ ['Peut-on louer plusieurs appareils en même temps ?', 'Oui. Sélectionnez plusieurs appareils dans le formulaire ou demandez un pack. Je vérifie leur disponibilité ensemble et vous communique le tarif.'],
  ['Quelles règles faut-il respecter avec le drone ?', 'Le vol reste sous la responsabilité du télépilote. Vérifiez la réglementation et les restrictions locales avant chaque vol. Un drone de moins de 250 g ne peut pas voler partout. Consultez les informations officielles de la DGAC.']
 ];

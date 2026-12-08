@@ -1,13 +1,13 @@
 {
-  "name": "L'Agence du Sud · Agence web à Montpellier",
+  "name": "L'Agence du Sud · Sites vitrines à Montpellier",
   "short_name": "L'Agence du Sud",
-  "description": "Création de site internet à Montpellier : 4 pages à 599 €, maquette offerte avant tout paiement.",
+  "description": "Sites vitrines pour les artisans et les commerçants de Montpellier et alentours, à 599 €, écrits et montés par Dorian.",
   "lang": "fr-FR",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#FAF5EC",
-  "theme_color": "#FAF5EC",
+  "background_color": "#f6e78d",
+  "theme_color": "#173f2b",
   "icons": [
     { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }

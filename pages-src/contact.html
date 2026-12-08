@@ -1,0 +1,52 @@
+<!--page {
+  "sortie": "contact.html",
+  "chemin": "/contact",
+  "titre": "Contact : téléphone, WhatsApp ou rappel | L'Agence du Sud",
+  "description": "Pour parler de votre site : appelez le 07 67 37 70 14, écrivez sur WhatsApp ou laissez votre numéro, je vous rappelle moi-même.",
+  "nav": "contact",
+  "priorite": 0.7,
+  "fil": [["Accueil", "/"], ["Contact", ""]],
+  "tete": { "libelle": "Demande de rappel", "champs": [["Destinataire", "Dorian"], ["Délai", "je vous rappelle"]] }
+} -->
+    <section class="hero row" aria-labelledby="t-objet">
+      <span class="lbl">Objet</span>
+      <div>
+        <h1 id="t-objet">On en parle&nbsp;?</h1>
+        <p class="lede">Le plus simple, c'est de m'appeler. Sinon, laissez votre numéro&nbsp;: je vous rappelle moi-même, pour parler de votre métier et de ce que vous voulez montrer.</p>
+        <div class="hero-grid hero-grid--contact">
+          <ul class="ways">
+            <li><span class="lbl">Téléphone</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a><p>C'est moi qui décroche. Si je suis en rendez-vous, je rappelle.</p></li>
+            <li><span class="lbl">WhatsApp</span><a class="hand" href="{{WHATSAPP}}">Écrire sur WhatsApp</a><p>Pratique pour m'envoyer une photo, un lien, une question rapide.</p></li>
+            <li><span class="lbl">E-mail</span><a class="hand mail" href="mailto:{{EMAIL}}">bonjour@<wbr>lagencedusud.com</a></li>
+            <li><span class="lbl">Rendez-vous</span><a class="hand" href="https://cal.com/lagencedusud/appel-decouverte" rel="noopener">Choisir un créneau</a><p>Un appel ou une visio, au moment qui vous arrange. Pas de local à visiter&nbsp;: je travaille de chez moi, à Montferrier-sur-Lez. Autour de Montferrier, je peux passer vous voir.</p></li>
+          </ul>
+
+          <form class="accord-box" action="/api/contact" method="post" data-rappel>
+            <span class="stamp stamp-big" aria-hidden="true">Bon pour accord</span>
+            <span class="ttl">Demande de rappel</span>
+            <label class="line-in"><span class="lbl">Prénom</span><input name="prenom" autocomplete="given-name" placeholder="Votre prénom" maxlength="120"></label>
+            <label class="line-in"><span class="lbl">Téléphone</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 .. .. .. .." required maxlength="40"></label>
+            <label class="line-in"><span class="lbl">Métier et commune</span><input name="metier" placeholder="Garage à Saint-Gély-du-Fesc" maxlength="120"></label>
+            <label class="line-in opt-hide"><span class="lbl">E-mail <span class="opt-tag">(facultatif)</span></span><input name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" maxlength="160"></label>
+            <label class="line-in"><span class="lbl">Votre message <span class="opt-tag">(facultatif)</span></span><textarea name="message" rows="3" maxlength="5000" placeholder="Votre site actuel, vos idées, le meilleur moment pour vous appeler…"></textarea></label>
+            <div class="trap" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+            <p class="form-err" role="alert"></p>
+            <div class="btns"><button class="btn btn--ok" type="submit"><span class="box">{{CHECK}}</span>Bon pour accord&nbsp;: rappelez-moi</button></div>
+            <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même. Dorian</p>
+            <p class="small">Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite">Confidentialité</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="part row" aria-labelledby="t-faq">
+      <span class="lbl">Conditions</span>
+      <div>
+        <div class="intro"><h2 id="t-faq">Avant d'appeler</h2></div>
+        <div class="faq">
+          <details open><summary><span class="lbl">Art. 1</span>L'appel m'engage-t-il à quelque chose&nbsp;?</summary><p>Non. On parle de votre métier et de ce que vous attendez d'un site. Si on continue, je vous envoie un devis écrit, et rien ne commence sans votre accord.</p></details>
+          <details><summary><span class="lbl">Art. 2</span>Qu'est-ce que je dois préparer&nbsp;?</summary><p>Rien d'obligatoire. Si vous avez déjà un site, un logo, des photos de votre travail ou une fiche Google, gardez-les sous la main.</p></details>
+          <details><summary><span class="lbl">Art. 3</span>Je ne suis pas à Montpellier, c'est possible&nbsp;?</summary><p>Oui. Le premier contact se fait par téléphone ou en visio, et tout le reste peut se faire à distance. <a href="/zone-intervention">Voir la zone d'intervention</a>.</p></details>
+        </div>
+      </div>
+    </section>

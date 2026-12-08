@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- Cette visite-ci est une DÉMONSTRATION publique, liée depuis la page
-       pilier et déclarée au sitemap : elle est donc ouverte à l'indexation.
-       Les exports du studio arrivent en « noindex, nofollow » par défaut,
-       et c'est le bon réglage pour la visite d'un client : ne l'ouvrir que
-       pour ce qu'on assume de montrer publiquement. -->
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <!-- Visite de DÉMONSTRATION : marquée « Démo » à l'écran et exclue de l'index.
+       Elle reste accessible depuis la page /visite-virtuelle-360. -->
+  <meta name="robots" content="noindex, follow">
   <meta name="description" content="Vue à 360° d’un bassin bordé de palmiers. Démonstration de L'Agence du Sud.">
   <link rel="canonical" href="https://lagencedusud.com/visites/piscine">
   <meta property="og:type" content="website">
@@ -51,9 +48,10 @@
     <span id="scene-title"></span>
     <!-- Une visite se partage par mail ou par SMS, souvent sans le site autour :
          c'est parfois le seul endroit où le visiteur apprend qui l'a réalisée. -->
-    <a id="marque" href="/visite-virtuelle-360#contact" target="_top">
+    <span id="demo" class="demo-badge">Démo</span>
+    <a id="marque" href="/visite-virtuelle-360" target="_top">
       <span class="pastille" aria-hidden="true"></span>
-      <span class="libelle">Visite réalisée par</span> L’Agence du Sud
+      <span class="libelle">Démonstration ·</span> L’Agence du Sud
     </a>
   </header>
 
@@ -75,6 +73,5 @@
   <script src="/visites/_lecteur/vendor/pannellum.js"></script>
   <script src="/visites/_lecteur/viewer.js"></script>
   <script src="/visites/_lecteur/app.js"></script>
-<script src="/consentement.js" defer></script>
 </body>
 </html>

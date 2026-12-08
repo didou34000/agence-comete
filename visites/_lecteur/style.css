@@ -84,6 +84,13 @@ html, body {
   font-size: 12.5px; font-weight: 500; letter-spacing: 0.01em;
   white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease;
 }
+/* Bandeau DÉMO : ces visites servent d'exemple, ce ne sont pas des travaux de clients. */
+.demo-badge {
+  pointer-events: none; align-self: center;
+  padding: 4px 9px 3px; border: 2px solid #f2c6d1; color: #f2c6d1;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  transform: rotate(-4deg); text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
 #marque:hover { background: rgba(250,245,236,0.20); border-color: rgba(250,245,236,0.55); }
 #marque .pastille { width: 7px; height: 7px; border-radius: 50%; background: var(--soleil); flex: none; }
 @media (max-width: 560px) { #marque span.libelle { display: none; } #marque { padding: 7px 11px; } }

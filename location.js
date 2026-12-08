@@ -11,15 +11,6 @@ if (productSection) {
   productSection.addEventListener('change', update);
   update();
 }
-const visual = document.querySelector('[data-parallax]');
-if (visual && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-  visual.addEventListener('pointermove', event => {
-    const rect = visual.getBoundingClientRect();
-    visual.style.setProperty('--parallax-x', `${((event.clientX - rect.left) / rect.width - .5) * 10}px`);
-    visual.style.setProperty('--parallax-y', `${((event.clientY - rect.top) / rect.height - .5) * 8}px`);
-  });
-  visual.addEventListener('pointerleave', () => { visual.style.setProperty('--parallax-x', '0px'); visual.style.setProperty('--parallax-y', '0px'); });
-}
 const form = document.querySelector('#formLocation');
 if (form) {
   const status = form.querySelector('.loc-form-status');
@@ -81,13 +72,13 @@ if (form) {
     try {
       const response = await fetch(form.action, {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
       const result = await response.json();
-      if (!response.ok || result.ok !== true) throw new Error(result.erreur || 'L’envoi n’a pas abouti. Écrivez à contact@southconciergerie.fr.');
+      if (!response.ok || result.ok !== true) throw new Error(result.erreur || 'L’envoi n’a pas abouti. Appelez le 07 67 37 70 14.');
       form.setAttribute('data-sent','');
       form.querySelector('.loc-success').hidden = false;
       status.textContent = '';
       form.querySelector('.loc-success').focus();
     } catch (error) {
-      status.textContent = error.name === 'TimeoutError' ? 'L’envoi prend plus de temps que prévu. Contactez-nous à contact@southconciergerie.fr avant de renouveler votre demande.' : error.message === 'Failed to fetch' ? 'Connexion interrompue. Vérifiez votre connexion ou écrivez à contact@southconciergerie.fr. Vos informations sont conservées.' : error.message;
+      status.textContent = error.name === 'TimeoutError' ? 'L’envoi prend plus de temps que prévu. Appelez le 07 67 37 70 14 avant de renouveler votre demande.' : error.message === 'Failed to fetch' ? 'Connexion interrompue. Vérifiez votre connexion ou appelez le 07 67 37 70 14. Vos informations sont conservées.' : error.message;
       status.focus();
     } finally {
       sending = false;

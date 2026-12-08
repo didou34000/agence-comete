@@ -151,11 +151,13 @@ function gabarit(contenu) {
 
 function messages(d) {
   const lignes = [
-    ['Nom', d.nom],
-    ['Email', d.email],
+    ['Nom', d.nom || 'non renseigné'],
+    ['Email', d.email || 'non renseigné'],
     ['Téléphone', d.tel || 'non renseigné'],
     ['Besoin', d.besoin || 'non précisé'],
+    ['Page', d.page || 'non précisée'],
   ];
+  const rappel = d.type === 'rappel' || !d.email;
   const tableau = lignes
     .map(([k, v]) => `<tr>`
       + `<td style="padding:5px 16px 5px 0;color:${GRIS};white-space:nowrap;">${k}</td>`
@@ -168,15 +170,20 @@ function messages(d) {
     : `<p style="margin:22px 0 0;color:${GRIS};">Aucun message&nbsp;: à rappeler.</p>`;
 
   const pourMoi = {
-    sujet: `Demande de maquette · ${propre(d.nom, 60)}`,
+    sujet: rappel
+      ? `Rappel demandé · ${propre(d.tel, 30) || 'sans numéro'}${d.nom ? ' · ' + propre(d.nom, 60) : ''}`
+      : `Demande de contact · ${propre(d.nom, 60)}`,
     html: gabarit(
       `<p style="margin:0 0 4px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:${SOLEIL};font-weight:700;">Nouvelle demande</p>`
       + `<p style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;color:${ENCRE};">`
-      + `${echapper(propre(d.nom, 60))} vous a écrit depuis le site.</p>`
+      + (rappel
+        ? `${echapper(propre(d.nom, 60) || 'Quelqu’un')} demande à être rappelé.</p>`
+        : `${echapper(propre(d.nom, 60))} vous a écrit depuis le site.</p>`)
       + `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;">${tableau}</table>`
       + projet
       + `<p style="margin:24px 0 0;font-size:13px;color:${GRIS};">`
-      + `Répondez directement à ce message, il part vers l’adresse du visiteur.</p>`),
+      + (d.email ? `Répondez directement à ce message, il part vers l’adresse du visiteur.</p>`
+                 : `Pas d’adresse e-mail : rappelez au numéro indiqué.</p>`)),
     texte: lignes.map(([k, v]) => `${k} : ${v}`).join('\n')
          + '\n\n' + (d.message || '(aucun message)')
          + '\n\nRepondez directement a ce message.',
@@ -231,7 +238,7 @@ async function parResend(d) {
   const r1 = await envoyer({
     from: process.env.RESEND_FROM || EXPEDITEUR,
     to: [DESTINATAIRE],
-    reply_to: d.email,
+    reply_to: d.email || DESTINATAIRE,
     subject: pourMoi.sujet,
     html: pourMoi.html,
     text: pourMoi.texte,
@@ -239,7 +246,9 @@ async function parResend(d) {
   if (!r1.ok) throw new Error(`resend notification ${r1.status}: ${(await r1.text()).slice(0, 200)}`);
 
   // L'accusé part après la notification : si c'est lui qui échoue, la
-  // demande est déjà arrivée et rien n'est perdu.
+  // demande est déjà arrivée et rien n'est perdu. Sans adresse (demande de
+  // rappel par téléphone), il n'y a personne à qui l'envoyer.
+  if (!d.email) return { transport: 'resend', accuse: false };
   const r2 = await envoyer({
     from: process.env.RESEND_FROM || EXPEDITEUR,
     to: [d.email],
@@ -267,9 +276,10 @@ async function parSmtp(d) {
   const de = `L'Agence du Sud <${expediteur}>`;
 
   await transport.sendMail({
-    from: de, to: DESTINATAIRE, replyTo: d.email,
+    from: de, to: DESTINATAIRE, replyTo: d.email || DESTINATAIRE,
     subject: pourMoi.sujet, html: pourMoi.html, text: pourMoi.texte,
   });
+  if (!d.email) return { transport: 'smtp', accuse: false };
   let accuse = true;
   try {
     await transport.sendMail({
@@ -327,16 +337,23 @@ export default async function handler(req, res) {
   if (propre(d._gotcha)) return res.status(200).json({ ok: true });
 
   const donnees = {
-    nom: propre(d.nom, 120),
+    nom: propre(d.nom || d.prenom, 120),
     email: propre(d.email, 160),
     tel: propre(d.tel, 40),
-    besoin: propre(d.besoin, 120),
+    besoin: propre(d.besoin || d.metier, 120),
     message: String(d.message == null ? '' : d.message).slice(0, 5000),
+    page: propre(d.page, 120),
+    type: propre(d.type, 20),
   };
 
-  if (!donnees.nom) return res.status(400).json({ ok: false, erreur: 'Il manque votre nom.' });
-  if (!emailValide(donnees.email)) {
-    return res.status(400).json({ ok: false, erreur: 'Cette adresse email ne semble pas valide.' });
+  // Une demande de rappel n'a qu'un numéro : il suffit. Sinon, il faut une
+  // adresse valide pour pouvoir répondre.
+  const telOk = donnees.tel.replace(/\D/g, '').length >= 10;
+  if (donnees.email && !emailValide(donnees.email)) {
+    return res.status(400).json({ ok: false, erreur: 'Cette adresse e-mail ne semble pas valide.' });
+  }
+  if (!telOk && !donnees.email) {
+    return res.status(400).json({ ok: false, erreur: 'Il manque un numéro de téléphone complet (10 chiffres) pour vous rappeler.' });
   }
 
   // Sans JavaScript, le navigateur poste le formulaire lui-même et attend
@@ -358,7 +375,7 @@ export default async function handler(req, res) {
       return res.status(502).end(
         `<!doctype html><meta charset="utf-8"><title>Envoi impossible</title>`
         + `<p style="font:16px/1.6 system-ui;max-width:34rem;margin:3rem auto;padding:0 1rem">${erreur} `
-        + `<a href="/#contact">Revenir au formulaire</a></p>`);
+        + `<a href="/contact">Revenir au formulaire</a></p>`);
     }
     return res.status(502).json({ ok: false, erreur });
   }
