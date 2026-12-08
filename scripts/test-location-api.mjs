@@ -17,14 +17,14 @@ const transportOriginal=nodemailer.createTransport;
 try {
  process.env.RESEND_API_KEY='test-only-not-a-key';process.env.RESEND_FROM='L’Agence du Sud <sender@example.com>';
  const calls=[];globalThis.fetch=async(url,options)=>{calls.push({url,...JSON.parse(options.body)});return {ok:true};};
- await sendRental(valid);assert.equal(calls.length,1);assert.deepEqual(calls[0].to,['contact@southconciergerie.fr']);assert.equal(calls[0].reply_to,input.email);assert.equal(calls[0].from,process.env.RESEND_FROM);
+ await sendRental(valid);assert.equal(calls.length,1);assert.deepEqual(calls[0].to,['bonjour@lagencedusud.com']);assert.equal(calls[0].reply_to,input.email);assert.equal(calls[0].from,process.env.RESEND_FROM);
  globalThis.fetch=async()=>({ok:false,status:500});await assert.rejects(()=>sendRental(valid));
  delete process.env.RESEND_API_KEY;process.env.SMTP_PASS='test-only';process.env.SMTP_HOST='smtp-relay.brevo.com';process.env.SMTP_USER='login@example.com';process.env.MAIL_FROM='bonjour@lagencedusud.com';
  let options,mail,closed=false;
- nodemailer.createTransport=o=>{options=o;return {sendMail:async m=>{mail=m;return {accepted:['contact@southconciergerie.fr']}},close:()=>{closed=true}}};
- await sendRental(valid);assert.equal(options.port,587);assert.equal(options.requireTLS,true);assert.equal(mail.to,'contact@southconciergerie.fr');assert.equal(mail.replyTo,input.email);assert.equal(mail.from,"L'Agence du Sud <bonjour@lagencedusud.com>");assert(closed);
+ nodemailer.createTransport=o=>{options=o;return {sendMail:async m=>{mail=m;return {accepted:['bonjour@lagencedusud.com']}},close:()=>{closed=true}}};
+ await sendRental(valid);assert.equal(options.port,587);assert.equal(options.requireTLS,true);assert.equal(mail.to,'bonjour@lagencedusud.com');assert.equal(mail.replyTo,input.email);assert.equal(mail.from,"L'Agence du Sud <bonjour@lagencedusud.com>");assert(closed);
  const response=()=>({code:0,headers:{},setHeader(k,v){this.headers[k]=v},status(c){this.code=c;return this},json(b){this.body=b;return this},end(b){this.body=b;return this}});
- let res=response();await handler({method:'POST',headers:{accept:'application/json',origin:'https://lagencedusud.com'},body:{...input,to:'attacker@example.com'}},res);assert.equal(res.code,200);assert.equal(mail.to,'contact@southconciergerie.fr');
+ let res=response();await handler({method:'POST',headers:{accept:'application/json',origin:'https://lagencedusud.com'},body:{...input,to:'attacker@example.com'}},res);assert.equal(res.code,200);assert.equal(mail.to,'bonjour@lagencedusud.com');
  res=response();await handler({method:'POST',headers:{accept:'text/html','content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({...input,materiel:'insta360-x5',accessoires:'ventouse'}).toString()},res);assert.equal(res.code,303);assert.equal(res.headers.Location,'/merci-location');
  res=response();await handler({method:'POST',headers:{accept:'application/json',origin:'https://evil.example'},body:input},res);assert.equal(res.code,403);
  res=response();await handler({method:'POST',headers:{accept:'application/json'},body:{...input,date:'2027-02-30'}},res);assert.equal(res.code,400);

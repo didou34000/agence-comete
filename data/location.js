@@ -1,6 +1,6 @@
 // Catalogue unique : données utilisées par les pages, le formulaire et l’API.
 // Accessoires : enabled=false masque l’option ; price=null affiche « sur demande ».
-export const rentalContact = { email: 'contact@southconciergerie.fr', phone: '07 67 37 70 14', phoneHref: '+33767377014' };
+export const rentalContact = { email: 'bonjour@lagencedusud.com', phone: '07 67 37 70 14', phoneHref: '+33767377014' };
 export const durations = { 'demi-journee': 'Demi-journée', journee: 'Journée', plusieurs: 'Plusieurs jours' };
 const accessory = (id, name) => ({ id, name, enabled: true, price: null, availability: 'sur-demande' });
 export const products = [

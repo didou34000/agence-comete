@@ -432,6 +432,8 @@ p { margin: 0; text-wrap: pretty; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.96rem; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; border: 1.5px solid var(--print); }
 .prose th { background: var(--print); color: var(--canary); font: 600 0.72rem/1.25 var(--sans); font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.09em; }
+.prose .formulaire { display: grid; gap: 0.6rem; padding: 1rem 1.2rem; border: 1.5px dashed var(--print); font-size: 0.96rem; }
+.prose mark { background: none; color: var(--carbon); border-bottom: 2px dashed var(--carbon); padding: 0 0.15em; }
 .maj { font: 400 1.2rem/1.2 var(--hand); color: var(--carbon); }
 
 /* Deux colonnes génériques */
