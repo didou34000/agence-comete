@@ -4,117 +4,103 @@
   "titre": "Réseaux sociaux pour artisans et commerces à Montpellier",
   "description": "Ligne éditoriale, calendrier, contenus et publicité locale pour les artisans et commerces de Montpellier. Sur devis, au mois, sans engagement de durée.",
   "priorite": 0.4,
-  "fil": [["Accueil", "/"], ["Réseaux sociaux", ""]],
-  "tete": { "libelle": "Devis détaillé", "champs": [["Prestation", "réseaux sociaux"], ["Tarif", "sur devis, au mois"]] },
+  "fil": [
+    [
+      "Accueil",
+      "/"
+    ],
+    [
+      "Réseaux sociaux",
+      ""
+    ]
+  ],
   "schema": [
     {
       "@type": "Service",
       "@id": "https://lagencedusud.com/services/reseaux-sociaux#service",
       "name": "Gestion des réseaux sociaux",
       "serviceType": "Gestion des réseaux sociaux",
-      "provider": { "@id": "https://lagencedusud.com/#entreprise" },
-      "areaServed": [{ "@type": "City", "name": "Montpellier" }, { "@type": "AdministrativeArea", "name": "Hérault" }],
+      "provider": {
+        "@id": "https://lagencedusud.com/#entreprise"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Montpellier"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hérault"
+        }
+      ],
       "url": "https://lagencedusud.com/services/reseaux-sociaux"
     }
-  ]
+  ],
+  "style": "vitrine"
 } -->
-    <section class="hero row" aria-labelledby="t-objet">
-      <span class="lbl">Objet</span>
-      <div>
-        <h1 id="t-objet">Réseaux sociaux, sans y passer vos soirées</h1>
-        <p class="lede">Le but n'est pas de publier tous les jours. C'est de publier ce qu'il faut, à un rythme que vous pouvez tenir douze mois de suite.</p>
-        <div class="hero-grid">
-          <div>
-            <table class="dtable">
-              <caption class="sr-only">Ce que comprend l'accompagnement sur les réseaux sociaux</caption>
-              <thead><tr><th scope="col">Désignation</th><th scope="col" class="r">Montant</th></tr></thead>
-              <tbody>
-                <tr><td>Audit et cadrage&nbsp;: où vous en êtes, et sur quel réseau sont vraiment vos clients</td><td class="r"><span class="hand write" style="--w:.9s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Ligne éditoriale&nbsp;: trois à cinq types de publications récurrents</td><td class="r"><span class="hand write" style="--w:1.05s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Calendrier mensuel, validé par vous en une fois</td><td class="r"><span class="hand write" style="--w:1.2s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Création des contenus&nbsp;: visuels, carrousels, vidéos courtes, légendes</td><td class="r"><span class="hand write" style="--w:1.35s;--d:.3s">selon formule</span></td></tr>
-                <tr><td>Publicité locale ciblée, avec le budget que vous fixez</td><td class="r"><span class="hand write" style="--w:1.5s;--d:.3s">si utile</span></td></tr>
-                <tr><td>Point mensuel&nbsp;: ce qui a marché, ce qu'on arrête</td><td class="r"><span class="hand write" style="--w:1.65s;--d:.3s">inclus</span></td></tr>
-              </tbody>
-            </table>
-            <div class="dtotal">
-              <span class="lbl">TVA non applicable, art. 293&nbsp;B du CGI<br>Par mois</span>
-              <span class="tot"><span class="write" style="--w:1.9s;--d:.4s">sur devis</span><svg class="draw" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path style="--w:2.25s" d="M26 46C12 26 64 9 114 10s78 12 72 30-58 25-104 23S4 52 16 31C24 18 50 11 76 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-            </div>
-            <p class="small">Sans engagement de durée. Le devis précise le nombre de publications, qui photographie, qui écrit, qui publie, et ce qui se passe si vous voulez arrêter.</p>
-          </div>
-          <form class="accord-box" action="/api/contact" method="post" data-rappel>
-            <span class="ttl">Bon pour accord</span>
-            <p class="small">Laissez votre numéro&nbsp;: on regarde votre compte ensemble, et je vous dis franchement ce qui marche déjà.</p>
-            <label class="line-in"><span class="lbl">Votre téléphone</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="06 .. .. .. .." required maxlength="40"></label>
-            <input type="hidden" name="besoin" value="Réseaux sociaux">
-            <div class="trap" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-            <p class="form-err" role="alert"></p>
-            <div class="btns"><button class="btn btn--ok" type="submit"><span class="box">{{CHECK}}</span>Rappelez-moi</button></div>
-            <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même.</p>
-            <p class="or"><span>ou appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          </form>
-        </div>
-      </div>
-    </section>
+<section class="tete simple" aria-labelledby="t-h1">
+  <h1 id="t-h1">Réseaux sociaux, sans y passer vos soirées.</h1>
+  <p class="sous">Le but n'est pas de publier tous les jours. C'est de publier ce qu'il faut, à un rythme que vous pouvez tenir douze mois de suite.</p>
+  <div class="actions"><a class="btn" href="#contact">En parler</a><a class="lien" href="#formules">Deux façons de travailler</a></div>
+</section>
 
-    <section class="part row" aria-labelledby="t-pourquoi">
-      <span class="lbl">Constat</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-pourquoi">Pourquoi tant de comptes s'arrêtent au bout de six semaines</h2>
-        </div>
-        <div class="stack">
-          <p>Parce qu'on a promis trois publications par semaine à quelqu'un qui travaille déjà cinquante heures. Le rythme tient un mois, puis le compte s'arrête. Et un compte abandonné fait plus de mal qu'aucun compte&nbsp;: le client qui vérifie voit une dernière publication vieille de huit mois.</p>
-          <p>Je commence donc par la question inverse&nbsp;: combien de temps pouvez-vous vraiment y consacrer chaque semaine&nbsp;? La stratégie se construit autour de cette réponse.</p>
-        </div>
-      </div>
-    </section>
+<section class="bloc" aria-labelledby="t-compris">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-compris">Ce que comprend l'accompagnement.</h2><p>Sans engagement de durée. Le devis précise le nombre de publications, qui photographie, qui écrit, qui publie, et ce qui se passe si vous voulez arrêter.</p></div>
+    <dl class="lignes">
+      <div><dt>Audit et cadrage</dt><dd>Où vous en êtes, et sur quel réseau sont vraiment vos clients.</dd><dd class="val">inclus</dd></div>
+      <div><dt>Ligne éditoriale</dt><dd>Trois à cinq types de publications récurrents.</dd><dd class="val">inclus</dd></div>
+      <div><dt>Calendrier mensuel</dt><dd>Validé par vous en une fois.</dd><dd class="val">inclus</dd></div>
+      <div><dt>Création des contenus</dt><dd>Visuels, carrousels, vidéos courtes, légendes.</dd><dd class="val attente">selon formule</dd></div>
+      <div><dt>Publicité locale ciblée</dt><dd>Avec le budget que vous fixez.</dd><dd class="val attente">si utile</dd></div>
+      <div><dt>Point mensuel</dt><dd>Ce qui a marché, ce qu'on arrête.</dd><dd class="val">inclus</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-formules">
-      <span class="lbl">Formules</span>
-      <div>
-        <div class="intro"><h2 id="t-formules">Deux façons de travailler</h2></div>
-        <div class="pay">
-          <div class="opt">
-            <div class="opt-head"><span class="box"></span>Je vous accompagne</div>
-            <p>Je pose la stratégie, la ligne éditoriale et les gabarits, puis je vous forme à vous en servir. Vous publiez vous-même. C'est la formule la plus économique, et souvent la plus durable&nbsp;: personne ne raconte votre métier mieux que vous.</p>
-          </div>
-          <div class="opt">
-            <div class="opt-head"><span class="box"></span>Je m'en occupe</div>
-            <p>Je prends en main la production et la publication, avec une validation chaque mois. Vous m'envoyez la matière brute, photos de chantier, avant-après, coulisses, et j'en fais des publications.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="tuile noir" aria-labelledby="t-pourquoi">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-pourquoi">Pourquoi tant de comptes s'arrêtent au bout de six semaines.</h2>
+      <p>Parce qu'on a promis trois publications par semaine à quelqu'un qui travaille déjà cinquante heures. Le rythme tient un mois, puis le compte s'arrête. Et un compte abandonné fait plus de mal qu'aucun compte&nbsp;: le client qui vérifie voit une dernière publication vieille de huit mois.</p>
+      <p>Je commence donc par la question inverse&nbsp;: combien de temps pouvez-vous vraiment y consacrer chaque semaine&nbsp;? La stratégie se construit autour de cette réponse.</p>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-promesse">
-      <span class="lbl">Engagement</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-promesse">Ce que je ne promets pas</h2>
-          <p>Ni un nombre d'abonnés, ni une vidéo qui fait le tour d'internet. Ces chiffres se fabriquent et ne remplissent pas un carnet de commandes. Ce que je suis à la place&nbsp;:</p>
-        </div>
-        <ul class="ticks ticks--one">
-          <li>Les messages reçus</li>
-          <li>Les appels</li>
-          <li>Les demandes de devis</li>
-          <li>Les visites vers votre site</li>
-        </ul>
-      </div>
-    </section>
+<section class="bloc" id="formules" aria-labelledby="t-formules">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-formules">Deux façons de travailler.</h2></div>
+    <div class="formules">
+      <div class="formule"><h3>Je vous accompagne</h3><p>Je pose la stratégie, la ligne éditoriale et les gabarits, puis je vous forme à vous en servir. Vous publiez vous-même. C'est la formule la plus économique, et souvent la plus durable&nbsp;: personne ne raconte votre métier mieux que vous.</p></div>
+      <div class="formule"><h3>Je m'en occupe</h3><p>Je prends en main la production et la publication, avec une validation chaque mois. Vous m'envoyez la matière brute, photos de chantier, avant-après, coulisses, et j'en fais des publications.</p></div>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-suite">
-      <span class="lbl">Aussi</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-suite">Vous filmez vous-même&nbsp;?</h2>
-          <p>Pour vos Reels, TikTok ou coulisses de chantier, je loue des <a class="more" href="/location-ray-ban-meta-montpellier">lunettes Ray-Ban Meta</a> qui filment en vue subjective, et une <a class="more" href="/location-insta360-x5-montpellier">caméra 360° Insta360 X5</a>.</p>
-          <p><a class="more" href="/services/identite-visuelle">L'identité visuelle</a> · <a class="more" href="/creation-site-internet">Le site vitrine à 599&nbsp;€</a></p>
-        </div>
-        <div class="stack">
-          <p class="or"><span>Pour en parler, appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          <p><a class="btn btn--ok" href="/contact"><span class="box">{{CHECK}}</span>Demander à être rappelé</a></p>
-        </div>
-      </div>
-    </section>
+<section class="bloc gris" aria-labelledby="t-promesse">
+  <div class="wrap cote">
+    <div>
+      <h2 id="t-promesse">Ce que je ne promets pas.</h2>
+      <p>Ni un nombre d'abonnés, ni une vidéo qui fait le tour d'internet. Ces chiffres se fabriquent et ne remplissent pas un carnet de commandes. Ce que je suis à la place&nbsp;:</p>
+    </div>
+    <ul class="coches">
+      <li>Les messages reçus</li>
+      <li>Les appels</li>
+      <li>Les demandes de devis</li>
+      <li>Les visites vers votre site</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-suite">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-suite">Vous filmez vous-même&nbsp;?</h2><p>Pour vos Reels, TikTok ou coulisses de chantier, je loue du matériel qui filme pour vous.</p></div>
+    <div class="cartes">
+      <a class="carte" href="/location-ray-ban-meta-montpellier"><h3>Lunettes Ray-Ban Meta</h3><p>Elles filment en vue subjective.</p></a>
+      <a class="carte" href="/location-insta360-x5-montpellier"><h3>Caméra 360° Insta360 X5</h3><p>Tout autour de vous, d'un coup.</p></a>
+      <a class="carte" href="/services/identite-visuelle"><h3>Identité visuelle</h3><p>Logo, couleurs, charte.</p></a>
+    </div>
+  </div>
+</section>
+
+{{RAPPEL titre="Regardons votre compte ensemble." texte="Laissez votre numéro&nbsp;: je vous dis franchement ce qui marche déjà." besoin="Réseaux sociaux" metier="Institut à Castelnau" classe="gris"}}

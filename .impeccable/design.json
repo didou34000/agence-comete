@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T18:00:00.000Z",
+  "title": "Design System: L'Agence du Sud",
+  "extensions": {
+    "colorMeta": {
+      "action-blue": { "role": "primary", "displayName": "Bleu d'action", "canonical": "#0066cc", "tonalRamp": ["#001a33", "#003366", "#004d99", "#0066cc", "#2985e0", "#66a8ec", "#a8cdf5", "#e3f0fd"] },
+      "action-blue-hover": { "role": "primary", "displayName": "Bleu d'action appuyé", "canonical": "#0058b0", "tonalRamp": ["#00162c", "#002c58", "#004284", "#0058b0", "#2a7acc", "#669fdf", "#a6c8ef", "#e1eefb"] },
+      "action-blue-night": { "role": "primary", "displayName": "Bleu nuit", "canonical": "#2997ff", "tonalRamp": ["#04213d", "#0a427a", "#1063b8", "#2997ff", "#55adff", "#82c3ff", "#b4dbff", "#e6f3ff"] },
+      "ink": { "role": "neutral", "displayName": "Encre", "canonical": "#1d1d1f", "tonalRamp": ["#0d0d0e", "#1d1d1f", "#2c2c2e", "#3a3a3c", "#545458", "#6e6e73", "#a1a1a6", "#e8e8ed"] },
+      "ink-soft": { "role": "neutral", "displayName": "Encre douce", "canonical": "#3a3a3c", "tonalRamp": ["#0d0d0e", "#1d1d1f", "#2c2c2e", "#3a3a3c", "#545458", "#6e6e73", "#a1a1a6", "#e8e8ed"] },
+      "grey": { "role": "neutral", "displayName": "Gris", "canonical": "#6e6e73", "tonalRamp": ["#1d1d1f", "#3a3a3c", "#545458", "#6e6e73", "#86868b", "#a1a1a6", "#d2d2d7", "#f5f5f7"] },
+      "grey-light": { "role": "neutral", "displayName": "Gris clair", "canonical": "#a1a1a6", "tonalRamp": ["#1d1d1f", "#3a3a3c", "#6e6e73", "#86868b", "#a1a1a6", "#c7c7cc", "#d2d2d7", "#f5f5f7"] },
+      "hairline": { "role": "neutral", "displayName": "Trait", "canonical": "#d2d2d7", "tonalRamp": ["#3a3a3c", "#6e6e73", "#a1a1a6", "#c7c7cc", "#d2d2d7", "#dcdce1", "#e8e8ed", "#f5f5f7"] },
+      "control-grey": { "role": "neutral", "displayName": "Gris commande", "canonical": "#e8e8ed", "tonalRamp": ["#6e6e73", "#a1a1a6", "#c7c7cc", "#d2d2d7", "#dcdce1", "#e8e8ed", "#f5f5f7", "#ffffff"] },
+      "canvas-white": { "role": "neutral", "displayName": "Blanc", "canonical": "#ffffff", "tonalRamp": ["#6e6e73", "#a1a1a6", "#c7c7cc", "#d2d2d7", "#e8e8ed", "#f5f5f7", "#fafafc", "#ffffff"] },
+      "canvas-grey": { "role": "neutral", "displayName": "Gris vitrine", "canonical": "#f5f5f7", "tonalRamp": ["#6e6e73", "#a1a1a6", "#c7c7cc", "#d2d2d7", "#e8e8ed", "#f5f5f7", "#fafafc", "#ffffff"] },
+      "stage-black": { "role": "neutral", "displayName": "Noir scène", "canonical": "#000000", "tonalRamp": ["#000000", "#0b0b0c", "#1d1d1f", "#2c2c2e", "#333336", "#3a3a3c", "#6e6e73", "#a1a1a6"] },
+      "error-red": { "role": "tertiary", "displayName": "Rouge erreur", "canonical": "#c4001a", "tonalRamp": ["#330007", "#66000e", "#990014", "#c4001a", "#e03348", "#ec7381", "#f5b3bb", "#fde8eb"] },
+      "success-green": { "role": "tertiary", "displayName": "Vert envoyé", "canonical": "#1a7f37", "tonalRamp": ["#06200e", "#0d401c", "#13602a", "#1a7f37", "#3f9c5a", "#74bc88", "#b0dbbb", "#eaf4ea"] },
+      "space-black": { "role": "secondary", "displayName": "Noir sidéral (MacBook)", "canonical": "#050505", "tonalRamp": ["#050505", "#0b0b0c", "#121213", "#1a1a1c", "#2a2a2c", "#3d3d40", "#6b6b70", "#7a7a7f"] },
+      "cosmic-orange": { "role": "secondary", "displayName": "Orange cosmique (iPhone)", "canonical": "#c8642b", "tonalRamp": ["#3a1a06", "#7a3910", "#8f4214", "#a94d19", "#c8642b", "#d77c43", "#e8955c", "#f0a06a"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titre du héros de l'accueil (13 caractères de large au plus) ; en-têtes intérieurs en clamp(2.4rem, 5.4vw, 4.6rem)." },
+      "price": { "displayName": "Prix", "purpose": "« 599 € » dans la bande noire, chiffres tabulaires." },
+      "headline": { "displayName": "Headline", "purpose": "Titres de blocs et de tuiles." },
+      "title": { "displayName": "Title", "purpose": "Titres de cartes, questions de FAQ, nom de la démo." },
+      "lead": { "displayName": "Lead", "purpose": "Sous-titres et chapeaux en gris, 36 à 40 caractères de large." },
+      "body": { "displayName": "Body", "purpose": "Texte courant, 16px sous 600px ; 19px dans les articles de réalisation." },
+      "label": { "displayName": "Label", "purpose": "Liens de la barre du haut, en-têtes de tableau, libellés de champs, notes." }
+    },
+    "shadows": [
+      { "name": "ombre-appareil", "value": "0 30px 60px -24px rgba(0,0,0,.35), 0 12px 24px -12px rgba(0,0,0,.18)", "purpose": "Sous la coque de l'iPhone posée devant le MacBook." },
+      { "name": "ombre-socle", "value": "0 2.6cqw 3cqw -1.6cqw rgba(0,0,0,.45)", "purpose": "Sous le socle du MacBook du héros ; retirée dans les tuiles de réalisation." },
+      { "name": "pastille-active", "value": "0 2px 8px rgba(0,0,0,.12)", "purpose": "Démo choisie dans le sélecteur segmenté." },
+      { "name": "barre-flottante", "value": "0 10px 30px -10px rgba(0,0,0,.3)", "purpose": "Barre d'appel fixe sur téléphone." },
+      { "name": "halo-champ", "value": "0 0 0 4px rgba(0,102,204,.15)", "purpose": "Champ de formulaire au focus, avec bordure bleue." }
+    ],
+    "motion": [
+      { "name": "sortie", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Courbe de sortie de tout le site : boutons, cartes au survol, barre d'appel, chevron de FAQ, entrée des View Transitions." },
+      { "name": "defile-mac", "value": "26s cubic-bezier(.45,0,.55,1) infinite alternate", "purpose": "Défilement des captures longues de démo dans le MacBook, pause de 12 % à chaque bout." },
+      { "name": "defile-iphone", "value": "30s cubic-bezier(.45,0,.55,1) infinite alternate", "purpose": "Même défilement, dans l'iPhone." },
+      { "name": "changement-demo", "value": "sortie .35s ease-out, entrée .55s sortie (opacité + zoom 1.03)", "purpose": "View Transition au changement de démo." },
+      { "name": "rotation-demos", "value": "7000ms", "purpose": "Rotation automatique des démos, arrêtée au survol, au clic et à la pause." },
+      { "name": "trace-etapes", "value": "animation-timeline: view(); animation-range: entry 60% cover 55%", "purpose": "Trait encre qui relie les étapes au fil du défilement." },
+      { "name": "survol-carte", "value": "transform .5s sortie", "purpose": "Cartes liens : montée de 4 à 6px ; tuiles de réalisation : scale(1.008)." }
+    ],
+    "breakpoints": [
+      { "name": "tablette", "value": "980px" },
+      { "name": "telephone", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale d'une zone : rappel, appel, envoi.",
+      "html": "<button class=\"ds-btn\">Rappelez-moi</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:980px;background:#0066cc;color:#fff;font-family:Geist,system-ui,-apple-system,sans-serif;font-weight:500;font-size:17px;letter-spacing:-.011em;padding:11px 22px;border:0;cursor:pointer;transition:background .2s,transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#0058b0}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:3px solid #2997ff;outline-offset:3px}"
+    },
+    {
+      "name": "Bouton clair",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Action voisine du bouton principal (WhatsApp dans la barre d'appel).",
+      "html": "<button class=\"ds-btn-clair\">WhatsApp</button>",
+      "css": ".ds-btn-clair{display:inline-flex;align-items:center;justify-content:center;border-radius:980px;background:#fff;color:#1d1d1f;font-family:Geist,system-ui,sans-serif;font-weight:500;font-size:17px;padding:11px 22px;border:0;cursor:pointer;transition:background .2s}.ds-btn-clair:hover{background:#e8e8ed}.ds-btn-clair:focus-visible{outline:3px solid #2997ff;outline-offset:3px}"
+    },
+    {
+      "name": "Lien chevron",
+      "kind": "custom",
+      "description": "Action secondaire en texte bleu suivi d'un chevron insécable.",
+      "html": "<a class=\"ds-lien\" href=\"#\">Le détail des tarifs</a>",
+      "css": ".ds-lien{font-family:Geist,system-ui,sans-serif;font-size:19px;color:#0066cc;text-decoration:none;white-space:nowrap;text-underline-offset:.18em}.ds-lien::after{content:\"\\00a0›\"}.ds-lien:hover{text-decoration:underline}.ds-lien:focus-visible{outline:3px solid #2997ff;outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Champ de rappel",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ du formulaire de rappel, libellé gris au-dessus.",
+      "html": "<label class=\"ds-champ\"><span>Téléphone</span><input type=\"tel\" placeholder=\"06 12 34 56 78\"></label>",
+      "css": ".ds-champ{display:block;font-family:Geist,system-ui,sans-serif}.ds-champ span{display:block;font-size:12px;color:#6e6e73;margin:0 0 6px 14px}.ds-champ input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1px solid #d2d2d7;border-radius:14px;background:#fff;color:#1d1d1f;transition:border-color .2s,box-shadow .2s}.ds-champ input::placeholder{color:#76767b}.ds-champ input:focus{outline:none;border-color:#0066cc;box-shadow:0 0 0 4px rgba(0,102,204,.15)}"
+    },
+    {
+      "name": "Sélecteur de démos et pause",
+      "kind": "chip",
+      "refersTo": "segment",
+      "description": "Commande segmentée qui change la démo affichée, avec le bouton pause unique.",
+      "html": "<div class=\"ds-choix\"><div class=\"ds-segment\"><button aria-pressed=\"true\">Barbier</button><button aria-pressed=\"false\">Bistrot</button><button aria-pressed=\"false\">Hôtel</button></div><button class=\"ds-pause\" aria-label=\"Mettre les animations en pause\"><svg viewBox=\"0 0 14 14\"><rect x=\"2\" y=\"1\" width=\"3.5\" height=\"12\" rx=\"1\"/><rect x=\"8.5\" y=\"1\" width=\"3.5\" height=\"12\" rx=\"1\"/></svg></button></div>",
+      "css": ".ds-choix{display:flex;align-items:center;gap:12px;font-family:Geist,system-ui,sans-serif}.ds-segment{display:inline-flex;background:#e8e8ed;border-radius:980px;padding:4px;gap:2px}.ds-segment button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:500;color:#1d1d1f;padding:8px 18px;border-radius:980px;cursor:pointer;transition:background .25s,box-shadow .25s}.ds-segment button:hover{background:rgba(255,255,255,.55)}.ds-segment button[aria-pressed=true]{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}.ds-segment button:focus-visible,.ds-pause:focus-visible{outline:3px solid #2997ff;outline-offset:3px}.ds-pause{width:40px;height:40px;border-radius:50%;border:0;background:#e8e8ed;color:#1d1d1f;cursor:pointer;display:grid;place-items:center;transition:background .2s}.ds-pause:hover{background:#dcdce1}.ds-pause svg{width:14px;height:14px;fill:currentColor}"
+    },
+    {
+      "name": "Tampon DÉMO",
+      "kind": "chip",
+      "refersTo": "stamp-demo",
+      "description": "Mention obligatoire à côté de chaque site de démonstration.",
+      "html": "<span class=\"ds-tampon\">DÉMO</span>",
+      "css": ".ds-tampon{font-family:Geist,system-ui,sans-serif;font-size:11px;font-weight:650;letter-spacing:.08em;border:1.5px solid currentColor;color:#6e6e73;border-radius:6px;padding:2px 7px}"
+    },
+    {
+      "name": "Carte",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Carte plate sans ombre, fond inverse de la section ; la version lien monte au survol.",
+      "html": "<a class=\"ds-carte\" href=\"#\"><h3>Visite virtuelle 360°</h3><p>Vos clients font le tour du lieu avant de venir.</p></a>",
+      "css": ".ds-carte{display:block;background:#f5f5f7;border-radius:22px;padding:30px 28px;color:#1d1d1f;text-decoration:none;font-family:Geist,system-ui,sans-serif;transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-carte:hover{transform:translateY(-4px)}.ds-carte:focus-visible{outline:3px solid #2997ff;outline-offset:3px}.ds-carte h3{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0}.ds-carte h3::after{content:\" ›\";color:#0066cc}.ds-carte p{color:#6e6e73;margin:8px 0 0;font-size:17px;line-height:1.47}"
+    },
+    {
+      "name": "Barre du haut",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Barre collante en verre dépoli, nom du site en texte, liens 13px, petit bouton de rappel.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\">L'Agence du Sud</a><nav><a href=\"#\" aria-current=\"page\">Site vitrine</a><a href=\"#\">Tarifs</a><a href=\"#\">Réalisations</a></nav><a class=\"ds-tel\" href=\"#\">07 67 37 70 14</a><a class=\"ds-petit\" href=\"#\">Me rappeler</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:26px;height:52px;padding:0 22px;background:rgba(245,245,247,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.07);font-family:Geist,system-ui,sans-serif}.ds-logo{font-weight:650;letter-spacing:-.03em;color:#1d1d1f;font-size:17px;margin-right:auto;text-decoration:none}.ds-nav nav{display:flex;gap:24px}.ds-nav nav a{color:#1d1d1f;font-size:13px;opacity:.8;text-decoration:none;transition:opacity .2s}.ds-nav nav a:hover,.ds-nav nav a[aria-current]{opacity:1}.ds-nav nav a[aria-current]{font-weight:550}.ds-tel{font-size:13px;color:#1d1d1f;font-weight:550;text-decoration:none;font-variant-numeric:tabular-nums}.ds-petit{border-radius:980px;background:#0066cc;color:#fff;font-size:13px;font-weight:500;padding:6px 14px;text-decoration:none;transition:background .2s}.ds-petit:hover{background:#0058b0}.ds-nav a:focus-visible{outline:3px solid #2997ff;outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Bande du prix",
+      "kind": "custom",
+      "refersTo": "price-band",
+      "description": "Section noire du prix, très grand chiffre tabulaire, lien bleu nuit.",
+      "html": "<section class=\"ds-prix\"><p class=\"ds-gros\">599&nbsp;€</p><p>Payé une fois, à la mise en ligne. Ou <strong>0&nbsp;€ au départ puis 59&nbsp;€ par mois</strong>.</p><a href=\"#\">Le détail des tarifs&nbsp;›</a></section>",
+      "css": ".ds-prix{background:#000;color:#f5f5f7;text-align:center;padding:96px 22px;font-family:Geist,system-ui,sans-serif}.ds-gros{font-size:clamp(4.5rem,12vw,9rem);font-weight:600;letter-spacing:-.04em;line-height:.92;font-variant-numeric:tabular-nums;margin:0}.ds-prix p{color:#a1a1a6;font-size:clamp(1.1rem,1.6vw,1.35rem);margin:14px 0 0}.ds-prix strong{color:#fff;font-weight:600}.ds-prix a{display:inline-block;margin-top:18px;font-size:19px;color:#2997ff;text-decoration:none}.ds-prix a:hover{text-decoration:underline}.ds-prix a:focus-visible{outline:3px solid #2997ff;outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "iPhone 17 Pro orange cosmique",
+      "kind": "custom",
+      "description": "Appareil signature dessiné en CSS, tout en cqw ; la capture d'une démo défile, celle d'une vraie réalisation reste fixe.",
+      "html": "<div class=\"ds-iphone\"><div class=\"ds-corps\"><div class=\"ds-ecran\"><span class=\"ds-ilot\"></span><div class=\"ds-vue\"></div></div></div></div>",
+      "css": ".ds-iphone{container-type:inline-size;width:180px}.ds-corps{border-radius:15.8cqw;padding:1.35cqw;background:linear-gradient(150deg,#f0a06a 0%,#c8642b 22%,#a94d19 50%,#c96a30 78%,#e8955c 100%);box-shadow:0 30px 60px -24px rgba(0,0,0,.35),0 12px 24px -12px rgba(0,0,0,.18),inset 0 0 0 .35cqw rgba(255,255,255,.18)}.ds-ecran{position:relative;border-radius:14.5cqw;padding:2.7cqw;background:#030303}.ds-ilot{position:absolute;z-index:2;left:50%;top:5.4cqw;transform:translateX(-50%);width:30cqw;height:8.6cqw;background:#000;border-radius:5cqw}.ds-vue{position:relative;overflow:hidden;aspect-ratio:9/19.5;border-radius:11.8cqw;background:linear-gradient(180deg,#f5f5f7,#d2d2d7)}.ds-vue::after{content:\"\";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 38%)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Vitrine",
+    "overview": "Le site est une vitrine de magasin calme et bien éclairée : le produit, c'est le site du client, et on le montre allumé dans de vrais écrans, un MacBook Pro noir sidéral et un iPhone 17 Pro orange cosmique, entièrement dessinés en CSS. Tout le reste s'efface. Fonds blanc et gris très clair, texte presque noir, un seul bleu pour agir, et des bandes noires pour les moments forts (le prix, les étapes, certaines réalisations).\n\nLe style s'inspire du DESIGN.md « Apple » de awesome-design-md : grands titres serrés, alternance de tuiles claires et sombres, beaucoup d'air, boutons en pilule. On en reprend l'esprit, jamais l'identité : aucun logo, aucun nom, aucune image ni police officielle Apple. La police est Geist, pas SF Pro ; les appareils sont des dessins CSS, pas des photos ni des maquettes Apple.\n\nLa densité est faible : une idée par tuile, des sections de 84 à 120 px de haut en bas, des titres courts équilibrés (`text-wrap: balance`). Le ton visuel suit le fond : une seule personne, Dorian, qui parle à la première personne, sans décor d'agence.",
+    "keyCharacteristics": [
+      "Les sites sont toujours montrés dans leurs écrans : MacBook et iPhone dessinés en CSS, mis à l'échelle en unités `cqw`.",
+      "Une seule couleur d'action, le bleu (#0066cc), sur fond clair ; sa variante nuit (#2997ff) sur fond noir.",
+      "Alternance blanc, gris clair (#f5f5f7) et noir pur pour rythmer la page.",
+      "Cartes plates, sans ombre ; la seule ombre forte est sous les appareils.",
+      "Geist seule, en 400 à 650, titres à interlettrage négatif.",
+      "Le mouvement est lent et interruptible : captures qui défilent, bouton pause unique, `prefers-reduced-motion` respecté."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Tout ce qui se clique est bleu (#0066cc), ou bleu nuit (#2997ff) sur noir. Aucune autre teinte ne porte une action ; le rouge et le vert ne servent qu'à dire si un envoi a marché.", "section": "colors" },
+      { "name": "The Device-Only Orange Rule", "body": "L'orange n'existe que sur la coque de l'iPhone. Il ne colore ni texte, ni bouton, ni fond de section.", "section": "colors" },
+      { "name": "The Client Tile Exception", "body": "Une tuile de vraie réalisation peut prendre la couleur du monde du client (General Robotics sur #0b0b0c, Iksee sur vert forêt #1f3a2c avec liens #a9dcba). C'est la seule entorse aux neutres, réservée aux réalisations.", "section": "colors" },
+      { "name": "The Tight Headline Rule", "body": "Tout titre est en 600 avec un interlettrage négatif (-0,035 em pour h1 à h3, -0,02 em pour les titres de 19 à 24px, -0,04 em pour les prix). Jamais de titre en graisse fine ni en capitales.", "section": "typography" },
+      { "name": "The Chevron Link Rule", "body": "Un lien d'action isolé (`.lien`) s'écrit en texte bleu suivi d'un chevron « › » insécable, sans bouton autour. Le bouton plein est réservé à l'action principale du moment.", "section": "typography" },
+      { "name": "The Flat Card Rule", "body": "Cartes, formules, tuiles de réalisation, cartes produit et encarts n'ont jamais d'ombre. Au survol, elles bougent (montée de 4 à 6px ou agrandissement de 0,8 %), elles ne s'élèvent pas.", "section": "elevation" },
+      { "name": "The Physical Object Rule", "body": "Seuls les appareils et ce qui flotte au-dessus du contenu (pastille active, barre d'appel) portent une ombre.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** montrer chaque site dans les appareils CSS (MacBook Pro noir sidéral, iPhone 17 Pro orange cosmique), dimensionnés en `cqw`.",
+      "**Do** utiliser des captures longues qui défilent pour les démos et des captures fixes, cadrées en haut, pour les vraies réalisations.",
+      "**Do** poser le tampon DÉMO à côté de chaque démo, partout où elle apparaît.",
+      "**Do** garder le bleu d'action (#0066cc) pour tout ce qui se clique, survol #0058b0, et passer au bleu nuit (#2997ff) sur fond noir.",
+      "**Do** alterner blanc, gris vitrine (#f5f5f7) et noir pur pour rythmer une page, et inverser le fond des cartes par rapport à celui de la section.",
+      "**Do** écrire les titres en Geist 600 avec interlettrage négatif, et les prix et téléphones en chiffres tabulaires.",
+      "**Do** brancher tout nouveau mouvement automatique sur la classe `is-paused` et sur `prefers-reduced-motion`.",
+      "**Do** écrire à la première personne : Dorian travaille seul, le design ne suggère ni équipe ni locaux."
+    ],
+    "donts": [
+      "**Don't** utiliser le logo, le nom, une police (SF Pro) ou une image officielle Apple ; on s'inspire du style seulement.",
+      "**Don't** introduire une deuxième couleur d'action ou un accent décoratif (orange, violet, dégradé de fond) en dehors des appareils.",
+      "**Don't** mettre d'ombre sur une carte, une formule ou une tuile ; l'ombre est réservée aux appareils et à ce qui flotte.",
+      "**Don't** faire défiler une capture de vraie réalisation, ni présenter une démo sans sa mention DÉMO.",
+      "**Don't** afficher de faux avis, de fausses notes ou de faux chiffres (clients, visites, années) ; les démos le disent quand leurs contenus sont inventés.",
+      "**Don't** mettre de coin vif sur une surface ni de bordure autour d'une carte.",
+      "**Don't** utiliser un pictogramme en caractère ; les icônes sont des SVG à trait fin."
+    ]
+  }
+}

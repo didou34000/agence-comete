@@ -19,19 +19,6 @@
       ""
     ]
   ],
-  "tete": {
-    "libelle": "Devis détaillé",
-    "champs": [
-      [
-        "Métier",
-        "bâtiment"
-      ],
-      [
-        "Prix",
-        "599 €"
-      ]
-    ]
-  },
   "schema": [
     {
       "@type": "Service",
@@ -63,118 +50,69 @@
         "url": "https://lagencedusud.com/combien-coute-un-site-internet-a-montpellier"
       }
     }
-  ]
+  ],
+  "style": "vitrine"
 } -->
-    <section class="hero row" aria-labelledby="t-objet">
-      <span class="lbl">Objet</span>
-      <div>
-        <h1 id="t-objet">Un site internet pour artisan du bâtiment, à Montpellier et alentours</h1>
-        <p class="lede">Plombier, électricien, peintre, maçon&nbsp;: votre client veut savoir si vous intervenez chez lui, si vous faites ce dont il a besoin, et si votre travail est soigné. Votre site répond avec vos chantiers, pas avec des promesses.</p>
-        <div class="hero-grid">
-          <div>
-            <table class="dtable">
-              <caption class="sr-only">Ce que comprend le site</caption>
-              <thead><tr><th scope="col">Désignation</th><th scope="col" class="r">Montant</th></tr></thead>
-              <tbody>
-                <tr><td>Vos métiers et vos prestations, une par une</td><td class="r"><span class="hand write" style="--w:0.90s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Vos chantiers en photos, avant et après</td><td class="r"><span class="hand write" style="--w:1.05s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Votre zone d'intervention, commune par commune</td><td class="r"><span class="hand write" style="--w:1.20s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Demande de devis en ligne</td><td class="r"><span class="hand write" style="--w:1.35s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Vos assurances et qualifications, si vous en avez</td><td class="r"><span class="hand write" style="--w:1.50s;--d:.3s">inclus</span></td></tr>
-              </tbody>
-            </table>
-            <div class="dtotal">
-              <span class="lbl">TVA non applicable, art. 293&nbsp;B du CGI<br>Total net à payer</span>
-              <span class="tot num"><span class="write" style="--w:1.8s;--d:.4s">599,00&nbsp;€</span><svg class="draw" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path style="--w:2.15s" d="M26 46C12 26 64 9 114 10s78 12 72 30-58 25-104 23S4 52 16 31C24 18 50 11 76 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-            </div>
-            <p class="small">Ou, pour un professionnel, 0&nbsp;€ au départ, puis 59&nbsp;€ par mois pendant 12 mois. <a href="/combien-coute-un-site-internet-a-montpellier">Les deux formules en détail</a>.</p>
-          </div>
-          <form class="accord-box" action="/api/contact" method="post" data-rappel>
-            <span class="ttl">Bon pour accord</span>
-            <p class="small">Laissez votre numéro, je vous rappelle moi-même pour parler de votre entreprise.</p>
-            <label class="line-in"><span class="lbl">Votre téléphone</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="06 .. .. .. .." required maxlength="40"></label>
-            <input type="hidden" name="besoin" value="Site internet artisan du bâtiment">
-            <div class="trap" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-            <p class="form-err" role="alert"></p>
-            <div class="btns"><button class="btn btn--ok" type="submit"><span class="box">{{CHECK}}</span>Rappelez-moi</button></div>
-            <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même.</p>
-            <p class="or"><span>ou appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          </form>
-        </div>
-      </div>
-    </section>
+<section class="tete" aria-labelledby="t-h1">
+  <h1 id="t-h1">Un site internet pour artisan du bâtiment, à Montpellier et alentours.</h1>
+  <p class="sous">Plombier, électricien, peintre, maçon&nbsp;: votre client veut savoir si vous intervenez chez lui, si vous faites ce dont il a besoin, et si votre travail est soigné. Votre site répond avec vos chantiers, pas avec des promesses.</p>
+  <div class="actions"><a class="btn" href="#contact">Demander mon site</a><a class="lien" href="#demo">Voir une démo</a></div>
+  {{APPAREILS demo="barbier" alt="Démo : un site de démonstration qui défile sur un ordinateur et un téléphone" prio="oui"}}
+</section>
+<p class="legende-cas"><span class="tampon">DÉMO</span> L'Atelier du Barbier n'existe pas&nbsp;: c'est un site de démonstration.</p>
+<section class="bloc" aria-labelledby="t-compris">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-compris">Ce que comprend le site.</h2><p>Tout est compris dans les 599&nbsp;€.</p></div>
+    <ul class="coches deux liste-centre">
+      <li>Vos métiers et vos prestations, une par une</li>
+      <li>Vos chantiers en photos, avant et après</li>
+      <li>Votre zone d'intervention, commune par commune</li>
+      <li>Demande de devis en ligne</li>
+      <li>Vos assurances et qualifications, si vous en avez</li>
+    </ul>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-besoins">
-      <span class="lbl">Besoins</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-besoins">Ce que vos clients cherchent</h2>
-          <p>Le site est construit autour des questions que vos clients se posent avant d'appeler, dans l'ordre où ils se les posent.</p>
-          <p>Les photos avant et après convainquent plus que n'importe quel texte. Prises au téléphone, elles suffisent souvent&nbsp;: je trie, je recadre, je corrige la lumière.</p>
-        </div>
-        <ul class="ticks ticks--one">
-          <li><span>Vous venez chez moi&nbsp;?</span><span class="hand">la zone, commune par commune</span></li>
-          <li><span>Vous faites ça&nbsp;?</span><span class="hand">les prestations</span></li>
-          <li><span>C'est du travail soigné&nbsp;?</span><span class="hand">les chantiers en photos</span></li>
-          <li><span>Vous êtes assuré&nbsp;?</span><span class="hand">décennale, qualifications</span></li>
-          <li><span>C'est urgent</span><span class="hand">si vous dépannez</span></li>
-          <li><span>Un devis</span><span class="hand">formulaire, téléphone</span></li>
-        </ul>
-      </div>
-    </section>
+<section class="bloc gris" id="besoins" aria-labelledby="t-besoins">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-besoins">Ce que vos clients cherchent.</h2><p>Le site est construit autour des questions que vos clients se posent avant d'appeler, dans l'ordre où ils se les posent.</p><p>Les photos avant et après convainquent plus que n'importe quel texte. Prises au téléphone, elles suffisent souvent&nbsp;: je trie, je recadre, je corrige la lumière.</p></div>
+    <div class="cartes"><div class="carte"><h3>Vous venez chez moi&nbsp;?</h3><p>la zone, commune par commune</p></div><div class="carte"><h3>Vous faites ça&nbsp;?</h3><p>les prestations</p></div><div class="carte"><h3>C'est du travail soigné&nbsp;?</h3><p>les chantiers en photos</p></div><div class="carte"><h3>Vous êtes assuré&nbsp;?</h3><p>décennale, qualifications</p></div><div class="carte"><h3>C'est urgent</h3><p>si vous dépannez</p></div><div class="carte"><h3>Un devis</h3><p>formulaire, téléphone</p></div></div>
+  </div>
+</section>
 
-    <section class="part row" id="demo" aria-labelledby="t-demo">
-      <span class="lbl">Démo</span>
-      <div>
-        <div class="intro">
-          <h2 id="t-demo">La démo artisan arrive</h2>
-          <p>Je prépare un site de démonstration pour ce métier. En attendant, deux démos montrent le rendu d'un site de commerce, tamponnées comme telles.</p>
-        </div>
-        <div class="demos demos--all demos--pair">
-          <a class="print" href="/demos/barbier" style="--r:-1deg"><figure><img src="/assets/img/carnet/demo-barbier-480.webp" alt="Démo : site d'un barbier" width="480" height="300" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Barbier</h3></a>
-          <a class="print" href="/demos/bistrot" style="--r:0.8deg"><figure><img src="/assets/img/carnet/demo-bistrot-480.webp" alt="Démo : site d'un bistrot" width="480" height="300" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Bistrot</h3></a>
-        </div>
-        <p class="small demos-note">Ces commerces n'existent pas&nbsp;: les noms, les avis et les chiffres des démos sont inventés.</p>
-      </div>
-    </section>
+<section class="bloc" id="demo" aria-labelledby="t-demo">
+  <div class="wrap cote">
+    <div>
+      <h2 id="t-demo">La démo artisan arrive.</h2>
+      <p>Je prépare un site de démonstration pour ce métier. En attendant, deux démos montrent le rendu d'un site de commerce, tamponnées comme telles.</p>
+      <p><small class="tampon">DÉMO</small> Ces commerces n'existent pas&nbsp;: les noms, les avis et les chiffres des démos sont inventés.</p>
+    </div>
+    <div class="paire">
+      <a href="/demos/barbier">{{IPHONE src="/assets/img/vitrine/long-barbier-m.webp" alt="Démo : accueil du site d'un barbier fictif sur téléphone"}}<b>Barbier</b><span class="lien">Ouvrir la démo</span></a>
+      <a href="/demos/bistrot">{{IPHONE src="/assets/img/vitrine/long-bistrot-m.webp" alt="Démo : accueil du site d'un bistrot fictif sur téléphone"}}<b>Bistrot</b><span class="lien">Ouvrir la démo</span></a>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-trouve">
-      <span class="lbl">Google</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-trouve">Être trouvé près de chez vous</h2>
-        </div>
-        <div class="stack">
-          <p>On cherche un artisan par métier et par commune&nbsp;: «&nbsp;plombier Castelnau-le-Lez&nbsp;», «&nbsp;peintre Saint-Gély-du-Fesc&nbsp;». Le site présente vos métiers clairement, nomme les communes où vous intervenez vraiment, et il est relié à votre fiche Google en zone de service.</p>
-          <p>Je ne promets pas de place dans les résultats. Je fais tout ce qui dépend du site.</p>
-          <p><a class="more" href="/zone-intervention">Ma zone d'intervention</a></p>
-        </div>
-      </div>
-    </section>
+<section class="bloc gris" id="trouve" aria-labelledby="t-trouve">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-trouve">Être trouvé près de chez vous.</h2><p>On cherche un artisan par métier et par commune&nbsp;: «&nbsp;plombier Castelnau-le-Lez&nbsp;», «&nbsp;peintre Saint-Gély-du-Fesc&nbsp;». Le site présente vos métiers clairement, nomme les communes où vous intervenez vraiment, et il est relié à votre fiche Google en zone de service.</p><p>Je ne promets pas de place dans les résultats. Je fais tout ce qui dépend du site.</p><a class="lien" href="/zone-intervention">Ma zone d'intervention</a></div>
+    
+  </div>
+</section>
 
-    <section class="part row" id="faq" aria-labelledby="t-faq">
-      <span class="lbl">Conditions</span>
-      <div>
-        <div class="intro"><h2 id="t-faq">Les questions qu'on me pose</h2></div>
-        <div class="faq">
-          <details open><summary><span class="lbl">Art. 1</span>Je n'ai pas d'adresse où recevoir les clients, c'est un problème&nbsp;?</summary><p>Non. Comme votre fiche Google en zone de service, le site affiche les communes où vous intervenez, sans adresse. C'est d'ailleurs comme ça que je travaille moi-même.</p></details>
-          <details><summary><span class="lbl">Art. 2</span>Je n'ai pas de photos de mes chantiers</summary><p>Prenez l'habitude de photographier avant et après, même au téléphone. Je trie, je recadre et je corrige la lumière. Je peux aussi venir photographier un chantier terminé, sur devis.</p></details>
-          <details><summary><span class="lbl">Art. 3</span>Je fais plusieurs métiers, faut-il une page pour chacun&nbsp;?</summary><p>Souvent, oui&nbsp;: une page pour la plomberie et une pour le chauffage aident vos clients, et Google, à comprendre ce que vous faites. On en tient compte quand on fixe le contenu du site.</p></details>
-          <details><summary><span class="lbl">Art. 4</span>Combien coûte le site&nbsp;?</summary><p>599&nbsp;€ payés en une fois, ou, pour un professionnel, 0&nbsp;€ au départ puis 59&nbsp;€ par mois pendant 12 mois. TVA non applicable. <a href="/combien-coute-un-site-internet-a-montpellier">Le détail des deux formules</a>.</p></details>
-        </div>
-      </div>
-    </section>
+<section class="bloc" id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 class="centre" id="t-faq">Les questions qu'on me pose.</h2>
+    <div class="faq">
+      <details><summary>Je n'ai pas d'adresse où recevoir les clients, c'est un problème&nbsp;?</summary><p>Non. Comme votre fiche Google en zone de service, le site affiche les communes où vous intervenez, sans adresse. C'est d'ailleurs comme ça que je travaille moi-même.</p></details>
+      <details><summary>Je n'ai pas de photos de mes chantiers</summary><p>Prenez l'habitude de photographier avant et après, même au téléphone. Je trie, je recadre et je corrige la lumière. Je peux aussi venir photographier un chantier terminé, sur devis.</p></details>
+      <details><summary>Je fais plusieurs métiers, faut-il une page pour chacun&nbsp;?</summary><p>Souvent, oui&nbsp;: une page pour la plomberie et une pour le chauffage aident vos clients, et Google, à comprendre ce que vous faites. On en tient compte quand on fixe le contenu du site.</p></details>
+      <details><summary>Combien coûte le site&nbsp;?</summary><p>599&nbsp;€ payés en une fois, ou, pour un professionnel, 0&nbsp;€ au départ puis 59&nbsp;€ par mois pendant 12 mois. TVA non applicable. <a href="/combien-coute-un-site-internet-a-montpellier">Le détail des deux formules</a>.</p></details>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-suite">
-      <span class="lbl">Accord</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-suite">On en parle&nbsp;?</h2>
-          <p><a class="more" href="/creation-site-internet">Ce que comprend le site vitrine</a> · <a class="more" href="/realisations">Les réalisations</a></p>
-        </div>
-        <div class="stack">
-          <p class="or"><span>Appelez-moi au</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          <p><a class="btn btn--ok" href="/contact"><span class="box">{{CHECK}}</span>Demander à être rappelé</a></p>
-        </div>
-      </div>
-    </section>
+{{TARIF}}
+
+{{RAPPEL texte="Laissez votre numéro, je vous rappelle moi-même pour parler de votre site." besoin="Site internet artisan du bâtiment"}}

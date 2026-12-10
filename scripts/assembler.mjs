@@ -8,7 +8,7 @@
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { page, SITE, TEL, TEL_HREF, WHATSAPP, EMAIL, ADRESSE, MEDIATEUR, CHECK, CLIP, TICK, esc } from './gabarit.mjs';
+import { page, composants, SITE, TEL, TEL_HREF, WHATSAPP, EMAIL, ADRESSE, MEDIATEUR, esc } from './gabarit.mjs';
 
 const racine = new URL('../', import.meta.url);
 const sources = new URL('pages-src/', racine);
@@ -31,11 +31,14 @@ const jetons = {
   '{{TEL_HREF}}': TEL_HREF,
   '{{WHATSAPP}}': WHATSAPP,
   '{{EMAIL}}': EMAIL,
-  '{{CHECK}}': CHECK,
-  '{{CLIP}}': CLIP,
-  '{{TICK}}': TICK,
 };
-const remplacerJetons = (html) => Object.entries(jetons).reduce((s, [k, v]) => s.replaceAll(k, v), html);
+// Composants à paramètres : {{APPAREILS demo="barbier"}}, {{RAPPEL titre="..."}}…
+const appelerComposants = (html) => html.replace(/\{\{([A-Z]+)((?:\s+[a-z]+="[^"]*")*)\s*\}\}/g, (tout, nom, brut) => {
+  if (!composants[nom]) return tout;
+  const args = Object.fromEntries([...brut.matchAll(/([a-z]+)="([^"]*)"/g)].map(([, k, v]) => [k, v]));
+  return composants[nom](args);
+});
+const remplacerJetons = (html) => Object.entries(jetons).reduce((s, [k, v]) => s.replaceAll(k, v), appelerComposants(html));
 
 const texte = (html) => html
   .replace(/<span class="lbl">[\s\S]*?<\/span>/, '')

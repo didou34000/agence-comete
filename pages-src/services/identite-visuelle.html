@@ -4,110 +4,93 @@
   "titre": "Création de logo et identité visuelle à Montpellier",
   "description": "Logo, charte graphique et déclinaisons pour les artisans et commerces de Montpellier et alentours. Tous les fichiers sources vous sont livrés et vous appartiennent.",
   "priorite": 0.4,
-  "fil": [["Accueil", "/"], ["Identité visuelle", ""]],
-  "tete": { "libelle": "Devis détaillé", "champs": [["Prestation", "identité visuelle"], ["Tarif", "sur devis"]] },
+  "fil": [
+    [
+      "Accueil",
+      "/"
+    ],
+    [
+      "Identité visuelle",
+      ""
+    ]
+  ],
   "schema": [
     {
       "@type": "Service",
       "@id": "https://lagencedusud.com/services/identite-visuelle#service",
       "name": "Création de logo et identité visuelle",
       "serviceType": "Identité visuelle",
-      "provider": { "@id": "https://lagencedusud.com/#entreprise" },
-      "areaServed": [{ "@type": "City", "name": "Montpellier" }, { "@type": "AdministrativeArea", "name": "Hérault" }],
+      "provider": {
+        "@id": "https://lagencedusud.com/#entreprise"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Montpellier"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hérault"
+        }
+      ],
       "url": "https://lagencedusud.com/services/identite-visuelle"
     }
-  ]
+  ],
+  "style": "vitrine"
 } -->
-    <section class="hero row" aria-labelledby="t-objet">
-      <span class="lbl">Objet</span>
-      <div>
-        <h1 id="t-objet">Logo et identité visuelle, à Montpellier et alentours</h1>
-        <p class="lede">Un logo qui dure, des couleurs qui vous ressemblent, et une charte assez simple pour que vous vous en serviez sans m'appeler.</p>
-        <div class="hero-grid">
-          <div>
-            <table class="dtable">
-              <caption class="sr-only">Ce que comprend l'identité visuelle</caption>
-              <thead><tr><th scope="col">Désignation</th><th scope="col" class="r">Montant</th></tr></thead>
-              <tbody>
-                <tr><td>Logo principal et déclinaisons&nbsp;: horizontale, verticale, icône, une couleur, fond sombre</td><td class="r"><span class="hand write" style="--w:.9s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Fichiers sources vectoriels (SVG, PDF, AI) et images PNG</td><td class="r"><span class="hand write" style="--w:1.05s;--d:.3s">à vous</span></td></tr>
-                <tr><td>Palette de couleurs, pour l'écran et l'impression</td><td class="r"><span class="hand write" style="--w:1.2s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Polices retenues, avec leurs licences</td><td class="r"><span class="hand write" style="--w:1.35s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Charte courte, de six à dix pages</td><td class="r"><span class="hand write" style="--w:1.5s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Gabarits&nbsp;: carte de visite, signature mail, publication</td><td class="r"><span class="hand write" style="--w:1.65s;--d:.3s">inclus</span></td></tr>
-              </tbody>
-            </table>
-            <div class="dtotal">
-              <span class="lbl">TVA non applicable, art. 293&nbsp;B du CGI<br>Total</span>
-              <span class="tot"><span class="write" style="--w:1.9s;--d:.4s">sur devis</span><svg class="draw" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path style="--w:2.25s" d="M26 46C12 26 64 9 114 10s78 12 72 30-58 25-104 23S4 52 16 31C24 18 50 11 76 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-            </div>
-            <p class="small">Un logo seul et une refonte avec enseigne et véhicule n'ont rien à voir&nbsp;: le devis est détaillé ligne par ligne et validé avant de commencer.</p>
-          </div>
-          <form class="accord-box" action="/api/contact" method="post" data-rappel>
-            <span class="ttl">Bon pour accord</span>
-            <p class="small">Laissez votre numéro, je vous rappelle pour parler de votre image.</p>
-            <label class="line-in"><span class="lbl">Votre téléphone</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="06 .. .. .. .." required maxlength="40"></label>
-            <input type="hidden" name="besoin" value="Identité visuelle">
-            <div class="trap" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-            <p class="form-err" role="alert"></p>
-            <div class="btns"><button class="btn btn--ok" type="submit"><span class="box">{{CHECK}}</span>Rappelez-moi</button></div>
-            <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même.</p>
-            <p class="or"><span>ou appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          </form>
-        </div>
-      </div>
-    </section>
+<section class="tete simple" aria-labelledby="t-h1">
+  <h1 id="t-h1">Logo et identité visuelle, à Montpellier et alentours.</h1>
+  <p class="sous">Un logo qui dure, des couleurs qui vous ressemblent, et une charte assez simple pour que vous vous en serviez sans m'appeler.</p>
+  <div class="actions"><a class="btn" href="#contact">En parler</a><a class="lien" href="#compris">Ce qui est compris</a></div>
+</section>
 
-    <section class="part row" aria-labelledby="t-usages">
-      <span class="lbl">Méthode</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-usages">Partir de vos usages, pas de la planche de présentation</h2>
-        </div>
-        <div class="stack">
-          <p>Beaucoup d'identités visuelles sont belles sur la planche et inutilisables au quotidien&nbsp;: un logo qui ne passe pas en noir sur un tampon, des couleurs illisibles sur un flyer, une charte de quarante pages que personne n'ouvre.</p>
-          <p>Je travaille dans l'autre sens. On part de vos usages réels, l'enseigne, la camionnette, le devis, Instagram, la tenue de travail, et on remonte vers le logo.</p>
-        </div>
-      </div>
-    </section>
+<section class="bloc" id="compris" aria-labelledby="t-compris">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-compris">Ce que vous recevez.</h2><p>Un logo seul et une refonte avec enseigne et véhicule n'ont rien à voir&nbsp;: le devis est détaillé ligne par ligne et validé avant de commencer.</p></div>
+    <dl class="lignes">
+      <div><dt>Logo et déclinaisons</dt><dd>Horizontale, verticale, icône, une couleur, fond sombre.</dd><dd class="val">inclus</dd></div>
+      <div><dt>Fichiers sources</dt><dd>Vectoriels (SVG, PDF, AI) et images PNG.</dd><dd class="val">à vous</dd></div>
+      <div><dt>Palette de couleurs</dt><dd>Pour l'écran et l'impression.</dd><dd class="val">inclus</dd></div>
+      <div><dt>Polices</dt><dd>Les polices retenues, avec leurs licences.</dd><dd class="val">inclus</dd></div>
+      <div><dt>Charte courte</dt><dd>De six à dix pages.</dd><dd class="val">inclus</dd></div>
+      <div><dt>Gabarits</dt><dd>Carte de visite, signature mail, publication.</dd><dd class="val">inclus</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-deroule">
-      <span class="lbl">Déroulement</span>
-      <div>
-        <div class="intro"><h2 id="t-deroule">Quatre étapes, deux pistes</h2></div>
-        <ol class="coupons">
-          <li><span class="n">1</span><h3>Le cadrage</h3><p>Une heure pour parler de votre métier, de vos clients, de ce que vous voulez qu'on ressente, et de ce que vous ne voulez pas.</p><span class="note">offert</span></li>
-          <li><span class="n">2</span><h3>Deux pistes</h3><p>Pas huit. Deux pistes vraiment différentes, montrées en situation&nbsp;: sur l'enseigne, le devis, la camionnette.</p></li>
-          <li><span class="n">3</span><h3>L'affinage</h3><p>Vous choisissez une piste, je la pousse. Deux séries de retours sont incluses.</p></li>
-          <li><span class="n">4</span><h3>La livraison</h3><p>Tous les formats, la charte, les gabarits, et une visio pour vous montrer comment vous en servir.</p></li>
-        </ol>
-      </div>
-    </section>
+<section class="bande-prix" aria-label="Le prix">
+  <div class="wrap"><p class="gros">Sur devis</p><p>Détaillé ligne par ligne, <strong>validé avant de commencer</strong>.</p></div>
+</section>
 
-    <section class="part row" aria-labelledby="t-existant">
-      <span class="lbl">Existant</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-existant">Et si j'ai déjà un logo&nbsp;?</h2>
-        </div>
-        <div class="stack">
-          <p>Je travaille aussi sur l'existant. Souvent, un logo n'a pas besoin d'être refait&nbsp;: il suffit de le redessiner proprement en vectoriel, de le recadrer et de le décliner.</p>
-          <p>C'est plus rapide, moins cher, et vos clients gardent leurs repères.</p>
-        </div>
-      </div>
-    </section>
+<section class="bloc" aria-labelledby="t-usages">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-usages">Partir de vos usages, pas de la planche de présentation.</h2>
+      <p>Beaucoup d'identités visuelles sont belles sur la planche et inutilisables au quotidien&nbsp;: un logo qui ne passe pas en noir sur un tampon, des couleurs illisibles sur un flyer, une charte de quarante pages que personne n'ouvre.</p>
+      <p>Je travaille dans l'autre sens. On part de vos usages réels, l'enseigne, la camionnette, le devis, Instagram, la tenue de travail, et on remonte vers le logo.</p>
+    </div>
+    <ol class="etapes">
+      <li><span class="n">1</span><b>Le cadrage</b><span>Une heure pour parler de votre métier, de vos clients, de ce que vous voulez qu'on ressente, et de ce que vous ne voulez pas. Offert.</span></li>
+      <li><span class="n">2</span><b>Deux pistes</b><span>Pas huit. Deux pistes vraiment différentes, montrées en situation&nbsp;: sur l'enseigne, le devis, la camionnette.</span></li>
+      <li><span class="n">3</span><b>L'affinage</b><span>Vous choisissez une piste, je la pousse. Deux séries de retours sont incluses.</span></li>
+      <li><span class="n">4</span><b>La livraison</b><span>Tous les formats, la charte, les gabarits, et une visio pour vous montrer comment vous en servir.</span></li>
+    </ol>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-site">
-      <span class="lbl">Aussi</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-site">Un site et une identité&nbsp;?</h2>
-          <p>Si vous me confiez aussi votre site, on cadre les deux ensemble&nbsp;: c'est plus cohérent, et moins cher que deux chantiers séparés.</p>
-          <p><a class="more" href="/creation-site-internet">Le site vitrine à 599&nbsp;€</a> · <a class="more" href="/services/reseaux-sociaux">Les réseaux sociaux</a></p>
-        </div>
-        <div class="stack">
-          <p class="or"><span>Pour en parler, appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          <p><a class="btn btn--ok" href="/contact"><span class="box">{{CHECK}}</span>Demander à être rappelé</a></p>
-        </div>
-      </div>
-    </section>
+<section class="bloc gris" aria-labelledby="t-existant">
+  <div class="wrap formules">
+    <div class="formule">
+      <h3 id="t-existant">Et si j'ai déjà un logo&nbsp;?</h3>
+      <p>Je travaille aussi sur l'existant. Souvent, un logo n'a pas besoin d'être refait&nbsp;: il suffit de le redessiner proprement en vectoriel, de le recadrer et de le décliner.</p>
+      <p>C'est plus rapide, moins cher, et vos clients gardent leurs repères.</p>
+    </div>
+    <div class="formule">
+      <h3 id="t-site">Un site et une identité&nbsp;?</h3>
+      <p>Si vous me confiez aussi votre site, on cadre les deux ensemble&nbsp;: c'est plus cohérent, et moins cher que deux chantiers séparés.</p>
+      <a class="lien" href="/creation-site-internet">Le site vitrine à 599&nbsp;€</a>
+      <a class="lien" href="/services/reseaux-sociaux" style="padding-top:0">Les réseaux sociaux</a>
+    </div>
+  </div>
+</section>
+
+{{RAPPEL titre="Parlons de votre image." texte="Laissez votre numéro, je vous rappelle pour parler de votre image." besoin="Identité visuelle" metier="Plombier à Jacou"}}

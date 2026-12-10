@@ -112,7 +112,7 @@
       ]
     },
     {
-      "source": "/assets/(carnet.css|carnet.js)",
+      "source": "/assets/(vitrine.css|vitrine.js)",
       "headers": [
         {
           "key": "Cache-Control",

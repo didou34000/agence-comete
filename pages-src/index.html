@@ -4,6 +4,8 @@
   "titre": "Création de site internet à Montpellier : site vitrine 599 €",
   "description": "Site vitrine à 599 € pour les artisans et commerçants de Montpellier et alentours. Fait par une seule personne, avec le prix écrit avant de commencer.",
   "nav": "",
+  "style": "vitrine",
+  "imageAlt": "L'Agence du Sud : un site de démo affiché sur un ordinateur portable et un téléphone",
   "priorite": 1,
   "schema": [
     {
@@ -30,238 +32,168 @@
     }
   ]
 } -->
-    <section class="hero row" aria-labelledby="t-objet">
-      <span class="lbl">Objet</span>
+<section class="hero" id="demos" aria-labelledby="t-hero">
+  <h1 id="t-hero">Le site internet de votre commerce, pour <span class="prix">599&nbsp;€</span>.</h1>
+  <p class="sous">Je m'appelle Dorian. Je crée les sites des artisans et des commerçants de Montpellier et alentours. Seul, du premier appel à la mise en ligne.</p>
+  <div class="actions">
+    <a class="btn" href="#contact">Demander mon site</a>
+    <a class="lien num" href="{{TEL_HREF}}">Appeler le {{TEL}}</a>
+  </div>
+
+  <div class="scene">
+    <div class="mac">
+      <div class="mac-ecran"><span class="mac-encoche"></span><div class="vue"><img class="defile" data-screen="d" src="/assets/img/vitrine/long-barbier-d.webp" alt="Démo pour un barbier : L'Atelier du Barbier, la page d'accueil qui défile" width="960" height="3600" fetchpriority="high"></div></div>
+      <div class="mac-socle"></div>
+    </div>
+    <div class="iphone"><div class="corps"><i class="b-action"></i><i class="b-plus"></i><i class="b-moins"></i><i class="b-veille"></i><i class="b-camera"></i>
+      <div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue"><img class="defile" data-screen="m" src="/assets/img/vitrine/long-barbier-m.webp" alt="La même démo sur téléphone" width="520" height="4200"></div></div></div>
+    </div>
+  </div>
+
+  <div class="choix">
+    <div class="segment" data-switch=".hero" data-auto="7000" role="group" aria-label="Choisir un métier">
+      <button type="button" data-demo="barbier" aria-pressed="true">Barbier</button>
+      <button type="button" data-demo="bistrot" aria-pressed="false">Bistrot</button>
+      <button type="button" data-demo="hotel" aria-pressed="false">Hôtel</button>
+      <button type="button" data-demo="paysagiste" aria-pressed="false">Paysagiste</button>
+      <button type="button" data-demo="jetski" aria-pressed="false">Jet-ski</button>
+    </div>
+    <button class="pause" type="button" data-pause aria-pressed="false" aria-label="Mettre les animations en pause">
+      <svg class="p1" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
+      <svg class="p2" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg>
+    </button>
+  </div>
+  <div class="legende" aria-live="polite">
+    <p class="nom" data-cap="nom">L'Atelier du Barbier</p>
+    <p class="ligne" data-cap="ligne">Les prestations, les prix et la prise de rendez-vous.</p>
+    <p class="bas"><span class="tampon">DÉMO</span><a class="lien" data-cap="lien" href="/demos/barbier">Ouvrir la démo</a></p>
+    <p class="nb">Ces commerces n'existent pas. Ce sont des démos, faites pour vous montrer le rendu.</p>
+  </div>
+</section>
+
+<section class="tuile noir centre" id="tarif" aria-labelledby="t-prix">
+  <div class="wrap">
+    <h2 class="sr-only" id="t-prix">Le prix</h2>
+    <p class="gros-prix num">599&nbsp;€</p>
+    <p class="compris">Payé une fois, à la mise en ligne.</p>
+    <ul class="inclus">
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="4" width="20" height="26" rx="3"/><path d="M12 11h10M12 16h10M12 21h6"/></svg><b>Jusqu'à 5 pages</b><span>Accueil, prestations, galerie, contact…</span></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 28l4-1 15-15-3-3L7 24z"/><path d="M20 8l3-3 3 3-3 3"/><path d="M6 28h22"/></svg><b>Textes écrits avec vous</b><span>On en parle, j'écris, vous relisez.</span></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="10" y="3" width="14" height="28" rx="3"/><path d="M15 27h4"/></svg><b>Pensé pour le téléphone</b><span>Là où vos clients vous cherchent.</span></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 8h22v15H14l-6 5v-5H6z"/><path d="M11 14h12M11 18h8"/></svg><b>Appel, WhatsApp, formulaire</b><span>Vos clients vous joignent en un geste.</span></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 30s9-8.5 9-15a9 9 0 0 0-18 0c0 6.5 9 15 9 15z"/><circle cx="17" cy="15" r="3.2"/></svg><b>Bases du référencement local</b><span>Titres, vitesse, lien avec votre fiche Google.</span></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="5"/><path d="M16 17h14M25 17v5M29 17v4"/></svg><b>Domaine à votre nom</b><span>Dès le premier jour. Si vous partez, il part avec vous.</span></li>
+    </ul>
+    <div class="mois">
+      <p>Vous êtes professionnel&nbsp;? <strong>0&nbsp;€ au départ, puis 59&nbsp;€ par mois</strong> pendant 12 mois, 708&nbsp;€ au total, hébergement et petites modifications compris. Vous arrêtez quand vous voulez.</p>
+      <a class="lien" href="/combien-coute-un-site-internet-a-montpellier">Le détail des tarifs</a>
+    </div>
+    <p class="tva">TVA non applicable, art. 293&nbsp;B du CGI. Pas de société de financement, pas de location sur quatre ans.</p>
+  </div>
+</section>
+
+<section class="tuile centre" id="methode" aria-labelledby="t-steps">
+  <div class="wrap">
+    <h2 id="t-steps">Quatre étapes. Une seule personne.</h2>
+    <p class="chapeau">Pas d'agence à visiter&nbsp;: je travaille par téléphone, visio et messages. Autour de Montferrier, je peux passer vous voir.</p>
+    <ol class="etapes">
+      <li><span class="n">1</span><b>Vous m'appelez</b><span>On parle de votre métier et de ce que vous voulez montrer. Sans engagement.</span></li>
+      <li><span class="n">2</span><b>J'écris, je construis</b><span>Les textes, les photos choisies avec vous, le site.</span></li>
+      <li><span class="n">3</span><b>Vous relisez</b><span>Sur votre téléphone. Je corrige ce qui ne va pas.</span></li>
+      <li><span class="n">4</span><b>C'est en ligne</b><span>Sur un domaine à votre nom, relié à votre fiche Google.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tuile gris centre" id="realisations" aria-labelledby="t-reals">
+  <div class="wrap">
+    <h2 id="t-reals">Ce que j'ai déjà fait.</h2>
+    <p class="chapeau">Un client, et mes deux propres entreprises.</p>
+    <div class="reals">
+      <a class="real gr large" href="/realisations/general-robotics">
+        <span class="q">Client</span><h3>General Robotics</h3>
+        <p>Le site en anglais d'un fabricant d'actionneurs pour robots.</p>
+        <span class="lien">Voir la réalisation</span>
+        <div class="duo" aria-hidden="true">
+          <div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue"><img class="fixe" src="/assets/img/general-robotics-900.webp" alt="" width="900" height="675" loading="lazy" decoding="async"></div></div><div class="mac-socle"></div></div>
+          <div class="iphone"><div class="corps"><i class="b-action"></i><i class="b-plus"></i><i class="b-moins"></i><i class="b-veille"></i><i class="b-camera"></i><div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue"><img class="fixe" src="/assets/img/mob-general-robotics.webp" alt="" width="500" height="1082" loading="lazy" decoding="async"></div></div></div></div>
+        </div>
+      </a>
+      <a class="real sc" href="/realisations/south-conciergerie">
+        <span class="q">Mon entreprise</span><h3>South Conciergerie</h3>
+        <p>Ma conciergerie de locations saisonnières à Montpellier.</p>
+        <span class="lien">Voir la réalisation</span>
+        <div class="duo" aria-hidden="true">
+          <div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue"><img class="fixe" src="/assets/img/southconciergerie-900.webp" alt="" width="900" height="675" loading="lazy" decoding="async"></div></div><div class="mac-socle"></div></div>
+          <div class="iphone"><div class="corps"><i class="b-action"></i><i class="b-plus"></i><i class="b-moins"></i><i class="b-veille"></i><i class="b-camera"></i><div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue"><img class="fixe" src="/assets/img/mob-southconciergerie.webp" alt="" width="500" height="1082" loading="lazy" decoding="async"></div></div></div></div>
+        </div>
+      </a>
+      <a class="real ik" href="/realisations/iksee">
+        <span class="q">Mon entreprise</span><h3>Iksee</h3>
+        <p>Mon standard téléphonique qui répond quand personne ne peut décrocher.</p>
+        <span class="lien">Voir la réalisation</span>
+        <div class="duo" aria-hidden="true">
+          <div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue"><img class="fixe" src="/assets/img/iksee-900.webp" alt="" width="900" height="675" loading="lazy" decoding="async"></div></div><div class="mac-socle"></div></div>
+          <div class="iphone"><div class="corps"><i class="b-action"></i><i class="b-plus"></i><i class="b-moins"></i><i class="b-veille"></i><i class="b-camera"></i><div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue"><img class="fixe" src="/assets/img/mob-iksee.webp" alt="" width="500" height="1082" loading="lazy" decoding="async"></div></div></div></div>
+        </div>
+      </a>
+    </div>
+    <p class="toutes"><a class="lien" href="/realisations">Toutes les réalisations et les démos</a></p>
+  </div>
+</section>
+
+<section class="tuile" id="moi" aria-labelledby="t-moi">
+  <div class="wrap">
+    <div class="moi">
+      <div class="photo"><div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="21" r="10"/><path d="M8 50c3-11 11-16 20-16s17 5 20 16"/></svg>Photo de Dorian<br>(à fournir&nbsp;: portrait, lumière du jour)</div></div>
       <div>
-        <h1 id="t-objet">Votre site internet, au prix écrit d'avance&nbsp;: <span class="price"><span class="write" style="--w:1s;--d:.5s">599&nbsp;€</span><svg class="draw" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path style="--w:1.5s" d="M34 56C12 34 58 9 112 9s84 14 78 34-62 29-110 26S2 56 18 31C28 17 58 9 86 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
-        <p class="lede">Je m'appelle Dorian. Je fais des sites vitrines pour les artisans et les commerçants de Montpellier et alentours. Seul, du premier appel à la mise en ligne.</p>
-
-        <div class="hero-grid">
-          <div>
-            <table class="dtable">
-              <caption class="sr-only">Le devis type d'un site vitrine</caption>
-              <thead><tr><th scope="col">Désignation</th><th scope="col" class="r">Montant</th></tr></thead>
-              <tbody>
-                <tr><td><a href="/creation-site-internet#pages">Site vitrine, jusqu'à 5&nbsp;pages</a></td><td class="r"><span class="hand num write" style="--w:2s;--d:.35s">599,00</span></td></tr>
-                <tr><td><a href="/creation-site-internet#textes">Textes écrits avec vous</a></td><td class="r"><span class="hand write" style="--w:2.15s;--d:.3s">inclus</span></td></tr>
-                <tr><td><a href="/creation-site-internet#mobile">Pensé pour le téléphone</a></td><td class="r"><span class="hand write" style="--w:2.3s;--d:.3s">inclus</span></td></tr>
-                <tr><td><a href="/creation-site-internet#contact">Appel, WhatsApp, formulaire</a></td><td class="r"><span class="hand write" style="--w:2.45s;--d:.3s">inclus</span></td></tr>
-                <tr><td><a href="/creation-site-internet#google">Bases du référencement local</a></td><td class="r"><span class="hand write" style="--w:2.6s;--d:.3s">inclus</span></td></tr>
-                <tr><td><a href="/creation-site-internet#domaine">Domaine à votre nom</a></td><td class="r"><span class="hand write" style="--w:2.75s;--d:.3s">inclus</span></td></tr>
-              </tbody>
-            </table>
-            <div class="dtotal">
-              <span class="lbl">TVA non applicable, art. 293&nbsp;B du CGI<br>Total net à payer</span>
-              <span class="tot num"><span class="write" style="--w:3s;--d:.4s">599,00&nbsp;€</span><svg class="draw" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path style="--w:3.35s" d="M26 46C12 26 64 9 114 10s78 12 72 30-58 25-104 23S4 52 16 31C24 18 50 11 76 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-            </div>
-            <p class="dalt"><span class="lbl">Ou en 12 fois, pour les pros</span><span class="hand">0&nbsp;€ au départ, puis 59&nbsp;€/mois, 708&nbsp;€ au total</span></p>
-          </div>
-
-          <form class="accord-box" action="/api/contact" method="post" data-rappel>
-            <span class="ttl">Bon pour accord</span>
-            <p class="small">Laissez votre numéro, je vous rappelle moi-même.</p>
-            <label class="line-in"><span class="lbl">Votre téléphone</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="06 .. .. .. .." required></label>
-            <input type="hidden" name="besoin" value="Rappel depuis l'accueil">
-            <div class="trap" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-            <p class="form-err" role="alert"></p>
-            <div class="btns">
-              <button class="btn btn--ok" type="submit"><span class="box">{{CHECK}}</span>Rappelez-moi</button>
-            </div>
-            <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même.</p>
-            <p class="or"><span>ou appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-            <span class="note">c'est moi qui décroche<svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 24c9 2 22-2 31-14M34 10l-9 1M34 10l-1 9"/></svg></span>
-          </form>
-        </div>
+        <h2 id="t-moi">Vous parlez toujours à la même personne.</h2>
+        <p class="t">Je travaille seul, depuis chez moi, à Montferrier-sur-Lez. Celui qui vous répond au téléphone est celui qui écrit vos textes et monte votre site. <a href="/a-propos">Qui suis-je</a></p>
+        <ul class="non" aria-label="Ce que je ne fais pas">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Promettre la première page de Google</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Vous faire signer une location sur quatre ans</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>Garder votre site ou votre domaine</li>
+        </ul>
       </div>
-    </section>
+    </div>
+    <p class="aussi-t">Et pour les images de votre site</p>
+    <p>J'ai un drone, une caméra 360° et des lunettes Ray-Ban Meta. Je peux faire les photos moi-même.</p>
+    <div class="aussi">
+      <a href="/photo-video-drone"><video data-loop muted playsinline loop preload="none" poster="/assets/img/drone-littoral-poster.webp" aria-hidden="true"><source src="/assets/video/drone-littoral.mp4" type="video/mp4"></video><span>Photo et vidéo par drone</span></a>
+      <a href="/visite-virtuelle-360"><img src="/assets/img/visite-piscine.webp" alt="" width="900" height="506" loading="lazy" decoding="async"><span>Visite virtuelle 360°</span></a>
+      <a class="produit" href="/location-materiel-montpellier"><img src="/assets/img/location/insta360-x5-600.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><span>Location de matériel</span></a>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-steps">
-      <span class="lbl">Déroulement</span>
-      <div>
-        <div class="intro">
-          <h2 id="t-steps">Quatre étapes, un seul interlocuteur</h2>
-          <p>Pas d'agence à visiter&nbsp;: je travaille de chez moi, par téléphone, visio et messages. Autour de Montferrier, je peux aussi passer vous voir.</p>
-        </div>
-        <ol class="coupons">
-          <li><span class="n">1</span><h3>Vous m'appelez</h3><p>On parle de votre métier et de ce que vous voulez montrer.</p><span class="note">sans engagement</span></li>
-          <li><span class="n">2</span><h3>J'écris, je construis</h3><p>Les textes, les photos choisies avec vous, le site.</p></li>
-          <li><span class="n">3</span><h3>Vous relisez</h3><p>Sur votre téléphone. Je corrige ce qui ne va pas.</p></li>
-          <li><span class="n">4</span><h3>C'est en ligne</h3><p>Sur un domaine à votre nom, relié à votre fiche Google.</p><span class="note">à votre nom&nbsp;!</span></li>
-        </ol>
-      </div>
-    </section>
+<section class="tuile gris" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 class="centre" id="t-faq">Les questions qu'on me pose.</h2>
+    <div class="faq">
+      <details><summary>Combien coûte un site internet pour un artisan&nbsp;?</summary><p>Chez moi, 599&nbsp;€ payés en une fois. Pour un professionnel, aussi 0&nbsp;€ au départ puis 59&nbsp;€ par mois pendant 12 mois. Je suis en franchise de TVA&nbsp;: le prix affiché est le prix payé.</p></details>
+      <details><summary>Le site m'appartient-il&nbsp;?</summary><p>Oui. Le nom de domaine est enregistré à votre nom dès le premier jour, pas au mien. Si vous partez, vous partez avec.</p></details>
+      <details><summary>Je dois écrire les textes moi-même&nbsp;?</summary><p>Non. On en parle au téléphone, j'écris, vous relisez et vous corrigez.</p></details>
+      <details><summary>Vous me garantissez d'être premier sur Google&nbsp;?</summary><p>Non, et personne ne peut le garantir honnêtement. Je fais ce qui dépend du site&nbsp;: titres, descriptions, vitesse, liaison avec votre fiche Google.</p></details>
+      <details><summary>Vous venez sur place&nbsp;?</summary><p>Le premier rendez-vous se fait par téléphone ou en visio. Autour de Montferrier-sur-Lez, je peux passer vous voir si c'est utile.</p></details>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" id="pieces" aria-labelledby="t-pj">
-      <span class="lbl">Pièces jointes</span>
-      <div>
-        <div class="intro">
-          <h2 id="t-pj">Ce que j'ai déjà fait</h2>
-          <p>Un client, deux entreprises à moi, et des démos tamponnées comme telles. <a class="more" href="/realisations">Toutes les réalisations</a></p>
-        </div>
-        <div class="pj">
-          <a class="print pj-main" href="/realisations/general-robotics">
-            <figure>
-              {{CLIP}}
-              <img src="/assets/img/carnet/general-robotics-960.webp" srcset="/assets/img/carnet/general-robotics-480.webp 480w, /assets/img/carnet/general-robotics-960.webp 960w" sizes="(max-width: 960px) 90vw, 560px" alt="Page d'accueil du site General Robotics" width="960" height="600" loading="lazy" decoding="async">
-            </figure>
-            <div class="cap"><span class="prov prov--client">Client</span><h3>General Robotics</h3><p>Le site en anglais d'un fabricant d'actionneurs pour robots.</p></div>
-          </a>
-          <div class="pj-side">
-            <a class="print" href="/realisations/south-conciergerie">
-              <figure>
-                {{CLIP}}
-                <img src="/assets/img/carnet/south-conciergerie-960.webp" srcset="/assets/img/carnet/south-conciergerie-480.webp 480w, /assets/img/carnet/south-conciergerie-960.webp 960w" sizes="(max-width: 960px) 90vw, 380px" alt="Page d'accueil du site South Conciergerie" width="960" height="505" loading="lazy" decoding="async">
-              </figure>
-              <div class="cap"><span class="prov">Mon entreprise</span><h3>South Conciergerie</h3><p>Ma conciergerie Airbnb à Montpellier.</p></div>
-            </a>
-            <a class="print" href="/realisations/iksee">
-              <figure>
-                {{CLIP}}
-                <img src="/assets/img/carnet/iksee-960.webp" srcset="/assets/img/carnet/iksee-480.webp 480w, /assets/img/carnet/iksee-960.webp 960w" sizes="(max-width: 960px) 90vw, 380px" alt="Page d'accueil du site Iksee" width="960" height="490" loading="lazy" decoding="async">
-              </figure>
-              <div class="cap"><span class="prov">Mon entreprise</span><h3>Iksee</h3><p>Mon standard téléphonique qui répond quand personne ne peut décrocher.</p></div>
-            </a>
-          </div>
-          <div class="demos">
-            <div class="cap"><h3>Des démos par métier</h3><p class="small">Des sites fictifs, pour vous montrer le rendu. Ce ne sont pas des clients.</p></div>
-            <a class="print" href="/site-internet-paysagiste" style="--r:-1.5deg"><figure><img src="/assets/img/carnet/demo-paysagiste-480.webp" alt="Démo : site d'un paysagiste" width="480" height="300" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Paysagiste</h3></a>
-            <a class="print" href="/demos/barbier" style="--r:1.2deg"><figure><img src="/assets/img/carnet/demo-barbier-480.webp" alt="Démo : site d'un barbier" width="480" height="300" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Barbier</h3></a>
-            <a class="print" href="/demos/bistrot" style="--r:-0.6deg"><figure><img src="/assets/img/carnet/demo-bistrot-480.webp" alt="Démo : site d'un bistrot" width="480" height="300" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Bistrot</h3></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="part row" id="reglement" aria-labelledby="t-pay">
-      <span class="lbl">Règlement</span>
-      <div>
-        <div class="intro">
-          <h2 id="t-pay">Deux façons de payer, le même site</h2>
-          <p>Pas de société de financement, pas de location sur quatre ans. Ce qui est écrit est ce que vous payez. <a class="more" href="/combien-coute-un-site-internet-a-montpellier">Le détail des tarifs</a></p>
-        </div>
-        <div class="pay">
-          <div class="opt">
-            <div class="opt-head"><span class="box"></span>Comptant</div>
-            <span class="big num">599&nbsp;€</span>
-            <p>TVA non applicable. Payé à la mise en ligne, et le site est à vous.</p>
-            <span class="tbc">Hébergement et domaine la 1re année&nbsp;: à confirmer</span>
-          </div>
-          <div class="opt">
-            <div class="opt-head"><span class="box"></span>Au mois, pour les pros</div>
-            <span class="big num">0&nbsp;€ puis 59&nbsp;€/mois</span>
-            <p>Pendant 12 mois, 708&nbsp;€ au total, hébergement et petites modifications compris. Vous arrêtez quand vous voulez&nbsp;: vous payez ce qui manque pour arriver à 599&nbsp;€.</p>
-            <table class="exit">
-              <thead><tr><th scope="col">Vous arrêtez après</th><th scope="col">Il reste à payer</th></tr></thead>
-              <tbody>
-                <tr><td>1 mois</td><td class="hand">540&nbsp;€</td></tr>
-                <tr><td>4 mois</td><td class="hand">363&nbsp;€</td></tr>
-                <tr><td>8 mois</td><td class="hand">127&nbsp;€</td></tr>
-                <tr><td>10 mois</td><td class="hand">9&nbsp;€</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="part row" id="emetteur" aria-labelledby="t-me">
-      <span class="lbl">Émetteur</span>
-      <div class="emitter">
-        <div class="card-wrap">
-          <div class="bcard">
-            <span class="staple" aria-hidden="true"></span>
-            <div class="ph"><span class="lbl">Ta photo ici<br>portrait,<br>lumière du jour</span></div>
-            <div class="who">
-              <div><div class="nm">Dorian</div><div class="co">L'Agence du Sud<br>Sites internet</div></div>
-              <div class="tel">{{TEL}}</div>
-            </div>
-          </div>
-          <span class="note"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M45 26C34 28 20 22 13 9M13 9l9 1M13 9l1 9"/></svg>la seule personne à qui vous parlerez</span>
-        </div>
-        <div class="txt">
-          <h2 id="t-me">Émetteur du devis&nbsp;: moi, et personne d'autre</h2>
-          <p>Je travaille seul, depuis chez moi, à Montferrier-sur-Lez. La personne qui vous répond au téléphone est celle qui écrit vos textes et monte votre site.</p>
-          <p>J'ai aussi un drone, une caméra 360° et des lunettes Ray-Ban Meta&nbsp;: si votre site a besoin de photos, je peux les faire. <a class="more" href="/a-propos">Qui suis-je</a></p>
-          <div>
-            <span class="lbl">Ce que je ne fais pas</span>
-            <ul class="cross">
-              <li><s>Promettre la première page Google</s></li>
-              <li><s>Vous faire signer une location</s></li>
-              <li><s>Garder votre site ou votre domaine</s></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="part row" id="lieu" aria-labelledby="t-zone">
-      <span class="lbl">Lieu d'intervention</span>
-      <div class="zone">
-        <div class="txt">
-          <h2 id="t-zone">Montpellier et alentours</h2>
-          <p>Je travaille surtout avec les commerces et les artisans du nord de Montpellier. Le premier contact se fait par téléphone ou en visio, où que vous soyez.</p>
-          <p><a class="more" href="/zone-intervention">Voir la zone d'intervention en détail</a></p>
-        </div>
-        <svg class="sketch" viewBox="0 0 600 430" role="img" aria-labelledby="t-sketch">
-          <title id="t-sketch">Croquis des communes&nbsp;: Saint-Gély-du-Fesc, Saint-Clément-de-Rivière, Prades-le-Lez, Montferrier-sur-Lez, Clapiers, Jacou, Castelnau-le-Lez et Montpellier</title>
-          <g fill="none" stroke="#2e2e9e" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M58 70C140 4 420-6 566 140S526 424 362 412 22 280 58 70Z" stroke-width="1.8" stroke-dasharray="7 8" opacity=".7"/>
-            <path d="M318 6C328 48 312 92 306 132S326 192 378 222 428 300 432 344 440 404 446 428" stroke-width="2.4" opacity=".55"/>
-          </g>
-          <g fill="#2e2e9e">
-            <circle cx="84" cy="79" r="4.5"/><circle cx="228" cy="113" r="4.5"/><circle cx="320" cy="61" r="4.5"/>
-            <circle cx="288" cy="165" r="6"/><circle cx="416" cy="200" r="4.5"/><circle cx="508" cy="189" r="4.5"/>
-            <circle cx="464" cy="286" r="4.5"/><circle cx="368" cy="362" r="7"/>
-          </g>
-          <circle cx="288" cy="165" r="13" fill="none" stroke="#2e2e9e" stroke-width="1.8"/>
-          <text x="96" y="70">Saint-Gély-du-Fesc</text>
-          <text x="150" y="140">Saint-Clément-de-Rivière</text>
-          <text x="334" y="56">Prades-le-Lez</text>
-          <text x="270" y="190" text-anchor="end">Montferrier-sur-Lez</text>
-          <text x="270" y="210" text-anchor="end" class="sk-sub">c'est là que je travaille</text>
-          <text x="428" y="214">Clapiers</text>
-          <text x="508" y="172" text-anchor="middle">Jacou</text>
-          <text x="476" y="300">Castelnau</text>
-          <text x="388" y="372" class="big">Montpellier</text>
-          <text x="330" y="262" class="sk-river" transform="rotate(38 330 262)">le Lez</text>
-          <text x="20" y="420" class="sk-foot">croquis, pas à l'échelle</text>
-        </svg>
-      </div>
-    </section>
-
-    <section class="part row" aria-labelledby="t-faq">
-      <span class="lbl">Conditions</span>
-      <div>
-        <div class="intro"><h2 id="t-faq">Conditions, en clair</h2></div>
-        <div class="faq">
-          <details open><summary><span class="lbl">Art. 1</span>Combien coûte un site internet pour un artisan&nbsp;?</summary><p>Chez moi, 599&nbsp;€ payés en une fois, ou, pour un professionnel, 0&nbsp;€ au départ puis 59&nbsp;€ par mois pendant 12 mois. Je suis en franchise de TVA&nbsp;: le prix affiché est le prix payé.</p></details>
-          <details><summary><span class="lbl">Art. 2</span>Le site m'appartient-il&nbsp;?</summary><p>Oui. Le nom de domaine est enregistré à votre nom dès le premier jour, pas au mien. Si vous partez, vous partez avec.</p></details>
-          <details><summary><span class="lbl">Art. 3</span>Je dois écrire les textes moi-même&nbsp;?</summary><p>Non. On en parle au téléphone, j'écris, vous relisez et vous corrigez.</p></details>
-          <details><summary><span class="lbl">Art. 4</span>Vous me garantissez d'être premier sur Google&nbsp;?</summary><p>Non, et personne ne peut le garantir honnêtement. Je fais ce qui dépend du site&nbsp;: titres, descriptions, vitesse, liaison avec votre fiche Google.</p></details>
-          <details><summary><span class="lbl">Art. 5</span>Vous venez sur place&nbsp;?</summary><p>Le premier rendez-vous se fait par téléphone ou en visio. Autour de Montferrier-sur-Lez, je peux passer vous voir si c'est utile.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="part row" id="accord" aria-labelledby="t-accord">
-      <span class="lbl">Accord</span>
-      <div class="final">
-        <div class="intro">
-          <h2 id="t-accord">On en parle&nbsp;?</h2>
-          <p class="lede">Deux lignes à remplir, et je vous rappelle moi-même.</p>
-          <p class="or"><span>Ou appelez directement le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-        </div>
-        <form class="accord-box" action="/api/contact" method="post" data-rappel>
-          <span class="stamp stamp-big" aria-hidden="true">Bon pour accord</span>
-          <span class="ttl">Demande de rappel</span>
-          <label class="line-in"><span class="lbl">Prénom</span><input name="prenom" autocomplete="given-name" placeholder="Votre prénom" maxlength="120"></label>
-          <label class="line-in"><span class="lbl">Téléphone</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 .. .. .. .." required maxlength="40"></label>
-          <label class="line-in"><span class="lbl">Métier et commune</span><input name="metier" placeholder="Plombier à Jacou" maxlength="120"></label>
-          <div class="trap" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-          <p class="form-err" role="alert"></p>
-          <div class="btns"><button class="btn btn--ok" type="submit"><span class="box">{{CHECK}}</span>Bon pour accord&nbsp;: rappelez-moi</button></div>
-          <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même. Dorian</p>
-          <p class="small">Votre numéro sert uniquement à vous rappeler. <a href="/confidentialite">Confidentialité</a></p>
-        </form>
-      </div>
-    </section>
+<section class="tuile centre contact" id="contact" aria-labelledby="t-contact" data-boite>
+  <div class="wrap">
+    <h2 id="t-contact">On en parle&nbsp;?</h2>
+    <p class="chapeau">Laissez votre numéro, je vous rappelle moi-même.</p>
+    <form class="form" action="/api/contact" method="post" data-rappel>
+      <label><span>Prénom</span><input name="prenom" autocomplete="given-name" placeholder="Julie" maxlength="120"></label>
+      <label><span>Téléphone</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required maxlength="40"></label>
+      <label><span>Métier et commune</span><input name="metier" placeholder="Fleuriste à Clapiers" maxlength="120"></label>
+      <div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit">Rappelez-moi</button>
+      <p class="form-err" role="alert"></p>
+    </form>
+    <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même. Dorian</p>
+    <p class="rgpd">Votre numéro sert uniquement à vous rappeler. <a href="/confidentialite">Confidentialité</a></p>
+    <a class="tel-geant num" href="{{TEL_HREF}}">{{TEL}}</a>
+    <p class="ou">ou <a href="{{WHATSAPP}}">écrivez-moi sur WhatsApp</a></p>
+  </div>
+</section>

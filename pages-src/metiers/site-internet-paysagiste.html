@@ -19,19 +19,6 @@
       ""
     ]
   ],
-  "tete": {
-    "libelle": "Devis détaillé",
-    "champs": [
-      [
-        "Métier",
-        "paysagiste"
-      ],
-      [
-        "Prix",
-        "599 €"
-      ]
-    ]
-  },
   "schema": [
     {
       "@type": "Service",
@@ -63,116 +50,67 @@
         "url": "https://lagencedusud.com/combien-coute-un-site-internet-a-montpellier"
       }
     }
-  ]
+  ],
+  "style": "vitrine"
 } -->
-    <section class="hero row" aria-labelledby="t-objet">
-      <span class="lbl">Objet</span>
-      <div>
-        <h1 id="t-objet">Un site internet pour paysagiste, à Montpellier et alentours</h1>
-        <p class="lede">Un jardin se vend en images. Votre site montre vos réalisations avant et après, explique l'entretien que vous proposez, et dit clairement dans quelles communes vous intervenez.</p>
-        <div class="hero-grid">
-          <div>
-            <table class="dtable">
-              <caption class="sr-only">Ce que comprend le site</caption>
-              <thead><tr><th scope="col">Désignation</th><th scope="col" class="r">Montant</th></tr></thead>
-              <tbody>
-                <tr><td>Vos réalisations, avant et après</td><td class="r"><span class="hand write" style="--w:0.90s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Création, entretien, taille, arrosage&nbsp;: une prestation par bloc</td><td class="r"><span class="hand write" style="--w:1.05s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Vos contrats d'entretien à l'année</td><td class="r"><span class="hand write" style="--w:1.20s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Votre zone d'intervention, commune par commune</td><td class="r"><span class="hand write" style="--w:1.35s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Demande de devis ou de visite</td><td class="r"><span class="hand write" style="--w:1.50s;--d:.3s">inclus</span></td></tr>
-              </tbody>
-            </table>
-            <div class="dtotal">
-              <span class="lbl">TVA non applicable, art. 293&nbsp;B du CGI<br>Total net à payer</span>
-              <span class="tot num"><span class="write" style="--w:1.8s;--d:.4s">599,00&nbsp;€</span><svg class="draw" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path style="--w:2.15s" d="M26 46C12 26 64 9 114 10s78 12 72 30-58 25-104 23S4 52 16 31C24 18 50 11 76 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-            </div>
-            <p class="small">Ou, pour un professionnel, 0&nbsp;€ au départ, puis 59&nbsp;€ par mois pendant 12 mois. <a href="/combien-coute-un-site-internet-a-montpellier">Les deux formules en détail</a>.</p>
-          </div>
-          <form class="accord-box" action="/api/contact" method="post" data-rappel>
-            <span class="ttl">Bon pour accord</span>
-            <p class="small">Laissez votre numéro, je vous rappelle moi-même pour parler de votre paysagiste.</p>
-            <label class="line-in"><span class="lbl">Votre téléphone</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="06 .. .. .. .." required maxlength="40"></label>
-            <input type="hidden" name="besoin" value="Site internet paysagiste">
-            <div class="trap" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-            <p class="form-err" role="alert"></p>
-            <div class="btns"><button class="btn btn--ok" type="submit"><span class="box">{{CHECK}}</span>Rappelez-moi</button></div>
-            <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même.</p>
-            <p class="or"><span>ou appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          </form>
-        </div>
-      </div>
-    </section>
+<section class="tete" aria-labelledby="t-h1">
+  <h1 id="t-h1">Un site internet pour paysagiste, à Montpellier et alentours.</h1>
+  <p class="sous">Un jardin se vend en images. Votre site montre vos réalisations avant et après, explique l'entretien que vous proposez, et dit clairement dans quelles communes vous intervenez.</p>
+  <div class="actions"><a class="btn" href="#contact">Demander mon site</a><a class="lien" href="#demo">Voir une démo</a></div>
+  {{APPAREILS demo="paysagiste" alt="Démo : un site de démonstration qui défile sur un ordinateur et un téléphone" prio="oui"}}
+</section>
+<p class="legende-cas"><span class="tampon">DÉMO</span> Racines &amp; Cie n'existe pas&nbsp;: c'est un site de démonstration.</p>
+<section class="bloc" aria-labelledby="t-compris">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-compris">Ce que comprend le site.</h2><p>Tout est compris dans les 599&nbsp;€.</p></div>
+    <ul class="coches deux liste-centre">
+      <li>Vos réalisations, avant et après</li>
+      <li>Création, entretien, taille, arrosage&nbsp;: une prestation par bloc</li>
+      <li>Vos contrats d'entretien à l'année</li>
+      <li>Votre zone d'intervention, commune par commune</li>
+      <li>Demande de devis ou de visite</li>
+    </ul>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-besoins">
-      <span class="lbl">Besoins</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-besoins">Ce que vos clients cherchent</h2>
-          <p>Le site est construit autour des questions que vos clients se posent avant d'appeler, dans l'ordre où ils se les posent.</p>
-          <p>Les photos au téléphone suffisent souvent, prises au bon moment&nbsp;: tôt le matin ou en fin de journée. Je trie, je recadre, je corrige la lumière.</p>
-        </div>
-        <ul class="ticks ticks--one">
-          <li><span>À quoi ressemblera mon jardin&nbsp;?</span><span class="hand">avant, après</span></li>
-          <li><span>Vous entretenez aussi&nbsp;?</span><span class="hand">contrats à l'année</span></li>
-          <li><span>Vous venez jusqu'ici&nbsp;?</span><span class="hand">la zone</span></li>
-          <li><span>Le crédit d'impôt</span><span class="hand">si vous y ouvrez droit</span></li>
-          <li><span>Un ordre de prix</span><span class="hand">devis, visite</span></li>
-          <li><span>Des plantes qui tiennent l'été</span><span class="hand">votre savoir-faire</span></li>
-        </ul>
-      </div>
-    </section>
+<section class="bloc gris" id="besoins" aria-labelledby="t-besoins">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-besoins">Ce que vos clients cherchent.</h2><p>Le site est construit autour des questions que vos clients se posent avant d'appeler, dans l'ordre où ils se les posent.</p><p>Les photos au téléphone suffisent souvent, prises au bon moment&nbsp;: tôt le matin ou en fin de journée. Je trie, je recadre, je corrige la lumière.</p></div>
+    <div class="cartes"><div class="carte"><h3>À quoi ressemblera mon jardin&nbsp;?</h3><p>avant, après</p></div><div class="carte"><h3>Vous entretenez aussi&nbsp;?</h3><p>contrats à l'année</p></div><div class="carte"><h3>Vous venez jusqu'ici&nbsp;?</h3><p>la zone</p></div><div class="carte"><h3>Le crédit d'impôt</h3><p>si vous y ouvrez droit</p></div><div class="carte"><h3>Un ordre de prix</h3><p>devis, visite</p></div><div class="carte"><h3>Des plantes qui tiennent l'été</h3><p>votre savoir-faire</p></div></div>
+  </div>
+</section>
 
-    <section class="part row" id="demo" aria-labelledby="t-demo">
-      <span class="lbl">Démo</span>
-      <div class="split split--wide">
-        <a class="print print--demo" href="/demos/paysagiste"><figure>{{CLIP}}<img src="/assets/img/carnet/demo-paysagiste-960.webp" srcset="/assets/img/carnet/demo-paysagiste-480.webp 480w, /assets/img/carnet/demo-paysagiste-960.webp 960w" sizes="(max-width: 960px) 90vw, 560px" alt="Démo : accueil du site d'un paysagiste fictif" width="960" height="600" loading="lazy" decoding="async"><span class="stamp stamp--center">Démo</span></figure></a>
-        <div class="stack">
-          <h2 id="t-demo">À quoi ça ressemble</h2>
-          <p>Racines &amp; Cie n'existe pas&nbsp;: c'est un site de démonstration. Il montre le rendu d'un site de paysagiste&nbsp;: grandes photos, comparateur avant-après, prestations, zone, demande de devis.</p>
-          <p class="small">Le commerce, les noms, les avis et les chiffres de la démo sont inventés.</p>
-          <p><a class="more" href="/demos/paysagiste">Ouvrir la démo</a></p>
-        </div>
-      </div>
-    </section>
+<section class="bloc" id="demo" aria-labelledby="t-demo">
+  <div class="wrap cote">
+    <div>
+      <h2 id="t-demo">À quoi ça ressemble.</h2>
+      <p>Racines &amp; Cie n'existe pas&nbsp;: c'est un site de démonstration. Il montre le rendu d'un site de paysagiste&nbsp;: grandes photos, comparateur avant-après, prestations, zone, demande de devis.</p>
+      <p><small class="tampon">DÉMO</small> Le commerce, les noms, les avis et les chiffres de la démo sont inventés.</p>
+      <a class="lien" href="/demos/paysagiste">Ouvrir la démo</a>
+    </div>
+    {{APPAREILS demo="paysagiste"}}
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-trouve">
-      <span class="lbl">Google</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-trouve">Être trouvé près de chez vous</h2>
-        </div>
-        <div class="stack">
-          <p>On cherche un paysagiste par commune, et on regarde d'abord les photos. Le site nomme les communes où vous intervenez, montre vos réalisations, et il est relié à votre fiche Google.</p>
-          <p>Je ne promets pas de place dans les résultats. Je fais tout ce qui dépend du site.</p>
-          <p><a class="more" href="/zone-intervention">Ma zone d'intervention</a></p>
-        </div>
-      </div>
-    </section>
+<section class="bloc gris" id="trouve" aria-labelledby="t-trouve">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-trouve">Être trouvé près de chez vous.</h2><p>On cherche un paysagiste par commune, et on regarde d'abord les photos. Le site nomme les communes où vous intervenez, montre vos réalisations, et il est relié à votre fiche Google.</p><p>Je ne promets pas de place dans les résultats. Je fais tout ce qui dépend du site.</p><a class="lien" href="/zone-intervention">Ma zone d'intervention</a></div>
+    
+  </div>
+</section>
 
-    <section class="part row" id="faq" aria-labelledby="t-faq">
-      <span class="lbl">Conditions</span>
-      <div>
-        <div class="intro"><h2 id="t-faq">Les questions qu'on me pose</h2></div>
-        <div class="faq">
-          <details open><summary><span class="lbl">Art. 1</span>Le site peut-il parler du crédit d'impôt&nbsp;?</summary><p>Oui, si votre activité y ouvre droit, par exemple pour l'entretien du jardin d'un particulier dans le cadre des services à la personne. Je reprends ce que vous m'indiquez, sans l'inventer&nbsp;: c'est à vous de confirmer votre situation.</p></details>
-          <details><summary><span class="lbl">Art. 2</span>Je travaille surtout au bouche-à-oreille, un site sert-il à quelque chose&nbsp;?</summary><p>Oui. La personne à qui l'on vous recommande cherche votre nom sur Google avant d'appeler. Elle doit tomber sur vos réalisations et votre numéro, pas sur rien.</p></details>
-          <details><summary><span class="lbl">Art. 3</span>Je n'ai pas de belles photos de mes jardins</summary><p>Les photos prises au téléphone suffisent souvent. Je trie, je recadre et je corrige la lumière. Je peux aussi venir photographier un jardin terminé, sur devis.</p></details>
-          <details><summary><span class="lbl">Art. 4</span>Combien coûte le site&nbsp;?</summary><p>599&nbsp;€ payés en une fois, ou, pour un professionnel, 0&nbsp;€ au départ puis 59&nbsp;€ par mois pendant 12 mois. TVA non applicable. <a href="/combien-coute-un-site-internet-a-montpellier">Le détail des deux formules</a>.</p></details>
-        </div>
-      </div>
-    </section>
+<section class="bloc" id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 class="centre" id="t-faq">Les questions qu'on me pose.</h2>
+    <div class="faq">
+      <details><summary>Le site peut-il parler du crédit d'impôt&nbsp;?</summary><p>Oui, si votre activité y ouvre droit, par exemple pour l'entretien du jardin d'un particulier dans le cadre des services à la personne. Je reprends ce que vous m'indiquez, sans l'inventer&nbsp;: c'est à vous de confirmer votre situation.</p></details>
+      <details><summary>Je travaille surtout au bouche-à-oreille, un site sert-il à quelque chose&nbsp;?</summary><p>Oui. La personne à qui l'on vous recommande cherche votre nom sur Google avant d'appeler. Elle doit tomber sur vos réalisations et votre numéro, pas sur rien.</p></details>
+      <details><summary>Je n'ai pas de belles photos de mes jardins</summary><p>Les photos prises au téléphone suffisent souvent. Je trie, je recadre et je corrige la lumière. Je peux aussi venir photographier un jardin terminé, sur devis.</p></details>
+      <details><summary>Combien coûte le site&nbsp;?</summary><p>599&nbsp;€ payés en une fois, ou, pour un professionnel, 0&nbsp;€ au départ puis 59&nbsp;€ par mois pendant 12 mois. TVA non applicable. <a href="/combien-coute-un-site-internet-a-montpellier">Le détail des deux formules</a>.</p></details>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-suite">
-      <span class="lbl">Accord</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-suite">On en parle&nbsp;?</h2>
-          <p><a class="more" href="/creation-site-internet">Ce que comprend le site vitrine</a> · <a class="more" href="/realisations">Les réalisations</a></p>
-        </div>
-        <div class="stack">
-          <p class="or"><span>Appelez-moi au</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          <p><a class="btn btn--ok" href="/contact"><span class="box">{{CHECK}}</span>Demander à être rappelé</a></p>
-        </div>
-      </div>
-    </section>
+{{TARIF}}
+
+{{RAPPEL texte="Laissez votre numéro, je vous rappelle moi-même pour parler de votre site." besoin="Site internet paysagiste"}}

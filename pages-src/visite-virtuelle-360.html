@@ -5,8 +5,16 @@
   "description": "Visite virtuelle 360° d'un logement, d'un hôtel ou d'un commerce autour de Montpellier : jusqu'à 15 positions, livrée sur votre site, sans abonnement.",
   "nav": "360",
   "priorite": 0.5,
-  "fil": [["Accueil", "/"], ["Visite virtuelle 360°", ""]],
-  "tete": { "libelle": "Prise de vue", "champs": [["Prestation", "visite 360°"], ["Prix", "90 €"]] },
+  "fil": [
+    [
+      "Accueil",
+      "/"
+    ],
+    [
+      "Visite virtuelle 360°",
+      ""
+    ]
+  ],
   "image": "/assets/img/carnet/360-og.jpg",
   "imageAlt": "Panorama 360° d'un intérieur, extrait d'une visite virtuelle de démonstration",
   "schema": [
@@ -15,117 +23,102 @@
       "@id": "https://lagencedusud.com/visite-virtuelle-360#service",
       "name": "Visite virtuelle 360°",
       "serviceType": "Visite virtuelle 360°",
-      "provider": { "@id": "https://lagencedusud.com/#entreprise" },
-      "areaServed": [{ "@type": "City", "name": "Montpellier" }, { "@type": "AdministrativeArea", "name": "Hérault" }],
+      "provider": {
+        "@id": "https://lagencedusud.com/#entreprise"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Montpellier"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hérault"
+        }
+      ],
       "url": "https://lagencedusud.com/visite-virtuelle-360",
-      "offers": { "@type": "Offer", "name": "Visite virtuelle 360°, bien de moins de 100 m²", "price": "90", "priceCurrency": "EUR" }
+      "offers": {
+        "@type": "Offer",
+        "name": "Visite virtuelle 360°, bien de moins de 100 m²",
+        "price": "90",
+        "priceCurrency": "EUR"
+      }
     }
-  ]
+  ],
+  "style": "vitrine"
 } -->
-    <section class="hero row" aria-labelledby="t-objet">
-      <span class="lbl">Objet</span>
-      <div>
-        <h1 id="t-objet">Visite virtuelle 360°, à Montpellier et alentours</h1>
-        <p class="lede">Vous vendez, louez ou recevez du public&nbsp;? Je viens photographier le lieu et je monte une visite 360° que vos clients parcourent depuis leur téléphone, avant de se déplacer.</p>
-        <div class="hero-grid">
-          <div>
-            <table class="dtable">
-              <caption class="sr-only">Ce que comprend la visite virtuelle 360°</caption>
-              <thead><tr><th scope="col">Désignation</th><th scope="col" class="r">Montant</th></tr></thead>
-              <tbody>
-                <tr><td>Visite virtuelle, jusqu'à 15 positions 360°</td><td class="r"><span class="hand num write" style="--w:.9s;--d:.35s">90,00</span></td></tr>
-                <tr><td>Prise de vue sur place</td><td class="r"><span class="hand write" style="--w:1.05s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Montage et liaison des positions</td><td class="r"><span class="hand write" style="--w:1.2s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Mise en ligne sur votre site</td><td class="r"><span class="hand write" style="--w:1.35s;--d:.3s">inclus</span></td></tr>
-                <tr><td>Abonnement mensuel</td><td class="r"><span class="hand write" style="--w:1.5s;--d:.3s">aucun</span></td></tr>
-              </tbody>
-            </table>
-            <div class="dtotal">
-              <span class="lbl">TVA non applicable, art. 293&nbsp;B du CGI<br>Total net à payer</span>
-              <span class="tot num"><span class="write" style="--w:1.8s;--d:.4s">90,00&nbsp;€</span><svg class="draw" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path style="--w:2.15s" d="M26 46C12 26 64 9 114 10s78 12 72 30-58 25-104 23S4 52 16 31C24 18 50 11 76 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
-            </div>
-            <p class="small">Pour un bien de moins de 100&nbsp;m². Livraison sous 7&nbsp;jours après la prise de vue. Déplacement compris dans un rayon de 30&nbsp;km autour de Montpellier&nbsp;; au-delà, devis avant de venir.</p>
-            <span class="tbc">Prix de l'offre de septembre&nbsp;: à confirmer</span>
-          </div>
-          <form class="accord-box" action="/api/contact" method="post" data-rappel>
-            <span class="ttl">Bon pour accord</span>
-            <p class="small">Laissez votre numéro, je vous rappelle pour convenir de la prise de vue.</p>
-            <label class="line-in"><span class="lbl">Votre téléphone</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="06 .. .. .. .." required maxlength="40"></label>
-            <input type="hidden" name="besoin" value="Visite virtuelle 360°">
-            <div class="trap" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-            <p class="form-err" role="alert"></p>
-            <div class="btns"><button class="btn btn--ok" type="submit"><span class="box">{{CHECK}}</span>Rappelez-moi</button></div>
-            <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même.</p>
-            <p class="or"><span>ou appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          </form>
-        </div>
-      </div>
-    </section>
+<section class="tete" aria-labelledby="t-h1">
+  <h1 id="t-h1">Visite virtuelle 360°, à Montpellier et alentours.</h1>
+  <p class="sous">Vous vendez, louez ou recevez du public&nbsp;? Je viens photographier le lieu et je monte une visite 360° que vos clients parcourent depuis leur téléphone, avant de se déplacer.</p>
+  <div class="actions"><a class="btn" href="#contact">Réserver une prise de vue</a><a class="lien" href="#demos">Essayer une démo</a></div>
+  {{APPAREILS d="/assets/img/visite-maison.webp" m="/assets/img/visite-hotel.webp" alt="Démo 360° : la terrasse d'une maison de maître affichée sur un ordinateur et un téléphone" prio="oui"}}
+</section>
+<p class="legende-cas"><span class="tampon">DÉMO</span> Ces lieux servent de démonstration&nbsp;: ce ne sont pas des travaux de clients.</p>
 
-    <section class="part row" id="demos" aria-labelledby="t-demos">
-      <span class="lbl">Démos</span>
-      <div>
-        <div class="intro">
-          <h2 id="t-demos">Essayez avant de m'appeler</h2>
-          <p>Cinq visites de démonstration, à parcourir dans le navigateur. Faites glisser l'image pour regarder autour de vous.</p>
-        </div>
-        <div class="demos demos--all demos--360">
-          <a class="print" href="/visites/maison" style="--r:-1.2deg"><figure><img src="/assets/img/visite-maison.webp" alt="Démo 360° : terrasse et parc d'une maison de maître" width="900" height="506" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Maison <span class="hand">4 positions</span></h3></a>
-          <a class="print" href="/visites/appartement" style="--r:1deg"><figure><img src="/assets/img/carnet/visite-appartement-800.webp" alt="Démo 360° : studio contemporain avec cuisine et coin nuit" width="800" height="400" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Appartement <span class="hand">1 vue</span></h3></a>
-          <a class="print" href="/visites/hotel" style="--r:-0.6deg"><figure><img src="/assets/img/visite-hotel.webp" alt="Démo 360° : chambre d'hôtel ouvrant sur sa terrasse" width="900" height="506" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Hôtel <span class="hand">1 vue</span></h3></a>
-          <a class="print" href="/visites/piscine" style="--r:0.8deg"><figure><img src="/assets/img/visite-piscine.webp" alt="Démo 360° : une piscine" width="900" height="506" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Piscine <span class="hand">1 vue</span></h3></a>
-          <a class="print" href="/visites/terrasse" style="--r:-1deg"><figure><img src="/assets/img/visite-terrasse.webp" alt="Démo 360° : une terrasse" width="900" height="506" loading="lazy" decoding="async"><span class="stamp">Démo</span></figure><h3>Terrasse <span class="hand">1 vue</span></h3></a>
-        </div>
-        <p class="small demos-note">Ces lieux servent de démonstration&nbsp;: ce ne sont pas des travaux de clients.</p>
-      </div>
-    </section>
+<section class="bande-prix" aria-label="Le prix">
+  <div class="wrap">
+    <p class="gros num">90&nbsp;€</p>
+    <p>Jusqu'à 15 positions 360°, prise de vue, montage et mise en ligne compris. <strong>Aucun abonnement.</strong></p>
+    <small>Pour un bien de moins de 100&nbsp;m². Livraison sous 7&nbsp;jours après la prise de vue. Déplacement compris dans un rayon de 30&nbsp;km autour de Montpellier&nbsp;; au-delà, devis avant de venir. TVA non applicable, art. 293&nbsp;B du CGI. Prix de l'offre de septembre&nbsp;: à confirmer.</small>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-change">
-      <span class="lbl">Usages</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-change">Ce qu'une visite 360° change</h2>
-          <p>Une galerie de photos montre ce que le photographe a choisi. Une visite 360° laisse le visiteur regarder ce qu'il veut&nbsp;: le plafond, l'état du sol, la vue par la fenêtre, la place entre la table et le mur.</p>
-          <p>Elle sert à deux moments&nbsp;: avant la visite, pour que seuls les vrais intéressés se déplacent, et de loin, pour celui qui réserve ou achète sans pouvoir venir.</p>
-        </div>
-        <ul class="ticks ticks--one">
-          <li><span>Immobilier</span><span class="hand">vente, location</span></li>
-          <li><span>Hôtels et gîtes</span><span class="hand">réserver en direct</span></li>
-          <li><span>Commerces, showrooms</span><span class="hand">donner envie de venir</span></li>
-          <li><span>Restaurants, salles</span><span class="hand">la salle privatisable</span></li>
-          <li><span>Chantiers</span><span class="hand">une trace datée</span></li>
-        </ul>
-      </div>
-    </section>
+<section class="bloc" id="demos" aria-labelledby="t-demos">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-demos">Essayez avant de m'appeler.</h2><p>Cinq visites de démonstration, à parcourir dans le navigateur. Faites glisser l'image pour regarder autour de vous.</p></div>
+    <div class="galerie">
+      <a class="media large" href="/visites/maison"><img src="/assets/img/visite-maison.webp" alt="Démo 360° : terrasse et parc d'une maison de maître" width="900" height="506" loading="lazy" decoding="async"></a>
+      <a class="media" href="/visites/appartement"><img src="/assets/img/carnet/visite-appartement-800.webp" alt="Démo 360° : studio contemporain avec cuisine et coin nuit" width="800" height="400" loading="lazy" decoding="async"></a>
+      <a class="media" href="/visites/hotel"><img src="/assets/img/visite-hotel.webp" alt="Démo 360° : chambre d'hôtel ouvrant sur sa terrasse" width="900" height="506" loading="lazy" decoding="async"></a>
+      <a class="media" href="/visites/piscine"><img src="/assets/img/visite-piscine.webp" alt="Démo 360° : une piscine" width="900" height="506" loading="lazy" decoding="async"></a>
+      <a class="media" href="/visites/terrasse"><img src="/assets/img/visite-terrasse.webp" alt="Démo 360° : une terrasse" width="900" height="506" loading="lazy" decoding="async"></a>
+    </div>
+    <ul class="legendes-galerie">
+      <li><a href="/visites/maison">Maison</a> · 4 positions</li><li><a href="/visites/appartement">Appartement</a> · 1 vue</li><li><a href="/visites/hotel">Hôtel</a> · 1 vue</li><li><a href="/visites/piscine">Piscine</a> · 1 vue</li><li><a href="/visites/terrasse">Terrasse</a> · 1 vue</li>
+    </ul>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-plateformes">
-      <span class="lbl">Propriété</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-plateformes">Votre visite, sans abonnement</h2>
-          <p>La plupart des visites virtuelles vivent sur une plateforme facturée au mois. Le jour où l'abonnement s'arrête, le lien ne marche plus, souvent dans une annonce envoyée des mois plus tôt.</p>
-          <p>Chez moi, la visite est un dossier de fichiers posé sur votre propre site. Elle vous est livrée entière, et personne ne peut l'éteindre.</p>
-        </div>
-        <ul class="ticks ticks--one">
-          <li>Aucun abonnement pour qu'elle reste en ligne</li>
-          <li>Aucun cookie, aucun traceur</li>
-          <li>Elle s'ajoute à votre site actuel, quel qu'il soit</li>
-          <li>Les panoramas d'origine vous sont remis</li>
-        </ul>
-      </div>
-    </section>
+<section class="bloc gris" aria-labelledby="t-change">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-change">Ce qu'une visite 360° change.</h2>
+      <p>Une galerie de photos montre ce que le photographe a choisi. Une visite 360° laisse le visiteur regarder ce qu'il veut&nbsp;: le plafond, l'état du sol, la vue par la fenêtre, la place entre la table et le mur.</p>
+      <p>Elle sert à deux moments&nbsp;: avant la visite, pour que seuls les vrais intéressés se déplacent, et de loin, pour celui qui réserve ou achète sans pouvoir venir.</p>
+    </div>
+    <div class="cartes">
+      <div class="carte"><h3>Immobilier</h3><p>Vente, location.</p></div>
+      <div class="carte"><h3>Hôtels et gîtes</h3><p>Réserver en direct.</p></div>
+      <div class="carte"><h3>Commerces, showrooms</h3><p>Donner envie de venir.</p></div>
+      <div class="carte"><h3>Restaurants, salles</h3><p>La salle privatisable.</p></div>
+      <div class="carte"><h3>Chantiers</h3><p>Une trace datée.</p></div>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-suite">
-      <span class="lbl">Aussi</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-suite">Vous préférez la faire vous-même&nbsp;?</h2>
-          <p>Je loue la caméra 360° Insta360 X5 à Montpellier. <a class="more" href="/location-insta360-x5-montpellier">Voir la location de l'Insta360 X5</a></p>
-          <p>Pour les vues du ciel&nbsp;: <a class="more" href="/photo-video-drone">la photo et la vidéo par drone</a>.</p>
-        </div>
-        <div class="stack">
-          <p class="or"><span>Pour réserver une prise de vue, appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          <p><a class="btn btn--ok" href="/contact"><span class="box">{{CHECK}}</span>Demander à être rappelé</a></p>
-        </div>
-      </div>
-    </section>
+<section class="bloc" aria-labelledby="t-plateformes">
+  <div class="wrap cote">
+    <div>
+      <h2 id="t-plateformes">Votre visite, sans abonnement.</h2>
+      <p>La plupart des visites virtuelles vivent sur une plateforme facturée au mois. Le jour où l'abonnement s'arrête, le lien ne marche plus, souvent dans une annonce envoyée des mois plus tôt.</p>
+      <p>Chez moi, la visite est un dossier de fichiers posé sur votre propre site. Elle vous est livrée entière, et personne ne peut l'éteindre.</p>
+    </div>
+    <ul class="coches">
+      <li>Aucun abonnement pour qu'elle reste en ligne</li>
+      <li>Aucun cookie, aucun traceur</li>
+      <li>Elle s'ajoute à votre site actuel, quel qu'il soit</li>
+      <li>Les panoramas d'origine vous sont remis</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloc gris" aria-labelledby="t-aussi">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-aussi">Vous préférez la faire vous-même&nbsp;?</h2></div>
+    <div class="cartes">
+      <a class="carte" href="/location-insta360-x5-montpellier"><h3>Louer l'Insta360 X5</h3><p>La caméra 360° que j'utilise, à Montpellier.</p></a>
+      <a class="carte" href="/photo-video-drone"><h3>Photo et vidéo par drone</h3><p>Pour les vues du ciel.</p></a>
+    </div>
+  </div>
+</section>
+
+{{RAPPEL titre="Réservons votre prise de vue." texte="Laissez votre numéro, je vous rappelle pour convenir de la date." besoin="Visite virtuelle 360°" metier="Gîte à Saint-Gély"}}

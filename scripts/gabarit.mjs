@@ -1,4 +1,4 @@
-// L'Agence du Sud : gabarit commun à toutes les pages du « carnet de devis ».
+// L'Agence du Sud : gabarit commun à toutes les pages (style « Vitrine », refonte de décembre 2026).
 // Utilisé par scripts/assembler.mjs (pages écrites à la main dans pages-src/)
 // et par scripts/construire-location.mjs (pages de location générées depuis data/).
 
@@ -18,11 +18,11 @@ export const EMAIL = 'bonjour@lagencedusud.com';
 // À remplir avant la mise en ligne : le build de production s'arrête tant qu'ils manquent.
 export const ADRESSE = '';     // ex. : 'numéro et rue, 34980 Montferrier-sur-Lez'
 export const MEDIATEUR = null; // ex. : { nom: '…', adresse: '…', site: 'https://…' }
-// Empreinte de carnet.css et carnet.js : elle change dès que l'un des deux change,
+// Empreinte de vitrine.css et vitrine.js : elle change dès que l'un des deux change,
 // ce qui permet de les mettre en cache un an (voir vercel.json).
-export const VERSION_CSS = createHash('sha256')
-  .update(readFileSync(new URL('../assets/carnet.css', import.meta.url)))
-  .update(readFileSync(new URL('../assets/carnet.js', import.meta.url)))
+export const VERSION_VITRINE = createHash('sha256')
+  .update(readFileSync(new URL('../assets/vitrine.css', import.meta.url)))
+  .update(readFileSync(new URL('../assets/vitrine.js', import.meta.url)))
   .digest('hex').slice(0, 10);
 
 // Communes de la zone (ordre du croquis, du nord au sud).
@@ -43,14 +43,10 @@ export const esc = (s) => String(s ?? '')
 // Texte déjà en HTML (entités, insécables) : on n'échappe que les guillemets pour un attribut.
 const attr = (s) => String(s ?? '').replaceAll('"', '&quot;');
 
-export const TICK = '<svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5l4 4.2L16.8 4.6"/></svg>';
-export const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5l4 4.2L16.8 4.6"/></svg>';
-export const CLIP = '<svg class="clip" viewBox="0 0 24 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 14v34a6 6 0 0 0 12 0V9a8 8 0 0 0-16 0v41a10 10 0 0 0 20 0V18"/></svg>';
 const ICONE_TEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 5.9 5.9l1.5-2.3L20 14.5V18a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>';
 const ICONE_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>';
-const ICONE_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
 
-// Menu de la souche. La clé sert à cocher la page active.
+// Menu principal. La clé sert à marquer la page active.
 export const MENU = [
   ['site', '/creation-site-internet', 'Site vitrine'],
   ['tarifs', '/combien-coute-un-site-internet-a-montpellier', 'Tarifs'],
@@ -65,58 +61,118 @@ export const AUSSI = [
   ['location', '/location-materiel-montpellier', 'Location de matériel'],
 ];
 
-const lien = ([cle, href, texte], actif) =>
-  `<a href="${href}"${cle === actif ? ' aria-current="page"' : ''}>${texte}${TICK}</a>`;
+// Composants des pages « Vitrine », appelés dans pages-src par {{NOM attr="valeur"}}.
+const BOUTONS_IPHONE = '<i class="b-action"></i><i class="b-plus"></i><i class="b-moins"></i><i class="b-veille"></i><i class="b-camera"></i>';
+export function mac(src, { alt = '', defile = false, prio = false, w = 900, h = 675 } = {}) {
+  return `<div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue"><img class="${defile ? 'defile' : 'fixe'}" src="${src}" alt="${attr(alt)}" width="${w}" height="${h}" ${prio ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div></div><div class="mac-socle"></div></div>`;
+}
+export function iphone(src, { alt = '', defile = false, prio = false, w = 500, h = 1082 } = {}) {
+  return `<div class="iphone"><div class="corps">${BOUTONS_IPHONE}<div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue"><img class="${defile ? 'defile' : 'fixe'}" src="${src}" alt="${attr(alt)}" width="${w}" height="${h}" ${prio ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div></div></div></div>`;
+}
+export const composants = {
+  // Un site dans un MacBook et un iPhone. demo="barbier" prend les longues captures qui défilent.
+  APPAREILS({ d, m, demo, alt = '', prio }) {
+    const opts = { alt, prio: prio === 'oui' };
+    if (demo) {
+      return `<div class="duo"${alt ? '' : ' aria-hidden="true"'}>${mac(`/assets/img/vitrine/long-${demo}-d.webp`, { ...opts, defile: true, w: 960, h: 3600 })}${iphone(`/assets/img/vitrine/long-${demo}-m.webp`, { ...opts, alt: '', defile: true, w: 520, h: 4200 })}</div>`;
+    }
+    return `<div class="duo"${alt ? '' : ' aria-hidden="true"'}>${mac(d, opts)}${iphone(m, { ...opts, alt: '' })}</div>`;
+  },
+  IPHONE({ src, alt = '' }) { return iphone(src, { alt }); },
+  PAUSE() {
+    return `<button class="pause" type="button" data-pause aria-pressed="false" aria-label="Mettre les animations en pause"><svg class="p1" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg><svg class="p2" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg></button>`;
+  },
+  // Bande noire du prix.
+  TARIF() {
+    return `<section class="bande-prix" aria-label="Le prix">
+  <div class="wrap">
+    <p class="gros num">599&nbsp;€</p>
+    <p>Payé une fois, à la mise en ligne. Ou, pour un professionnel, <strong>0&nbsp;€ au départ puis 59&nbsp;€ par mois</strong> pendant 12 mois.</p>
+    <a class="lien" href="/combien-coute-un-site-internet-a-montpellier">Le détail des tarifs</a>
+    <small>TVA non applicable, art. 293&nbsp;B du CGI.</small>
+  </div>
+</section>`;
+  },
+  ETAPES({ titre = 'Quatre étapes. Une seule personne.', texte = "Pas d'agence à visiter&nbsp;: je travaille par téléphone, visio et messages. Autour de Montferrier, je peux passer vous voir." }) {
+    return `<section class="tuile centre" aria-labelledby="t-etapes">
+  <div class="wrap">
+    <h2 id="t-etapes">${titre}</h2>
+    <p class="chapeau">${texte}</p>
+    <ol class="etapes">
+      <li><span class="n">1</span><b>Vous m'appelez</b><span>On parle de votre métier et de ce que vous voulez montrer. Sans engagement.</span></li>
+      <li><span class="n">2</span><b>J'écris, je construis</b><span>Les textes, les photos choisies avec vous, le site.</span></li>
+      <li><span class="n">3</span><b>Vous relisez</b><span>Sur votre téléphone. Je corrige ce qui ne va pas.</span></li>
+      <li><span class="n">4</span><b>C'est en ligne</b><span>Sur un domaine à votre nom, relié à votre fiche Google.</span></li>
+    </ol>
+  </div>
+</section>`;
+  },
+  // Bloc « On en parle ? » avec le formulaire de rappel.
+  RAPPEL({ titre = 'On en parle&nbsp;?', texte = 'Laissez votre numéro, je vous rappelle moi-même.', besoin = '', metier = 'Fleuriste à Clapiers', classe = '' }) {
+    return `<section class="tuile centre contact rappel ${classe}" id="contact" aria-labelledby="t-contact" data-boite>
+  <div class="wrap">
+    <h2 id="t-contact">${titre}</h2>
+    <p class="chapeau">${texte}</p>
+    <form class="form" action="/api/contact" method="post" data-rappel>
+      <label><span>Prénom</span><input name="prenom" autocomplete="given-name" placeholder="Julie" maxlength="120"></label>
+      <label><span>Téléphone</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required maxlength="40"></label>
+      <label><span>Métier et commune</span><input name="metier" placeholder="${attr(metier)}" maxlength="120"></label>
+      ${besoin ? `<input type="hidden" name="besoin" value="${attr(besoin)}">` : ''}
+      <div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit">Rappelez-moi</button>
+      <p class="form-err" role="alert"></p>
+    </form>
+    <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même. Dorian</p>
+    <p class="rgpd">Votre numéro sert uniquement à vous rappeler. <a href="/confidentialite">Confidentialité</a></p>
+    <a class="tel-geant num" href="${TEL_HREF}">${TEL}</a>
+    <p class="ou">ou <a href="${WHATSAPP}">écrivez-moi sur WhatsApp</a></p>
+  </div>
+</section>`;
+  },
+};
 
-export function souche(actif) {
-  return `<aside class="stub">
-    <div class="stub-in">
-      <a class="brand" href="/">L'Agence<br>du Sud</a>
-      <div class="stub-no"><span class="lbl">Souche</span><span class="hand">votre site</span></div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal">${ICONE_MENU}<span class="menu-txt">Menu</span></button>
-      <nav id="menu-principal" aria-label="Principal">
-        ${MENU.map((m) => lien(m, actif)).join('\n        ')}
-        <div class="aussi"><span class="lbl">Aussi</span>${AUSSI.map(([cle, href, texte]) => `<a href="${href}"${cle === actif ? ' aria-current="page"' : ''}>${texte}</a>`).join('')}</div>
-      </nav>
-      <a class="stub-tel" href="${TEL_HREF}"><span class="lbl">Tél.</span><span class="hand num">${TEL}</span></a>
-      <a class="stub-wa" href="${WHATSAPP}">Écrire sur WhatsApp</a>
-    </div>
-  </aside>`;
+// ---------- Style « Vitrine » ----------
+const ICONE_MENU_V = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>';
+
+export function navVitrine(actif, accueil) {
+  const liens = MENU.filter(([cle]) => cle !== 'contact');
+  const a = ([cle, href, texte]) => `<a href="${href}"${cle === actif ? ' aria-current="page"' : ''}>${texte}</a>`;
+  return `<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">${NOM}</a>
+    <nav class="nav-liens" aria-label="Principal">${liens.map(a).join('')}</nav>
+    <a class="nav-tel num" href="${TEL_HREF}">${TEL}</a>
+    <a class="btn petit" href="${accueil ? '#contact' : '/contact'}">Me rappeler</a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-panneau" aria-label="Menu">${ICONE_MENU_V}</button>
+  </div>
+  <nav class="nav-panneau" id="nav-panneau" aria-label="Menu">
+    ${MENU.map(a).join('')}
+    <div class="petits">${AUSSI.map(a).join('')}<a class="num" href="${TEL_HREF}">Appeler le ${TEL}</a></div>
+  </nav>
+</header>`;
 }
 
-export function dos() {
-  return `<footer class="back">
-  <div><a class="brand" href="/">L'Agence du Sud</a><p>Sites vitrines pour les artisans et les commerçants de Montpellier et alentours. Écrits et montés par ${PRENOM}, seul, depuis Montferrier-sur-Lez.</p></div>
-  <div><span class="lbl">Le site vitrine</span><ul><li><a href="/creation-site-internet">Création de site internet</a></li><li><a href="/combien-coute-un-site-internet-a-montpellier">Tarifs</a></li><li><a href="/realisations">Réalisations</a></li><li><a href="/zone-intervention">Zone d'intervention</a></li><li><a href="/a-propos">Qui suis-je</a></li></ul></div>
-  <div><span class="lbl">Aussi</span><ul><li><a href="/visite-virtuelle-360">Visite virtuelle 360°</a></li><li><a href="/photo-video-drone">Photo et vidéo par drone</a></li><li><a href="/location-materiel-montpellier">Location de matériel</a></li><li><a href="/services/identite-visuelle">Identité visuelle</a></li><li><a href="/services/reseaux-sociaux">Réseaux sociaux</a></li></ul></div>
-  <div><span class="lbl">Contact</span><ul><li><a class="num" href="${TEL_HREF}">${TEL}</a></li><li><a href="${WHATSAPP}">WhatsApp</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="/contact">Demander à être rappelé</a></li></ul>
-  <ul class="legal"><li>TVA non applicable, art. 293 B du CGI</li><li><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/cgv">CGV</a></li></ul></div>
+export function piedVitrine() {
+  const li = (href, t) => `<li><a href="${href}">${t}</a></li>`;
+  return `<footer class="pied">
+  <div class="wrap">
+    <p class="zone">Basé à Montferrier-sur-Lez. Je travaille avec les commerces et les artisans de ${COMMUNES.slice(0, -1).join(', ')}, ${COMMUNES.at(-1)} et alentours.</p>
+    <div class="pied-cols">
+      <div><b>Le site vitrine</b><ul>${li('/creation-site-internet', 'Création de site internet')}${li('/combien-coute-un-site-internet-a-montpellier', 'Tarifs')}${li('/realisations', 'Réalisations')}${li('/zone-intervention', "Zone d'intervention")}</ul></div>
+      <div><b>Aussi</b><ul>${li('/visite-virtuelle-360', 'Visite virtuelle 360°')}${li('/photo-video-drone', 'Photo et vidéo par drone')}${li('/location-materiel-montpellier', 'Location de matériel')}${li('/services/identite-visuelle', 'Identité visuelle')}${li('/services/reseaux-sociaux', 'Réseaux sociaux')}</ul></div>
+      <div><b>Moi</b><ul>${li('/a-propos', 'Qui suis-je')}${li('/contact', 'Être rappelé')}</ul></div>
+      <div><b>Contact</b><ul><li><a class="num" href="${TEL_HREF}">${TEL}</a></li>${li(WHATSAPP, 'WhatsApp')}${li(`mailto:${EMAIL}`, EMAIL)}</ul></div>
+    </div>
+    <div class="bas"><span>${NOM} · ${PRENOM}, entrepreneur individuel · TVA non applicable, art. 293 B du CGI</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/cgv">CGV</a></span></div>
+  </div>
 </footer>`;
 }
 
-export function callbar() {
-  return `<div class="callbar">
-  <a class="btn btn--ok" href="${TEL_HREF}">${ICONE_TEL}Appeler</a>
-  <a class="btn btn--line" href="${WHATSAPP}">${ICONE_WA}WhatsApp</a>
+export function barreAppel() {
+  return `<div class="barre-appel">
+  <a class="btn" href="${TEL_HREF}">${ICONE_TEL}Appeler</a>
+  <a class="btn clair" href="${WHATSAPP}">${ICONE_WA}WhatsApp</a>
 </div>`;
-}
-
-// En-tête de la feuille : grand libellé imprimé, champs remplis à la main.
-export function enTete({ libelle = 'Devis', champs = [['Client', 'votre commerce'], ['Date', "aujourd'hui"]], anime = true } = {}) {
-  const fld = champs.map(([l, v], i) =>
-    `<div class="fld"><span class="lbl">${l}</span><span class="hand${anime ? ' write' : ''}"${anime ? ` style="--w:${(0.2 + i * 0.4).toFixed(1)}s${i ? ';--d:.4s' : ''}"` : ''}>${v}</span></div>`).join('');
-  return `<div class="sheet-head">
-      <span class="devis">${libelle}</span>
-      ${champs.length ? `<div class="fields">${fld}</div>` : ''}
-    </div>`;
-}
-
-export function filAriane(fil) {
-  if (!fil || !fil.length) return '';
-  const items = fil.map(([texte, href], i) => i === fil.length - 1
-    ? `<li><span aria-current="page">${texte}</span></li>`
-    : `<li><a href="${href}">${texte}</a></li>`).join('');
-  return `<nav aria-label="Fil d'Ariane"><ol class="fil">${items}</ol></nav>`;
 }
 
 // Entités de base du graphe schema.org, partagées par toutes les pages.
@@ -129,7 +185,7 @@ export function schemaBase() {
       url: `${SITE}/`,
       telephone: TEL_E164,
       email: EMAIL,
-      image: `${SITE}/assets/img/og-carnet.jpg`,
+      image: `${SITE}/assets/img/og-vitrine.jpg`,
       logo: `${SITE}/assets/img/logo.png`,
       description: 'Création de sites vitrines pour les artisans et les commerçants de Montpellier et alentours.',
       priceRange: '599 €',
@@ -163,10 +219,9 @@ const jsonld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@g
  * @param {string} o.chemin  chemin public sans extension ('/', '/contact', '/realisations/iksee')
  * @param {string} o.titre   balise <title> (texte brut)
  * @param {string} o.description meta description (texte brut)
- * @param {string} o.contenu HTML de la feuille (après l'en-tête)
+ * @param {string} o.contenu HTML de la page
  * @param {string} [o.nav]   clé du menu actif
  * @param {Array}  [o.fil]   fil d'Ariane [[texte, href], ...] (le dernier est la page)
- * @param {object} [o.tete]  options de enTete ; false pour ne pas en mettre
  * @param {string} [o.robots] 'noindex' pour les pages hors index
  * @param {Array}  [o.schema] entités schema.org propres à la page
  * @param {string} [o.image] image Open Graph (chemin absolu sur le site)
@@ -178,8 +233,8 @@ const jsonld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@g
  */
 export function page(o) {
   const url = o.chemin === '/' ? `${SITE}/` : `${SITE}${o.chemin}`;
-  const image = `${SITE}${o.image || '/assets/img/og-carnet.jpg'}`;
-  const imageAlt = o.imageAlt || "Le site de L'Agence du Sud : un carnet de devis jaune, avec le prix de 599 € entouré au stylo";
+  const image = `${SITE}${o.image || '/assets/img/og-vitrine.jpg'}`;
+  const imageAlt = o.imageAlt || "L'Agence du Sud : le site internet de votre commerce pour 599 €, montré sur un MacBook et un iPhone (site de démo)";
   const index = o.robots !== 'noindex';
   const graph = [...schemaBase(), {
     '@type': 'WebPage',
@@ -215,7 +270,7 @@ export function page(o) {
 <meta name="description" content="${esc(o.description)}">
 ${index ? `<link rel="canonical" href="${url}">
 <meta name="robots" content="index, follow, max-image-preview:large">` : '<meta name="robots" content="noindex, follow">'}
-<meta name="theme-color" content="#173f2b">
+<meta name="theme-color" content="#f5f5f7">
 <meta property="og:type" content="${o.ogType || 'website'}">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="${attr(NOM)}">
@@ -230,31 +285,20 @@ ${index ? `<link rel="canonical" href="${url}">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script>(function(d){var h=d.documentElement;h.classList.add('js');try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r&&!sessionStorage.getItem('carnet-vu')){h.classList.add('anime');sessionStorage.setItem('carnet-vu','1')}}catch(e){}})(document)</script>
-<link rel="preload" href="/assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/kalam-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/carnet.css?v=${VERSION_CSS}">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vitrine.css?v=${VERSION_VITRINE}">
 ${o.tete_html || ''}<script type="application/ld+json">${jsonld(graph)}</script>
 </head>
 <body${o.classe ? ` class="${o.classe}"` : ''}>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<div class="carnet">
-  <div class="binding" aria-hidden="true"></div>
-
-  ${souche(o.nav)}
-
-  <main class="sheet" id="contenu">
-    ${o.tete === false ? '' : enTete(o.tete)}
-    ${filAriane(o.fil)}
+${navVitrine(o.nav, o.chemin === '/')}
+<main id="contenu">
 ${o.contenu}
-    <div class="tear" aria-hidden="true"></div>
-  </main>
-</div>
-
-${dos()}
-
-${callbar()}
-<script src="/assets/carnet.js?v=${VERSION_CSS}" defer></script>
+</main>
+${o.fil && o.fil.length > 1 ? `<nav class="fil-v" aria-label="Fil d'Ariane"><ol class="wrap">${o.fil.map(([t, h], i) => i === o.fil.length - 1 ? `<li><span aria-current="page">${t}</span></li>` : `<li><a href="${h}">${t}</a></li>`).join('')}</ol></nav>` : ''}
+${piedVitrine()}
+${barreAppel()}
+<script src="/assets/vitrine.js?v=${VERSION_VITRINE}" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 ${o.fin_html || ''}</body>

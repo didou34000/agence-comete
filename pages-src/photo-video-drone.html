@@ -5,8 +5,16 @@
   "description": "Photos et vidéos par drone autour de Montpellier : biens immobiliers, terrains, hôtels, chantiers. Livrées retouchées, au format de vos annonces. Sur devis.",
   "nav": "drone",
   "priorite": 0.5,
-  "fil": [["Accueil", "/"], ["Photo et vidéo par drone", ""]],
-  "tete": { "libelle": "Prise de vue", "champs": [["Prestation", "drone"], ["Tarif", "sur devis"]] },
+  "fil": [
+    [
+      "Accueil",
+      "/"
+    ],
+    [
+      "Photo et vidéo par drone",
+      ""
+    ]
+  ],
   "image": "/assets/img/carnet/drone-og.jpg",
   "imageAlt": "Vue aérienne prise au drone dans l'arrière-pays héraultais",
   "schema": [
@@ -15,116 +23,106 @@
       "@id": "https://lagencedusud.com/photo-video-drone#service",
       "name": "Photo et vidéo par drone",
       "serviceType": "Prise de vue aérienne par drone",
-      "provider": { "@id": "https://lagencedusud.com/#entreprise" },
-      "areaServed": [{ "@type": "City", "name": "Montpellier" }, { "@type": "AdministrativeArea", "name": "Hérault" }],
+      "provider": {
+        "@id": "https://lagencedusud.com/#entreprise"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Montpellier"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Hérault"
+        }
+      ],
       "url": "https://lagencedusud.com/photo-video-drone"
     }
-  ]
+  ],
+  "style": "vitrine"
 } -->
-    <section class="hero row" aria-labelledby="t-objet">
-      <span class="lbl">Objet</span>
-      <div>
-        <h1 id="t-objet">Photo et vidéo par drone, à Montpellier et alentours</h1>
-        <p class="lede">Le plan que personne ne peut prendre du sol&nbsp;: une façade entière, un terrain avec ses limites, un hôtel avec la mer derrière. Je livre les photos et les vidéos retouchées, au format de vos annonces et de vos réseaux.</p>
-        <div class="split split--wide media-hero">
-          <figure class="media" style="--r:-0.8deg">
-            <img src="/assets/img/carnet/drone-hero-1200.webp" srcset="/assets/img/carnet/drone-hero-800.webp 800w, /assets/img/carnet/drone-hero-1200.webp 1200w" sizes="(max-width: 960px) 90vw, 620px" alt="Vue aérienne prise au drone dans l'arrière-pays héraultais" width="1200" height="675" fetchpriority="high" decoding="async">
-          </figure>
-          <div class="stack">
-            <div class="prices"><div><span class="lbl">Tarif</span><span class="big">sur devis</span></div></div>
-            <p>Selon le lieu, la durée de vol et le montage. Le devis précise le nombre de photos et la durée de vidéo livrées, avant de commencer.</p>
-            <p class="or"><span>Appelez-moi au</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-            <p><a class="btn btn--ok" href="/contact"><span class="box">{{CHECK}}</span>Demander un devis</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="tete" aria-labelledby="t-h1">
+  <h1 id="t-h1">Photo et vidéo par drone, à Montpellier et alentours.</h1>
+  <p class="sous">Le plan que personne ne peut prendre du sol&nbsp;: une façade entière, un terrain avec ses limites, un hôtel avec la mer derrière. Je livre les photos et les vidéos retouchées, au format de vos annonces et de vos réseaux.</p>
+  <div class="actions"><a class="btn" href="#contact">Demander un devis</a><a class="lien" href="#extraits">Voir les extraits</a></div>
+  <div class="visuel"><img src="/assets/img/carnet/drone-hero-1200.webp" srcset="/assets/img/carnet/drone-hero-800.webp 800w, /assets/img/carnet/drone-hero-1200.webp 1200w" sizes="(max-width: 1020px) 100vw, 980px" alt="Vue aérienne prise au drone dans l'arrière-pays héraultais" width="1200" height="675" fetchpriority="high" decoding="async"></div>
+</section>
 
-    <section class="part row" aria-labelledby="t-extraits">
-      <span class="lbl">Extraits</span>
-      <div>
-        <div class="intro">
-          <h2 id="t-extraits">Trois plans, trois usages</h2>
-          <p>Situer un lieu, en montrer le relief et les limites, puis descendre au ras du sol pour donner l'échelle. Les vidéos ne se chargent que si vous les lancez.</p>
-        </div>
-        <div class="gallery">
-          <figure class="media" style="--r:-1deg"><video controls preload="none" playsinline poster="/assets/img/drone-littoral-poster.webp" width="800" height="450"><source src="/assets/video/drone-littoral.mp4" type="video/mp4"></video><figcaption>Littoral&nbsp;: l'approche d'une calanque, pour un hôtel ou un camping qui vend son emplacement. 9&nbsp;s.</figcaption></figure>
-          <figure class="media" style="--r:0.8deg"><video controls preload="none" playsinline poster="/assets/img/drone-falaise-poster.webp" width="800" height="450"><source src="/assets/video/drone-falaise.mp4" type="video/mp4"></video><figcaption>Falaise et arrière-pays&nbsp;: le relief d'un terrain, ses limites et ce qu'il y a autour. 10&nbsp;s.</figcaption></figure>
-          <figure class="media" style="--r:-0.5deg"><video controls preload="none" playsinline poster="/assets/img/drone-riviere-poster.webp" width="800" height="450"><source src="/assets/video/drone-riviere.mp4" type="video/mp4"></video><figcaption>Rivière&nbsp;: la descente au ras de l'eau, le plan qui donne l'échelle d'un site. 8&nbsp;s.</figcaption></figure>
-        </div>
-      </div>
-    </section>
+<section class="bande-prix" aria-label="Le prix">
+  <div class="wrap">
+    <p class="gros">Sur devis</p>
+    <p>Selon le lieu, la durée de vol et le montage. Le devis précise le nombre de photos et la durée de vidéo livrées, <strong>avant de commencer</strong>.</p>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-apport">
-      <span class="lbl">Usages</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-apport">Ce que le drone apporte, concrètement</h2>
-          <p>Au sol, on photographie un mur. En l'air, on photographie une situation&nbsp;: le bien et son jardin, la distance jusqu'à la plage, l'exposition de la terrasse, la taille du terrain.</p>
-          <p>C'est aussi la façon la plus honnête de montrer un volume. Un terrain de 800&nbsp;m² ne veut rien dire pour la plupart des gens&nbsp;; une vue du dessus, si.</p>
-        </div>
-        <ul class="ticks ticks--one">
-          <li><span>Immobilier</span><span class="hand">maisons, terrains</span></li>
-          <li><span>Hôtels et tourisme</span><span class="hand">la vue, la piscine</span></li>
-          <li><span>Domaines viticoles</span><span class="hand">parcelles, mas</span></li>
-          <li><span>Chantiers</span><span class="hand">avancement, toitures</span></li>
-          <li><span>Événements</span><span class="hand">le plan large</span></li>
-        </ul>
-      </div>
-    </section>
+<section class="bloc" id="extraits" aria-labelledby="t-extraits">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-extraits">Trois plans, trois usages.</h2><p>Situer un lieu, en montrer le relief et les limites, puis descendre au ras du sol pour donner l'échelle. Les vidéos ne se chargent que si vous les lancez.</p></div>
+    <div class="galerie videos">
+      <figure><div class="media"><video controls preload="none" playsinline poster="/assets/img/drone-littoral-poster.webp" width="800" height="450"><source src="/assets/video/drone-littoral.mp4" type="video/mp4"></video></div><figcaption>Littoral&nbsp;: l'approche d'une calanque, pour un hôtel ou un camping qui vend son emplacement.</figcaption></figure>
+      <figure><div class="media"><video controls preload="none" playsinline poster="/assets/img/drone-falaise-poster.webp" width="800" height="450"><source src="/assets/video/drone-falaise.mp4" type="video/mp4"></video></div><figcaption>Falaise et arrière-pays&nbsp;: le relief d'un terrain, ses limites et ce qu'il y a autour.</figcaption></figure>
+      <figure><div class="media"><video controls preload="none" playsinline poster="/assets/img/drone-riviere-poster.webp" width="800" height="450"><source src="/assets/video/drone-riviere.mp4" type="video/mp4"></video></div><figcaption>Rivière&nbsp;: la descente au ras de l'eau, le plan qui donne l'échelle d'un site. 8&nbsp;s.</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-livre">
-      <span class="lbl">Livraison</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-livre">Ce que je vous livre</h2>
-        </div>
-        <ul class="ticks ticks--one">
-          <li>Les photos retouchées en pleine définition, et une version allégée pour le web</li>
-          <li>Les vidéos montées, en horizontal pour votre site et en vertical pour les réseaux</li>
-          <li>Les fichiers bruts si vous les voulez</li>
-          <li>Le droit d'usage complet&nbsp;: vos images sont à vous</li>
-        </ul>
-      </div>
-    </section>
+<section class="bloc gris" aria-labelledby="t-apport">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-apport">Ce que le drone apporte, concrètement.</h2>
+      <p>Au sol, on photographie un mur. En l'air, on photographie une situation&nbsp;: le bien et son jardin, la distance jusqu'à la plage, l'exposition de la terrasse, la taille du terrain.</p>
+      <p>C'est aussi la façon la plus honnête de montrer un volume. Un terrain de 800&nbsp;m² ne veut rien dire pour la plupart des gens&nbsp;; une vue du dessus, si.</p>
+    </div>
+    <div class="cartes">
+      <div class="carte"><h3>Immobilier</h3><p>Maisons, terrains.</p></div>
+      <div class="carte"><h3>Hôtels et tourisme</h3><p>La vue, la piscine.</p></div>
+      <div class="carte"><h3>Domaines viticoles</h3><p>Parcelles, mas.</p></div>
+      <div class="carte"><h3>Chantiers</h3><p>Avancement, toitures.</p></div>
+      <div class="carte"><h3>Événements</h3><p>Le plan large.</p></div>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-legal">
-      <span class="lbl">Cadre légal</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-legal">Le cadre légal, dit clairement</h2>
-        </div>
-        <div class="stack">
-          <p>Le vol de drone est encadré en France. Selon le lieu, il faut une déclaration, une autorisation de la préfecture ou l'accord du gestionnaire du site, et certaines zones sont fermées, notamment autour des aéroports et au-dessus de la plupart des centres-villes.</p>
-          <p>Je vérifie que le vol est possible avant de vous proposer une date, et je vous le dis franchement quand un lieu ne peut pas être survolé.</p>
-        </div>
-      </div>
-    </section>
+<section class="bloc" aria-labelledby="t-livre">
+  <div class="wrap cote">
+    <div><h2 id="t-livre">Ce que je vous livre.</h2></div>
+    <ul class="coches">
+      <li>Les photos retouchées en pleine définition, et une version allégée pour le web</li>
+      <li>Les vidéos montées, en horizontal pour votre site et en vertical pour les réseaux</li>
+      <li>Les fichiers bruts si vous les voulez</li>
+      <li>Le droit d'usage complet&nbsp;: vos images sont à vous</li>
+    </ul>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-images">
-      <span class="lbl">Pièces jointes</span>
-      <div>
-        <div class="intro"><h2 id="t-images">Ce que ça donne, en vrai</h2></div>
-        <div class="gallery gallery--2">
-          <figure class="media" style="--r:-1deg"><img src="/assets/img/gal-cote.webp" alt="Le littoral héraultais vu du ciel" width="1000" height="562" loading="lazy" decoding="async"><figcaption>Littoral</figcaption></figure>
-          <figure class="media" style="--r:0.9deg"><img src="/assets/img/gal-riviere.webp" alt="Une rivière vue du ciel" width="900" height="450" loading="lazy" decoding="async"><figcaption>Rivière</figcaption></figure>
-          <figure class="media" style="--r:0.6deg"><img src="/assets/img/gal-campagne.webp" alt="La campagne vue du ciel" width="900" height="450" loading="lazy" decoding="async"><figcaption>Campagne</figcaption></figure>
-          <figure class="media" style="--r:-0.7deg"><img src="/assets/img/gal-gorge.webp" alt="Des gorges de l'arrière-pays héraultais vues du ciel" width="1000" height="562" loading="lazy" decoding="async"><figcaption>Arrière-pays héraultais</figcaption></figure>
-        </div>
-      </div>
-    </section>
+<section class="tuile noir" aria-labelledby="t-legal">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-legal">Le cadre légal, dit clairement.</h2>
+      <p>Le vol de drone est encadré en France. Selon le lieu, il faut une déclaration, une autorisation de la préfecture ou l'accord du gestionnaire du site, et certaines zones sont fermées, notamment autour des aéroports et au-dessus de la plupart des centres-villes.</p>
+      <p>Je vérifie que le vol est possible avant de vous proposer une date, et je vous le dis franchement quand un lieu ne peut pas être survolé.</p>
+    </div>
+  </div>
+</section>
 
-    <section class="part row" aria-labelledby="t-suite">
-      <span class="lbl">Aussi</span>
-      <div class="split">
-        <div class="stack">
-          <h2 id="t-suite">Vous préférez piloter vous-même&nbsp;?</h2>
-          <p>Je loue un drone DJI Mini 2 SE à Montpellier, avec radiocommande et batterie. <a class="more" href="/location-drone-dji-mini-2-se-montpellier">Voir la location du drone</a></p>
-          <p>Pour faire entrer vos clients avant qu'ils viennent&nbsp;: <a class="more" href="/visite-virtuelle-360">la visite virtuelle 360°</a>.</p>
-        </div>
-        <div class="stack">
-          <p class="or"><span>Pour un devis, appelez le</span><a class="hand num" href="{{TEL_HREF}}">{{TEL}}</a></p>
-          <p><a class="btn btn--ok" href="/contact"><span class="box">{{CHECK}}</span>Demander un devis</a></p>
-        </div>
-      </div>
-    </section>
+<section class="bloc" aria-labelledby="t-images">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-images">Ce que ça donne, en vrai.</h2></div>
+    <div class="galerie deux">
+      <figure><div class="media"><img src="/assets/img/gal-cote.webp" alt="Le littoral héraultais vu du ciel" width="1000" height="562" loading="lazy" decoding="async"></div><figcaption>Littoral</figcaption></figure>
+      <figure><div class="media"><img src="/assets/img/gal-riviere.webp" alt="Une rivière vue du ciel" width="900" height="450" loading="lazy" decoding="async"></div><figcaption>Rivière</figcaption></figure>
+      <figure><div class="media"><img src="/assets/img/gal-campagne.webp" alt="La campagne vue du ciel" width="900" height="450" loading="lazy" decoding="async"></div><figcaption>Campagne</figcaption></figure>
+      <figure><div class="media"><img src="/assets/img/gal-gorge.webp" alt="Des gorges de l'arrière-pays héraultais vues du ciel" width="1000" height="562" loading="lazy" decoding="async"></div><figcaption>Arrière-pays héraultais</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloc gris" aria-labelledby="t-aussi">
+  <div class="wrap">
+    <div class="entete"><h2 id="t-aussi">Vous préférez piloter vous-même&nbsp;?</h2></div>
+    <div class="cartes">
+      <a class="carte" href="/location-drone-dji-mini-2-se-montpellier"><h3>Louer le DJI Mini 2 SE</h3><p>Avec radiocommande et batterie, à Montpellier.</p></a>
+      <a class="carte" href="/visite-virtuelle-360"><h3>Visite virtuelle 360°</h3><p>Faire entrer vos clients avant qu'ils viennent.</p></a>
+    </div>
+  </div>
+</section>
+
+{{RAPPEL titre="Un devis pour votre lieu." texte="Laissez votre numéro, je vous rappelle et je vérifie que le vol est possible." besoin="Photo et vidéo par drone" metier="Domaine viticole à Pic-Saint-Loup"}}
