@@ -103,6 +103,24 @@
         "value": "rgb(169, 220, 186)",
         "createdAt": "2026-12-10T14:14:01.593Z",
         "reason": "agent decision: Client Tile Exception documented in DESIGN.md (Iksee real-work tile uses the client's green)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "instrument serif",
+        "files": [
+          "visites/**"
+        ],
+        "createdAt": "2026-12-10T14:18:30.988Z",
+        "reason": "agent decision: the 360° tour player under /visites/ is a separate demo product with its own type (Instrument Serif, Space Grotesk), outside the Vitrine site; predates this session"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "space grotesk",
+        "files": [
+          "visites/**"
+        ],
+        "createdAt": "2026-12-10T14:18:31.179Z",
+        "reason": "agent decision: the 360° tour player under /visites/ is a separate demo product with its own type (Instrument Serif, Space Grotesk), outside the Vitrine site; predates this session"
       }
     ]
   }

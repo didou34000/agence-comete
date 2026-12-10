@@ -1,6 +1,6 @@
 /* L'Agence du Sud : comportements du style « Vitrine ».
    - menu sur téléphone ;
-   - choix du métier des démos (rotation automatique, pause) ;
+   - accueil : le site de démo s'écrit au nom que tape le visiteur, et le récit du croquis au site ;
    - vidéos lues seulement quand elles sont visibles ;
    - envoi des demandes de rappel sans quitter la page (sans JavaScript, le formulaire
      part quand même vers /api/contact, qui renvoie sur /merci). */
@@ -26,50 +26,12 @@
     new IntersectionObserver(([e]) => barre.classList.toggle('cachee', e.isIntersecting)).observe(haut);
   }
 
-  // Démos
-  const DEMOS = {
-    barbier: { nom: "L'Atelier du Barbier", metier: 'barbier', ligne: 'Les prestations, les prix et la prise de rendez-vous.' },
-    bistrot: { nom: 'Le Comptoir du Peyrou', metier: 'bistrot', ligne: "La carte du jour, les horaires et la réservation d'une table." },
-    hotel: { nom: 'Hôtel des Cigales', metier: 'hôtel', ligne: "Les chambres, les photos et les dates libres d'un coup d'œil." },
-    paysagiste: { nom: 'Racines & Cie', metier: 'paysagiste', ligne: 'Les jardins réalisés en images et une demande de devis simple.' },
-    jetski: { nom: 'Bluewave', metier: 'location de jet-ski', ligne: 'Les formules, les créneaux et la réservation en ligne.' },
+  // Changer ce qu'affichent les écrans dessinés : fondu des écrans seulement
+  const changerEcran = (maj) => {
+    if (!d.startViewTransition || calme) { maj(); return; }
+    racine.classList.add('vt-ecran');
+    d.startViewTransition(maj).finished.finally(() => racine.classList.remove('vt-ecran'));
   };
-  const ORDRE = Object.keys(DEMOS);
-
-  d.querySelectorAll('[data-switch]').forEach((groupe) => {
-    const boutons = [...groupe.querySelectorAll('[data-demo]')];
-    const portee = d.querySelector(groupe.dataset.switch) || d;
-    let actuel = boutons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.demo || ORDRE[0];
-    let minuterie = null;
-
-    const appliquer = (cle) => {
-      const demo = DEMOS[cle];
-      portee.querySelectorAll('[data-screen]').forEach((img) => {
-        img.src = `/assets/img/vitrine/long-${cle}-${img.dataset.screen}.webp`;
-        img.alt = `Démo pour un ${demo.metier} : ${demo.nom}, la page d'accueil qui défile`;
-      });
-      portee.querySelectorAll('[data-cap="nom"]').forEach((n) => { n.textContent = demo.nom; });
-      portee.querySelectorAll('[data-cap="ligne"]').forEach((n) => { n.textContent = demo.ligne; });
-      portee.querySelectorAll('[data-cap="lien"]').forEach((a) => { a.href = `/demos/${cle}`; });
-      boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.demo === cle)));
-      actuel = cle;
-    };
-    const choisir = (cle) => {
-      if (cle === actuel) return;
-      if (d.startViewTransition && !calme) d.startViewTransition(() => appliquer(cle));
-      else appliquer(cle);
-    };
-    const arreter = () => { clearInterval(minuterie); minuterie = null; };
-    const demarrer = () => {
-      if (calme || enPause() || !('auto' in groupe.dataset)) return;
-      arreter();
-      minuterie = setInterval(() => choisir(ORDRE[(ORDRE.indexOf(actuel) + 1) % ORDRE.length]), Number(groupe.dataset.auto) || 7000);
-    };
-    boutons.forEach((b) => b.addEventListener('click', () => { arreter(); choisir(b.dataset.demo); }));
-    groupe.addEventListener('pointerenter', arreter);
-    d.addEventListener('pause-change', () => (enPause() ? arreter() : demarrer()));
-    demarrer();
-  });
 
   // Un seul bouton pause pour tout ce qui bouge tout seul (WCAG 2.2.2)
   const videos = [...d.querySelectorAll('video[data-loop]')];
@@ -94,6 +56,81 @@
     }), { threshold: 0.25 });
     videos.forEach((v) => vues.observe(v));
   }
+
+  // Accueil : le site de démo s'écrit au nom du visiteur (rien n'est envoyé)
+  const SITES = {
+    barbier: { nom: "L'Atelier du Barbier", lieu: 'Barbier · Montpellier', ligne: "Coupe, barbe et rasage à l'ancienne. Sans rendez-vous le samedi.", btn: 'Prendre rendez-vous', h: 'Mar–sam, 9 h–19 h', a: 'Centre de Montpellier', hauteur: 617 },
+    bistrot: { nom: 'Le Comptoir du Peyrou', lieu: 'Bistrot · Montpellier', ligne: 'La cuisine du marché, tous les jours, midi et soir.', btn: 'Réserver une table', h: 'Lun–sam, 12 h–14 h 30', a: 'Près du Peyrou', hauteur: 603 },
+    paysagiste: { nom: 'Racines & Cie', lieu: 'Paysagiste · Montpellier', ligne: 'Création et entretien de jardins au nord de Montpellier.', btn: 'Demander un devis', h: 'Lun–ven, 8 h–18 h', a: 'Montpellier et alentours', hauteur: 600 },
+    hotel: { nom: 'Hôtel des Cigales', lieu: 'Hôtel · Sète', ligne: "Des chambres face à l'étang, petit-déjeuner maison.", btn: 'Voir les dates libres', h: 'Accueil 7 h–22 h', a: 'Sète', hauteur: 600 },
+    jetski: { nom: 'Bluewave', lieu: 'Location de jet-ski · Palavas', ligne: 'Balades de 30 min à 2 h, avec ou sans permis.', btn: 'Réserver un créneau', h: "D'avril à octobre", a: 'Port de Palavas', hauteur: 600 },
+  };
+  d.querySelectorAll('[data-essai]').forEach((bloc) => {
+    const champ = bloc.querySelector('.essai-champ');
+    const boutons = [...bloc.querySelectorAll('button[data-m]')];
+    const minis = [...bloc.querySelectorAll('.mini')];
+    const lienDemo = bloc.querySelector('[data-m-lien]');
+    let metier = 'barbier';
+    let touche = calme;
+    let demoFaite = false;
+    const nom = () => champ.value.trim() || SITES[metier].nom;
+    const remplir = (cle, texte) => minis.forEach((m) => m.querySelectorAll(`[data-m-${cle}]`).forEach((n) => { n.textContent = texte; }));
+    const ecrireNom = () => remplir('nom', nom());
+    const appliquer = () => {
+      const s = SITES[metier];
+      minis.forEach((m) => {
+        m.dataset.m = metier;
+        const img = m.querySelector('[data-m-photo]');
+        const base = `/assets/img/demos/${metier}/hero-`;
+        img.src = `${base}900.webp`;
+        if (img.srcset) img.srcset = `${base}900.webp 900w, ${base}1800.webp 1800w`;
+        img.height = s.hauteur;
+      });
+      ['lieu', 'ligne', 'btn', 'h', 'a'].forEach((c) => remplir(c, s[c]));
+      ecrireNom();
+      champ.placeholder = s.nom;
+      if (lienDemo) lienDemo.href = `/demos/${metier}`;
+      boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === metier)));
+    };
+    const arreterDemo = () => { touche = true; };
+    champ.addEventListener('input', () => { arreterDemo(); ecrireNom(); });
+    champ.addEventListener('focus', () => { if (demoFaite && !touche) champ.select(); arreterDemo(); });
+    boutons.forEach((b) => b.addEventListener('click', () => {
+      arreterDemo();
+      if (b.dataset.m === metier) return;
+      metier = b.dataset.m;
+      changerEcran(appliquer);
+    }));
+    // Une seule démonstration au chargement : un nom s'écrit tout seul dans le champ et dans le site.
+    const tape = (texte, i = 0) => {
+      if (touche) return;
+      champ.value = texte.slice(0, i);
+      ecrireNom();
+      if (i < texte.length) setTimeout(() => tape(texte, i + 1), 70);
+      else demoFaite = true;
+    };
+    if (!touche) setTimeout(() => { if (!touche && scrollY < innerHeight) tape('Le Salon de Karim'); }, 1200);
+  });
+
+  // Accueil : le récit « du croquis au site », piloté par le défilement
+  d.querySelectorAll('[data-recit]').forEach((recit) => {
+    if (calme) return;
+    recit.classList.add('anime');
+    const etapes = [...recit.querySelectorAll('[data-e]')];
+    let actuelle = -1;
+    let attente = false;
+    const maj = () => {
+      attente = false;
+      const total = Math.max(recit.offsetHeight - innerHeight, 1);
+      const p = Math.min(1, Math.max(0, -recit.getBoundingClientRect().top / total));
+      recit.style.setProperty('--p', p.toFixed(4));
+      const e = p < 0.38 ? 0 : p < 0.64 ? 1 : 2;
+      if (e !== actuelle) { actuelle = e; etapes.forEach((li, i) => li.classList.toggle('on', i === e)); }
+    };
+    addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(maj); } }, { passive: true });
+    addEventListener('resize', maj);
+    maj();
+  });
 
   // Demandes de rappel
   const chiffres = (v) => (v || '').replace(/\D/g, '');

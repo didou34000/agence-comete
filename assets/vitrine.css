@@ -100,12 +100,16 @@ p{text-wrap:pretty}
 .scene{position:relative;width:min(980px,100% - 40px);margin:68px auto 0;padding-bottom:44px}
 .scene .mac{width:84%;margin-inline:auto}
 .scene .iphone{position:absolute;right:0;bottom:30px;width:19.5%}
-.hero .mac .defile{view-transition-name:ecran-d}
-.hero .iphone .defile{view-transition-name:ecran-m}
-::view-transition-old(ecran-d),::view-transition-old(ecran-m){animation:.35s ease-out both v-sort}
-::view-transition-new(ecran-d),::view-transition-new(ecran-m){animation:.55s var(--sortie) both v-entre}
+/* Changement de démo dans les écrans : seuls les écrans changent (la page ne bouge pas) */
+.vt-ecran .essai .mac-ecran{view-transition-name:ecran-d}
+.vt-ecran .essai .iphone-ecran{view-transition-name:ecran-m}
+::view-transition-old(ecran-d),::view-transition-old(ecran-m){animation:none}
+::view-transition-new(ecran-d),::view-transition-new(ecran-m){animation:.4s var(--sortie) both v-entre}
+::view-transition-old(ecran-d),::view-transition-old(ecran-m),::view-transition-new(ecran-d),::view-transition-new(ecran-m){mix-blend-mode:normal}
+.vt-ecran::view-transition-old(root){display:none}
+.vt-ecran::view-transition-new(root){animation:none}
 @keyframes v-sort{to{opacity:0}}
-@keyframes v-entre{from{opacity:0;transform:scale(1.03)}}
+@keyframes v-entre{from{opacity:0}}
 
 .choix{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:6px;padding:0 16px}
 .segment{display:inline-flex;background:#e8e8ed;border-radius:980px;padding:4px;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}
@@ -593,3 +597,155 @@ main p a:not([class]),main dd a:not([class]),.prose li a:not([class]),.article l
 .bande-prix .gros{color:#f5f5f7}
 .formule .montant{color:var(--encre)}
 .etapes .n{color:var(--encre)}
+
+/* =========================================================
+   Accueil : « votre site en direct »
+   Le visiteur tape le nom de son commerce, le site de démo se réécrit à son nom
+   dans le MacBook et l'iPhone. Le titre et les boutons ne bougent jamais.
+   ========================================================= */
+.essai{text-align:left;padding:56px 0 88px}
+.essai-grille{width:min(1180px,100% - 44px);margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"texte scene" "boite scene";column-gap:56px;align-items:center}
+.essai-texte{grid-area:texte;align-self:end}
+.essai-scene{grid-area:scene;position:relative;padding-bottom:30px}
+.essai-boite{grid-area:boite;align-self:start}
+.essai h1{margin:0;padding:0;max-width:12ch;font-size:clamp(2.6rem,4.3vw,4.3rem)}
+.essai .sous{margin:20px 0 0;padding:0;max-width:34ch}
+.essai .actions{justify-content:flex-start;padding:0;margin-top:28px}
+.essai-scene .mac{width:88%}
+.essai-scene .iphone{position:absolute;right:0;bottom:0;width:27%}
+.essai-boite{margin-top:28px;background:#fff;border-radius:22px;padding:22px;max-width:460px}
+.essai-label{display:block;font-size:14px;font-weight:600;color:var(--encre);margin-bottom:10px}
+.essai-champ{width:100%;font:inherit;font-size:19px;font-weight:600;letter-spacing:-.02em;padding:13px 16px;border-radius:14px;border:1px solid var(--trait);background:var(--bg);color:var(--encre);transition:border-color .2s,box-shadow .2s,background .2s}
+.essai-champ::placeholder{color:var(--gris);font-weight:500}
+.essai-champ:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 4px rgba(0,102,204,.15);background:#fff}
+.essai-metiers{display:flex;flex-wrap:wrap;background:transparent;padding:0;gap:6px;margin-top:14px;overflow:visible}
+.essai-metiers button{background:var(--bg);min-height:36px;transition:background .25s,color .25s}
+.essai-metiers button:hover{background:#e8e8ed}
+.essai-metiers button[aria-pressed=true]{background:var(--encre);color:#fff;box-shadow:none}
+.essai-nb{margin-top:14px;font-size:14px;color:var(--gris);line-height:1.5}
+.essai-nb .tampon{margin-right:4px}
+.essai-nb .lien{font-size:14px;display:inline-block;margin-top:2px}
+
+/* Le mini-site de démo, dessiné en HTML pour s'écrire en direct */
+.mini{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--m-fond);color:var(--m-encre);font-family:var(--m-police);overflow:hidden}
+.mini header{display:flex;justify-content:space-between;align-items:center;gap:4cqw;padding:5cqw 6cqw;font-weight:700;font-size:5.4cqw;letter-spacing:-.02em}
+.mini header b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini header i{flex:none;width:6cqw;height:3.4cqw;border-top:.6cqw solid currentColor;border-bottom:.6cqw solid currentColor}
+.mini .m-hero{position:relative;flex:none;height:118cqw;display:flex;flex-direction:column;justify-content:flex-end;padding:7cqw 6cqw;color:#fff;background:#222}
+.mini .m-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini .m-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.74),rgba(0,0,0,.05) 62%)}
+.mini .m-hero>p,.mini .m-hero>span{position:relative;z-index:2}
+.mini .m-lieu{font:500 3.6cqw/1.2 Geist,system-ui,sans-serif;opacity:.88}
+.mini .m-titre{font-size:10.5cqw;line-height:1.02;letter-spacing:-.03em;margin-top:2cqw;font-weight:700;overflow-wrap:anywhere}
+.mini .m-ligne{font:400 3.9cqw/1.35 Geist,system-ui,sans-serif;margin-top:2.6cqw;opacity:.92}
+.mini .m-btn{align-self:flex-start;margin-top:5cqw;background:var(--m-accent);color:var(--m-sur-accent);font:600 4cqw/1 Geist,system-ui,sans-serif;padding:3cqw 6cqw;border-radius:99cqw}
+.mini .m-infos{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:6cqw;font:400 3.5cqw/1.3 Geist,system-ui,sans-serif}
+.mini .m-infos div{background:var(--m-carte);border-radius:3cqw;padding:4cqw}
+.mini .m-infos b{display:block;font-size:3cqw;opacity:.7;font-weight:600;margin-bottom:1cqw}
+.mini .m-demo{position:absolute;z-index:3;right:4cqw;top:16cqw;font:700 2.6cqw/1 Geist,system-ui,sans-serif;letter-spacing:.08em;background:#fff;color:#1d1d1f;border-radius:1.5cqw;padding:1cqw 2cqw}
+.mac .mini header{font-size:2cqw;padding:2.2cqw 3.4cqw}
+.mac .mini header i{width:2.4cqw;height:1.3cqw;border-width:.25cqw}
+.mac .mini .m-hero{height:auto;flex:1;padding:4cqw 4.2cqw;justify-content:center}
+.mac .mini .m-hero::before{background:linear-gradient(to right,rgba(0,0,0,.74),rgba(0,0,0,.08) 70%)}
+.mac .mini .m-lieu{font-size:1.4cqw}
+.mac .mini .m-titre{font-size:5.4cqw;max-width:62%}
+.mac .mini .m-ligne{font-size:1.6cqw;max-width:45%;margin-top:1.2cqw}
+.mac .mini .m-btn{font-size:1.5cqw;padding:1.1cqw 2.4cqw;margin-top:2.4cqw}
+.mac .mini .m-infos{display:none}
+.mac .mini .m-demo{font-size:1.1cqw;top:6.5cqw;right:2.2cqw;padding:.4cqw .9cqw;border-radius:.6cqw}
+.mini[data-m=barbier]{--m-fond:#141210;--m-encre:#f3ead8;--m-accent:#c9a24a;--m-sur-accent:#141210;--m-carte:#221e19;--m-police:Georgia,"Times New Roman",serif}
+.mini[data-m=bistrot]{--m-fond:#f4ede1;--m-encre:#2b1d17;--m-accent:#7a2632;--m-sur-accent:#fff;--m-carte:#ebe1d0;--m-police:Georgia,"Times New Roman",serif}
+.mini[data-m=paysagiste]{--m-fond:#eef2e8;--m-encre:#1f2d1c;--m-accent:#3f6b35;--m-sur-accent:#fff;--m-carte:#dfe8d6;--m-police:Geist,system-ui,sans-serif}
+.mini[data-m=hotel]{--m-fond:#fbfaf7;--m-encre:#1d2b3a;--m-accent:#1d3557;--m-sur-accent:#fff;--m-carte:#f0ede6;--m-police:Georgia,"Times New Roman",serif}
+.mini[data-m=jetski]{--m-fond:#062a40;--m-encre:#eaf6ff;--m-accent:#ff6b4a;--m-sur-accent:#fff;--m-carte:#0c3a57;--m-police:Geist,system-ui,sans-serif}
+
+@media (max-width:980px){
+  .essai{text-align:center;padding:56px 0 72px}
+  .essai-grille{grid-template-columns:1fr;grid-template-areas:"texte" "scene" "boite";width:calc(100% - 40px)}
+  .essai h1{margin-inline:auto;max-width:13ch}
+  .essai .sous{margin-inline:auto}
+  .essai .actions{justify-content:center}
+  .essai-scene{width:100%;max-width:640px;margin:48px auto 0}
+  .essai-boite{margin:28px auto 0;text-align:left;width:100%}
+}
+@media (max-width:600px){
+  .essai{padding-top:44px}
+  .essai-grille{width:calc(100% - 24px)}
+  .essai-texte{padding-inline:8px}
+  .essai-boite{padding:18px}
+  .essai-metiers button{font-size:13.5px;padding:8px 13px}
+}
+
+/* =========================================================
+   Accueil : le récit « du croquis au site », piloté par le défilement.
+   Sans JavaScript ou avec l'animation réduite : les trois étapes côte à côte
+   et le site fini dans l'écran.
+   ========================================================= */
+.recit{background:var(--blanc);padding:120px 0}
+.recit-tete{text-align:center}
+.recit h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+.recit-etapes{list-style:none;padding:0;margin:44px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:960px;text-align:left}
+.recit-etapes b{display:block;font-size:21px;letter-spacing:-.02em;font-weight:600}
+.recit-etapes span{display:block;color:var(--gris);font-size:16px;margin-top:4px;max-width:34ch}
+.recit-mac{width:min(900px,100% - 40px);margin:56px auto 0;perspective:1600px}
+.recit-mac .vue{background:#fff}
+.couche{position:absolute;inset:0}
+.couche.croquis,.couche.maquette{opacity:0}
+.croquis{background:#fbfbf8}
+.croquis svg{width:100%;height:100%;display:block}
+.croquis path,.croquis rect{fill:none;stroke:#1d1d1f;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.croquis text{font:italic 22px Georgia,serif;fill:#6e6e73}
+.maquette{background:#fff}
+.maquette i{position:absolute;background:#e8e8ed;border-radius:.8cqw}
+.maquette i.fonce{background:#d2d2d7}
+.maquette i.bleu{background:var(--bleu);border-radius:99cqw}
+.couche.site img{width:100%}
+.recit-nb{text-align:center;color:var(--gris);font-size:14px;margin-top:20px;padding:0 20px}
+
+/* Version animée (classe posée par vitrine.js) */
+.recit.anime{padding:0;height:300vh;height:300svh}
+.recit.anime .recit-scene{position:sticky;top:52px;height:calc(100vh - 52px);height:calc(100svh - 52px);display:grid;grid-template-rows:auto 1fr auto;align-items:center;padding:5vh 0 3vh;overflow:hidden}
+.recit.anime .recit-etapes{grid-template-columns:1fr;max-width:560px;margin-top:18px;text-align:center}
+.recit.anime .recit-etapes li{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .6s var(--sortie)}
+.recit.anime .recit-etapes li.on{opacity:1;transform:none}
+.recit.anime .recit-etapes span{margin-inline:auto}
+.recit.anime .recit-mac{margin:24px auto 0;width:min(900px,86vw,(100svh - 380px) * 1.45)}
+.recit.anime .mac{--q:min(var(--p,0) * 3.2,1);transform:translateY(calc((1 - var(--q)) * 5vh)) rotateX(calc((1 - var(--q)) * 30deg)) scale(calc(.78 + var(--q) * .22));transform-origin:50% 90%;will-change:transform}
+.recit.anime .croquis{opacity:1}
+.recit.anime .croquis path,.recit.anime .croquis rect{stroke-dasharray:1400;stroke-dashoffset:calc(1400 - min(var(--p,0) * 2.6,1) * 1400)}
+.recit.anime .croquis text{opacity:min(var(--p,0) * 3,1)}
+.recit.anime .maquette{opacity:clamp(0,(var(--p,0) - .36) * 8,1)}
+.recit.anime .couche.site{opacity:clamp(0,(var(--p,0) - .62) * 8,1)}
+.recit.anime .couche.site img{transform:translateY(calc(clamp(0,(var(--p,0) - .72) * 3.6,1) * -40%))}
+@media (max-width:980px){.recit-etapes{grid-template-columns:1fr;max-width:520px;text-align:center}.recit-etapes span{margin-inline:auto}}
+@media (max-width:600px){.recit{padding:88px 0}.recit.anime .recit-mac{width:94vw}.croquis text{font-size:28px}}
+
+/* =========================================================
+   Mouvements d'accompagnement (tout le site)
+   ========================================================= */
+.aussi-pause{display:flex;justify-content:flex-end;margin-top:12px}
+@media (prefers-reduced-motion:no-preference){
+  /* Passage d'une page à l'autre : fondu court, la barre du haut reste en place */
+  @view-transition{navigation:auto}
+  .nav{view-transition-name:nav}
+  ::view-transition-old(nav){display:none}
+  ::view-transition-new(nav){animation:none}
+  ::view-transition-old(root){animation:.14s ease-out both v-sort}
+  ::view-transition-new(root){animation:.4s var(--sortie) .06s both v-arrive}
+  @keyframes v-arrive{from{opacity:0;transform:translateY(8px)}}
+
+  /* Haut des pages intérieures : les appareils se posent, le texte est déjà là */
+  .tete .duo .mac,.tete .duo .iphone{animation:pose .9s var(--sortie) both}
+  .tete .duo .iphone{animation-delay:.12s}
+  @keyframes pose{from{transform:translateY(26px) scale(.97)}}
+
+  @supports (animation-timeline:view()){
+    /* Réalisations : les écrans se redressent en arrivant */
+    .reals .duo{perspective:1400px}
+    .reals .duo .mac{animation:redresse linear both;animation-timeline:view();animation-range:entry 0% cover 40%;transform-origin:50% 100%}
+    @keyframes redresse{from{transform:rotateX(18deg) translateY(30px)}}
+    /* Ce qui est compris : les pictos se dessinent au trait */
+    .inclus svg *{stroke-dasharray:110;animation:trait linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+    @keyframes trait{from{stroke-dashoffset:110}to{stroke-dashoffset:0}}
+  }
+}
