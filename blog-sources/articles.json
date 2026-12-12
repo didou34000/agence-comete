@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "maquette-site-internet-gratuite",
+    "title": "Maquette de site internet gratuite : comment ça marche",
+    "h1": "Maquette de site internet gratuite : ce que vous voyez avant de payer",
+    "description": "Une maquette gratuite de votre page d'accueil, avant tout paiement : ce qu'elle contient, ce qu'elle ne contient pas et comment la demander à Montpellier.",
+    "date": "2026-12-12",
+    "keyword": "maquette site internet gratuite",
+    "chapeau": "Acheter un site sans l'avoir vu, c'est acheter sur parole. Chez L'Agence du Sud, vous voyez d'abord votre page d'accueil, gratuitement. Voici comment ça se passe.",
+    "faq": [
+      {"q": "La maquette est-elle vraiment gratuite ?", "a": "Oui. Elle est faite avant toute commande, sans frais. Si elle ne vous plaît pas, vous ne devez rien."},
+      {"q": "Que contient la maquette ?", "a": "La page d'accueil de votre futur site, dans son vrai design, avec un texte écrit pour votre métier. Deux séries de retours sont comprises."},
+      {"q": "Combien coûte le site si la maquette me plaît ?", "a": "499 € TTC pour un site vitrine jusqu'à 5 pages, TVA non applicable. Vous payez à la mise en ligne, ou 59 € par mois pendant 12 mois si vous êtes professionnel."},
+      {"q": "Puis-je utiliser la maquette sans commander ?", "a": "Non. Une maquette non commandée reste à l'agence. Elle ne peut pas être reprise par un autre prestataire."},
+      {"q": "Dois-je payer un acompte ?", "a": "Non. Rien n'est payé avant la mise en ligne du site."}
+    ],
+    "related": [
+      {"href": "/creation-site-internet", "title": "Le site vitrine à 499 €", "text": "Ce qui est compris, les démos par métier."},
+      {"href": "/combien-coute-un-site-internet-a-montpellier", "title": "Les tarifs en détail", "text": "Comptant ou au mois, et ce qui se passe si vous arrêtez."}
+    ]
+  }
+]

@@ -47,6 +47,46 @@
       "source": "/creation-site-internet-lunel",
       "destination": "/zone-intervention",
       "permanent": true
+    },
+    {
+      "source": "/location-materiel-montpellier",
+      "destination": "https://louetacam.fr/location-materiel-video-montpellier-alentours",
+      "permanent": true
+    },
+    {
+      "source": "/location-materiel-montpellier.html",
+      "destination": "https://louetacam.fr/location-materiel-video-montpellier-alentours",
+      "permanent": true
+    },
+    {
+      "source": "/location-insta360-x5-montpellier",
+      "destination": "https://louetacam.fr/location-insta360-x5-montpellier",
+      "permanent": true
+    },
+    {
+      "source": "/location-insta360-x5-montpellier.html",
+      "destination": "https://louetacam.fr/location-insta360-x5-montpellier",
+      "permanent": true
+    },
+    {
+      "source": "/location-ray-ban-meta-montpellier",
+      "destination": "https://louetacam.fr/location-ray-ban-meta-montpellier",
+      "permanent": true
+    },
+    {
+      "source": "/location-ray-ban-meta-montpellier.html",
+      "destination": "https://louetacam.fr/location-ray-ban-meta-montpellier",
+      "permanent": true
+    },
+    {
+      "source": "/location-drone-dji-mini-2-se-montpellier",
+      "destination": "https://louetacam.fr/location-drone-dji-mini-2-se-montpellier",
+      "permanent": true
+    },
+    {
+      "source": "/location-drone-dji-mini-2-se-montpellier.html",
+      "destination": "https://louetacam.fr/location-drone-dji-mini-2-se-montpellier",
+      "permanent": true
     }
   ],
   "headers": [

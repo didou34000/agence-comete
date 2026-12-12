@@ -52,13 +52,14 @@ export const MENU = [
   ['tarifs', '/combien-coute-un-site-internet-a-montpellier', 'Tarifs'],
   ['realisations', '/realisations', 'Réalisations'],
   ['zone', '/zone-intervention', 'Zone'],
+  ['blog', '/blog', 'Blog'],
   ['moi', '/a-propos', 'Qui suis-je'],
   ['contact', '/contact', 'Contact'],
 ];
 export const AUSSI = [
   ['360', '/visite-virtuelle-360', 'Visite virtuelle 360°'],
   ['drone', '/photo-video-drone', 'Photo et vidéo par drone'],
-  ['location', '/location-materiel-montpellier', 'Location de matériel'],
+  ['location', 'https://louetacam.fr/location-materiel-video-montpellier-alentours', 'Location de matériel'],
 ];
 
 // Composants des pages « Vitrine », appelés dans pages-src par {{NOM attr="valeur"}}.
@@ -86,8 +87,8 @@ export const composants = {
   TARIF() {
     return `<section class="bande-prix" aria-label="Le prix">
   <div class="wrap">
-    <p class="gros num">599&nbsp;€</p>
-    <p>Payé une fois, à la mise en ligne. Ou, pour un professionnel, <strong>0&nbsp;€ au départ puis 59&nbsp;€ par mois</strong> pendant 12 mois.</p>
+    <p class="gros num">499&nbsp;€</p>
+    <p><strong>Maquette gratuite</strong> avant tout paiement. Puis payé une fois, à la mise en ligne. Ou, pour un professionnel, <strong>0&nbsp;€ au départ puis 59&nbsp;€ par mois</strong> pendant 12 mois.</p>
     <a class="lien" href="/combien-coute-un-site-internet-a-montpellier">Le détail des tarifs</a>
     <small>TVA non applicable, art. 293&nbsp;B du CGI.</small>
   </div>
@@ -158,8 +159,8 @@ export function piedVitrine() {
   <div class="wrap">
     <p class="zone">Basé à Montferrier-sur-Lez. Je travaille avec les commerces et les artisans de ${COMMUNES.slice(0, -1).join(', ')}, ${COMMUNES.at(-1)} et alentours.</p>
     <div class="pied-cols">
-      <div><b>Le site vitrine</b><ul>${li('/creation-site-internet', 'Création de site internet')}${li('/combien-coute-un-site-internet-a-montpellier', 'Tarifs')}${li('/realisations', 'Réalisations')}${li('/zone-intervention', "Zone d'intervention")}</ul></div>
-      <div><b>Aussi</b><ul>${li('/visite-virtuelle-360', 'Visite virtuelle 360°')}${li('/photo-video-drone', 'Photo et vidéo par drone')}${li('/location-materiel-montpellier', 'Location de matériel')}${li('/services/identite-visuelle', 'Identité visuelle')}${li('/services/reseaux-sociaux', 'Réseaux sociaux')}</ul></div>
+      <div><b>Le site vitrine</b><ul>${li('/creation-site-internet', 'Création de site internet')}${li('/combien-coute-un-site-internet-a-montpellier', 'Tarifs')}${li('/realisations', 'Réalisations')}${li('/zone-intervention', "Zone d'intervention")}${li('/blog', 'Le blog')}</ul></div>
+      <div><b>Aussi</b><ul>${li('/visite-virtuelle-360', 'Visite virtuelle 360°')}${li('/photo-video-drone', 'Photo et vidéo par drone')}${li('https://louetacam.fr/location-materiel-video-montpellier-alentours', 'Location de matériel')}${li('/services/identite-visuelle', 'Identité visuelle')}${li('/services/reseaux-sociaux', 'Réseaux sociaux')}</ul></div>
       <div><b>Moi</b><ul>${li('/a-propos', 'Qui suis-je')}${li('/contact', 'Être rappelé')}</ul></div>
       <div><b>Contact</b><ul><li><a class="num" href="${TEL_HREF}">${TEL}</a></li>${li(WHATSAPP, 'WhatsApp')}${li(`mailto:${EMAIL}`, EMAIL)}</ul></div>
     </div>
@@ -188,7 +189,7 @@ export function schemaBase() {
       image: `${SITE}/assets/img/og-vitrine.jpg`,
       logo: `${SITE}/assets/img/logo.png`,
       description: 'Création de sites vitrines pour les artisans et les commerçants de Montpellier et alentours.',
-      priceRange: '599 €',
+      priceRange: '499 €',
       founder: { '@id': `${SITE}/#dorian` },
       areaServed: COMMUNES.map((name) => ({ '@type': 'City', name })),
       knowsLanguage: 'fr',
@@ -234,7 +235,7 @@ const jsonld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@g
 export function page(o) {
   const url = o.chemin === '/' ? `${SITE}/` : `${SITE}${o.chemin}`;
   const image = `${SITE}${o.image || '/assets/img/og-vitrine.jpg'}`;
-  const imageAlt = o.imageAlt || "L'Agence du Sud : le site internet de votre commerce pour 599 €, montré sur un MacBook et un iPhone (site de démo)";
+  const imageAlt = o.imageAlt || "L'Agence du Sud : le site internet de votre commerce pour 499 €, montré sur un MacBook et un iPhone (site de démo)";
   const index = o.robots !== 'noindex';
   const graph = [...schemaBase(), {
     '@type': 'WebPage',
