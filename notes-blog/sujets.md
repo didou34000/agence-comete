@@ -1,0 +1,22 @@
+# Sujets d'articles (prendre le premier non coché, puis le cocher)
+
+- [x] Fiche Google ou site internet : de quoi votre commerce a besoin ? (12/12/2026)
+- [ ] Combien coûte un site internet pour un artisan à Montpellier, et qu'est-ce qui fait varier le prix ?
+- [ ] Les 5 pages qu'un site vitrine doit avoir (et celles qui ne servent à rien)
+- [ ] Nom de domaine : pourquoi il doit être à votre nom, et comment le vérifier
+- [ ] Location de site sur 4 ans : comment lire le contrat avant de signer
+- [ ] Quelles photos mettre sur le site d'un artisan, et comment les prendre avec un téléphone
+- [ ] Comment répondre aux avis Google, bons et mauvais
+- [ ] Site internet pour paysagiste : ce que vos clients cherchent avant d'appeler
+- [ ] Site internet pour un institut de beauté : réservation, prix, photos
+- [ ] Site internet pour un garage automobile : ce qui fait appeler
+- [ ] Site internet pour un artisan du bâtiment : montrer ses chantiers sans se compliquer la vie
+- [ ] Faut-il afficher ses prix sur son site ?
+- [ ] Mentions légales : ce qu'un petit commerce doit mettre sur son site
+- [ ] Pourquoi votre site doit d'abord marcher sur téléphone
+- [ ] Bouton d'appel, WhatsApp ou formulaire : comment faire contacter vos clients
+- [ ] Mon site est vieux : refaire ou rafraîchir ?
+- [ ] Visite virtuelle 360° : à quels commerces ça sert vraiment
+- [ ] Photos par drone pour un gîte, un domaine ou un chantier : ce qu'il faut savoir
+- [ ] Les erreurs qui font fuir les visiteurs d'un site vitrine
+- [ ] Combien de temps pour créer un site vitrine, de l'appel à la mise en ligne

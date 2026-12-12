@@ -22,6 +22,61 @@ const jetons = {
   '{{WHATSAPP}}': WHATSAPP,
   '{{EMAIL}}': EMAIL,
 };
+// Articles du blog : pages-src/blog/*.html avec "article": { "titre", "date", "chapeau", "minutes" }.
+// La liste alimente {{ARTICLES}} (page /blog) et le bloc « À lire aussi » de chaque article.
+const lireEntete = (brut, fichier) => {
+  const m = brut.match(/^\s*<!--page\s*([\s\S]*?)\s*-->\s*/);
+  if (!m) throw new Error(`En-tête <!--page {...} --> manquant : ${fileURLToPath(fichier)}`);
+  try { return { fm: JSON.parse(m[1]), corps: brut.slice(m[0].length) }; }
+  catch (e) { throw new Error(`En-tête JSON invalide dans ${fileURLToPath(fichier)} : ${e.message}`); }
+};
+const dateFr = (iso) => new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+const articles = [];
+try {
+  for (const nom of await readdir(new URL('blog/', sources))) {
+    if (!nom.endsWith('.html')) continue;
+    const f = new URL(`blog/${nom}`, sources);
+    const { fm } = lireEntete(await readFile(f, 'utf8'), f);
+    if (fm.article && fm.robots !== 'noindex') articles.push({ chemin: fm.chemin, ...fm.article });
+  }
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
+articles.sort((a, b) => b.date.localeCompare(a.date) || a.titre.localeCompare(b.titre));
+const listeArticles = (liste) => `<ol class="articles">${liste.map((a) => `
+  <li><a href="${a.chemin}"><time datetime="${a.date}">${dateFr(a.date)}</time><h2>${a.titre}</h2><p>${a.chapeau}</p><span class="lien">Lire l'article</span></a></li>`).join('')}
+</ol>`;
+composants.ARTICLES = () => articles.length ? listeArticles(articles) : '<p class="vide">Le premier article arrive bientôt.</p>';
+
+function habillerArticle(fm, contenu, url) {
+  const a = fm.article;
+  const autres = articles.filter((x) => x.chemin !== fm.chemin).slice(0, 3);
+  const html = `<section class="tete simple article-tete" aria-labelledby="t-h1">
+  <h1 id="t-h1">${a.titre}</h1>
+  <p class="sous">${a.chapeau}</p>
+  <p class="meta">Par Dorian · <time datetime="${a.date}">${dateFr(a.date)}</time> · ${a.minutes}&nbsp;min de lecture</p>
+</section>
+<article class="bloc" aria-labelledby="t-h1">
+  <div class="wrap prose texte-article">
+${contenu}
+  </div>
+</article>
+${autres.length ? `<section class="bloc gris" aria-labelledby="t-autres"><div class="wrap"><h2 class="centre" id="t-autres">À lire aussi.</h2>${listeArticles(autres).replaceAll('<h2>', '<h3>').replaceAll('</h2>', '</h3>')}</div></section>` : ''}
+${composants.RAPPEL({ titre: 'Une question sur votre site ?', texte: 'Laissez votre numéro, je vous rappelle moi-même.' })}`;
+  const schema = {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: a.titre.replace(/&nbsp;/g, ' '),
+    description: fm.description,
+    datePublished: a.date,
+    dateModified: fm.maj || a.date,
+    inLanguage: 'fr-FR',
+    author: { '@id': `${SITE}/#dorian` },
+    publisher: { '@id': `${SITE}/#entreprise` },
+    mainEntityOfPage: { '@id': `${url}#page` },
+    image: `${SITE}${fm.image || '/assets/img/og-vitrine.jpg'}`,
+  };
+  return { html, schema };
+}
+
 // Composants à paramètres : {{APPAREILS demo="barbier"}}, {{RAPPEL titre="..."}}…
 const appelerComposants = (html) => html.replace(/\{\{([A-Z]+)((?:\s+[a-z]+="[^"]*")*)\s*\}\}/g, (tout, nom, brut) => {
   if (!composants[nom]) return tout;
@@ -60,14 +115,16 @@ async function* parcourir(dossier) {
 const pagesIndex = [];
 let n = 0;
 for await (const fichier of parcourir(sources)) {
-  const brut = await readFile(fichier, 'utf8');
-  const m = brut.match(/^\s*<!--page\s*([\s\S]*?)\s*-->\s*/);
-  if (!m) throw new Error(`En-tête <!--page {...} --> manquant : ${fileURLToPath(fichier)}`);
-  let fm;
-  try { fm = JSON.parse(m[1]); } catch (e) { throw new Error(`En-tête JSON invalide dans ${fileURLToPath(fichier)} : ${e.message}`); }
-  const contenu = remplacerJetons(brut.slice(m[0].length));
+  const { fm, corps } = lireEntete(await readFile(fichier, 'utf8'), fichier);
+  let contenu = remplacerJetons(corps);
   const url = fm.chemin === '/' ? `${SITE}/` : `${SITE}${fm.chemin}`;
   const schema = [...(fm.schema || [])];
+  if (fm.article) {
+    fm.maj ||= fm.article.date;
+    const { html, schema: s } = habillerArticle(fm, contenu, url);
+    contenu = html;
+    schema.push(s);
+  }
   if (fm.faq !== false) {
     const faq = faqDepuis(contenu, url);
     if (faq) schema.push(faq);

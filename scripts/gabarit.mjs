@@ -157,7 +157,7 @@ export function piedVitrine() {
   <div class="wrap">
     <p class="zone">Basé à Montferrier-sur-Lez. Je travaille avec les commerces et les artisans de ${COMMUNES.slice(0, -1).join(', ')}, ${COMMUNES.at(-1)} et alentours.</p>
     <div class="pied-cols">
-      <div><b>Le site vitrine</b><ul>${li('/creation-site-internet', 'Création de site internet')}${li('/combien-coute-un-site-internet-a-montpellier', 'Tarifs')}${li('/realisations', 'Réalisations')}${li('/zone-intervention', "Zone d'intervention")}</ul></div>
+      <div><b>Le site vitrine</b><ul>${li('/creation-site-internet', 'Création de site internet')}${li('/combien-coute-un-site-internet-a-montpellier', 'Tarifs')}${li('/realisations', 'Réalisations')}${li('/zone-intervention', "Zone d'intervention")}${li('/blog', 'Le blog')}</ul></div>
       <div><b>Aussi</b><ul>${li('/visite-virtuelle-360', 'Visite virtuelle 360°')}${li('/photo-video-drone', 'Photo et vidéo par drone')}${li('/location-materiel-montpellier', 'Location de matériel')}${li('/services/identite-visuelle', 'Identité visuelle')}${li('/services/reseaux-sociaux', 'Réseaux sociaux')}</ul></div>
       <div><b>Moi</b><ul>${li('/a-propos', 'Qui suis-je')}${li('/contact', 'Être rappelé')}</ul></div>
       <div><b>Contact</b><ul><li><a class="num" href="${TEL_HREF}">${TEL}</a></li>${li(WHATSAPP, 'WhatsApp')}${li(`mailto:${EMAIL}`, EMAIL)}</ul></div>
