@@ -16,8 +16,7 @@ export const EMAIL = 'bonjour@lagencedusud.com';
 // Adresse de l'éditeur (loi pour la confiance dans l'économie numérique, art. 1-1)
 // et médiateur de la consommation (Code de la consommation, L.616-1 et R.616-1).
 // À remplir avant la mise en ligne : le build de production s'arrête tant qu'ils manquent.
-export const ADRESSE = '';     // ex. : 'numéro et rue, 34980 Montferrier-sur-Lez'
-export const MEDIATEUR = null; // ex. : { nom: '…', adresse: '…', site: 'https://…' }
+export const ADRESSE = '34980 Montferrier-sur-Lez'; // commune seulement (choix de Dorian, 12/12)
 // Empreinte de vitrine.css et vitrine.js : elle change dès que l'un des deux change,
 // ce qui permet de les mettre en cache un an (voir vercel.json).
 export const VERSION_VITRINE = createHash('sha256')
