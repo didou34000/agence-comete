@@ -68,7 +68,7 @@ d'une agence web.
 |---|---|---|
 | `/` | Visite 360, drone, vidéo | Nuit, accent `--bleu`, Space Grotesk seule |
 | `/visite-virtuelle-360` · `/photo-video-drone` | Détail du pôle image | idem |
-| `/creation-site-internet` | Site vitrine 4 pages à 699 € | Crème, accent orange, Instrument Serif |
+| `/creation-site-internet` | Site vitrine 4 pages à 499 € | Crème, accent orange, Instrument Serif |
 
 **La DA de la vente de site n'est pas touchée** : `creation-site-internet.html`
 ne charge même pas `styles-360.css`. Toutes les règles du pôle sont portées par
@@ -372,3 +372,16 @@ Validation : `npm run test:location` couvre le destinataire, Reply-To, transport
 simulés, entrées invalides, erreurs, soumission native sans JS et packs. Le test
 `scripts/test-location-browser.cjs` couvre Chrome et WebKit de 320 à 1440 px et
 intercepte les envois pour ne pas générer de demandes réelles.
+
+## Blog (depuis le 2026-12-12)
+
+Un article tous les deux jours, publié par une tâche programmée.
+
+- Sources : `blog-sources/articles.json` (métadonnées) et `blog-sources/<slug>.html` (corps). Ce dossier est exclu du déploiement par `.vercelignore`.
+- Construction : `python3 scripts/construire-blog.py`. Le script génère `blog/<slug>.html`, `blog/index.html`, `blog/rss.xml` et le bloc blog de `sitemap.xml`. Les pages générées sont versionnées.
+- Garde-fous du script : slug propre, 3 à 8 questions de FAQ, au moins 1 000 caractères, alerte si title > 70 ou description hors 110-170 caractères.
+- Style : phrases courtes, mots simples, une FAQ à réponses courtes, prix toujours « TTC, TVA non applicable ». Rien d'inventé.
+
+## Location de matériel
+
+La location vit sur louetacam.fr. Les anciennes pages `/location-*` de ce site redirigent en 301 vers louetacam (`vercel.json`) pour ne plus lui faire concurrence sur Google. `api/location.js` reste en place : louetacam l'utilise comme relais d'envoi. Le générateur `scripts/construire-location.mjs` n'est plus lancé au build (`npm run build:location` à la main si besoin).

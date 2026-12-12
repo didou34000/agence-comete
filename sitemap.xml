@@ -143,8 +143,18 @@
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url><loc>https://lagencedusud.com/location-materiel-montpellier</loc><lastmod>2026-09-17</lastmod></url>
-  <url><loc>https://lagencedusud.com/location-insta360-x5-montpellier</loc><lastmod>2026-09-17</lastmod></url>
-  <url><loc>https://lagencedusud.com/location-ray-ban-meta-montpellier</loc><lastmod>2026-09-17</lastmod></url>
-  <url><loc>https://lagencedusud.com/location-drone-dji-mini-2-se-montpellier</loc><lastmod>2026-09-17</lastmod></url>
+  <!-- blog:debut -->
+  <url>
+    <loc>https://lagencedusud.com/blog</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lagencedusud.com/blog/maquette-site-internet-gratuite</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- blog:fin -->
 </urlset>

@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "maquette-site-internet-gratuite",
+    "title": "Maquette de site internet gratuite : comment ça marche",
+    "h1": "Maquette de site internet gratuite : ce que vous voyez avant de payer",
+    "description": "Une maquette gratuite de votre page d'accueil, avant tout paiement : ce qu'elle contient, ce qu'elle ne contient pas et comment la demander à Montpellier.",
+    "date": "2026-12-12",
+    "keyword": "maquette site internet gratuite",
+    "chapeau": "Acheter un site sans l'avoir vu, c'est acheter sur parole. Chez L'Agence du Sud, vous voyez d'abord votre page d'accueil terminée, gratuitement. Voici comment ça se passe, étape par étape.",
+    "faq": [
+      {"q": "La maquette est-elle vraiment gratuite ?", "a": "Oui. Elle est réalisée sans frais, avant toute commande. Si elle ne vous plaît pas, vous ne devez rien et vous n'avez rien à justifier."},
+      {"q": "Que contient la maquette ?", "a": "La page d'accueil de votre futur site, dans son vrai design, avec vos couleurs et un texte écrit pour votre métier. Deux séries de retours sont incluses."},
+      {"q": "Combien coûte le site si la maquette me plaît ?", "a": "499 € TTC pour un site vitrine de 4 pages, TVA non applicable. Vous payez 30 % à la commande et le solde à la mise en ligne."},
+      {"q": "Puis-je utiliser la maquette sans commander ?", "a": "Non. Une maquette non commandée reste la propriété de l'agence. Elle ne peut pas être reprise ou confiée à un autre prestataire."},
+      {"q": "Combien de temps pour recevoir ma maquette ?", "a": "Comptez quelques jours après notre premier échange. Ensuite, le site complet est en ligne en trois semaines une fois vos textes et photos reçus."}
+    ],
+    "related": [
+      {"href": "/creation-site-internet", "title": "Le site à 499 €", "text": "L'offre complète, la maquette gratuite et les réalisations."},
+      {"href": "/combien-coute-un-site-internet-a-montpellier", "title": "Combien coûte un site à Montpellier", "text": "Les prix affichés du marché, et les pièges d'un devis."}
+    ]
+  }
+]

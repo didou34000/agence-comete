@@ -7,7 +7,9 @@
     "nodemailer": "^7.0.6"
   },
   "scripts": {
-    "build": "node scripts/construire-location.mjs",
-    "test:location": "node scripts/test-location-api.mjs"
+    "build": "node -e \"console.log('Site statique : pages déjà générées (blog : python3 scripts/construire-blog.py)')\"",
+    "test:location": "node scripts/test-location-api.mjs",
+    "build:location": "node scripts/construire-location.mjs",
+    "blog": "python3 scripts/construire-blog.py"
   }
 }
