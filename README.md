@@ -372,3 +372,13 @@ Validation : `npm run test:location` couvre le destinataire, Reply-To, transport
 simulés, entrées invalides, erreurs, soumission native sans JS et packs. Le test
 `scripts/test-location-browser.cjs` couvre Chrome et WebKit de 320 à 1440 px et
 intercepte les envois pour ne pas générer de demandes réelles.
+
+## Blog (depuis le 2026-12-12)
+
+- Un article = une entrée dans `blog-sources/articles.json` + le corps dans `blog-sources/<slug>.html`.
+- `npm run blog` génère `pages-src/blog/`, `blog/rss.xml`, puis assemble le site (pages, FAQPage, sitemap).
+- Committer tout le résultat : le build Vercel ne relance que `scripts/assembler.mjs` (blog-sources est exclu du déploiement).
+
+## Location de matériel
+
+Les pages `/location-*` sont redirigées en 301 vers louetacam.fr (vercel.json). `api/location.js` reste : Louetacam s'en sert comme relais mail.

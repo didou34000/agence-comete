@@ -3,7 +3,8 @@
 // Sortie : fragments pages-src/blog/*.html (assemblés ensuite par scripts/assembler.mjs, qui ajoute
 // gabarit, FAQPage et sitemap) et blog/rss.xml.
 // Ne modifiez pas pages-src/blog/ à la main : le dossier est réécrit à chaque construction.
-// Lancer : node scripts/construire-blog.mjs && node scripts/assembler.mjs
+// Lancer : npm run blog (puis committer pages-src/blog/, blog/ et les pages assemblées).
+// Le build Vercel ne relance que assembler.mjs : blog-sources/ est exclu du déploiement (.vercelignore).
 
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { SITE, NOM, esc } from './gabarit.mjs';
