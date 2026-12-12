@@ -60,7 +60,7 @@ ${contenu}
   </div>
 </article>
 ${autres.length ? `<section class="bloc gris" aria-labelledby="t-autres"><div class="wrap"><h2 class="centre" id="t-autres">À lire aussi.</h2>${listeArticles(autres).replaceAll('<h2>', '<h3>').replaceAll('</h2>', '</h3>')}</div></section>` : ''}
-${composants.RAPPEL({ titre: 'Une question sur votre site ?', texte: 'Laissez votre numéro, je vous rappelle moi-même.' })}`;
+${composants.RAPPEL({ titre: 'Une question sur votre site&nbsp;?', texte: 'Laissez votre numéro, je vous rappelle moi-même.' })}`;
   const schema = {
     '@type': 'BlogPosting',
     '@id': `${url}#article`,
