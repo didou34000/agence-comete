@@ -1,0 +1,5 @@
+# Fichiers du dépôt qui ne doivent jamais être servis sur le site
+# (notes internes du projet, réglages des outils de design).
+PRODUCT.md
+.impeccable
+blog-sources

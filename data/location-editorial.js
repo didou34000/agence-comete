@@ -4,7 +4,7 @@ export const rentalContentUpdated = '2026-09-17';
 export function productEditorial(p) {
   const shared = [
     [`Quel est le tarif de location pour ${p.name} à Montpellier ?`, `La location coûte ${p.halfDayPrice} € la demi-journée ou ${p.dayPrice} € la journée. Le dépôt de garantie est de ${p.deposit} €. Les accessoires en option et les locations de plusieurs jours font l’objet d’une proposition avant confirmation.`],
-    [`Peut-on louer ce matériel pour un week-end ?`, 'Vous pouvez demander plusieurs jours de location. Indiquez vos dates de départ et de retour dans le formulaire : nous vérifions la disponibilité et vous communiquons le tarif total. Les créneaux de retrait et de restitution sont convenus ensemble.'],
+    [`Peut-on louer ce matériel pour un week-end ?`, 'Vous pouvez demander plusieurs jours de location. Indiquez vos dates de départ et de retour dans le formulaire : je vérifie la disponibilité et vous communique le tarif total. Les créneaux de retrait et de restitution sont convenus ensemble.'],
     ['Où se fait le retrait à Montpellier ?', 'Le matériel est remis sur rendez-vous à Montpellier. L’adresse précise et les horaires vous sont transmis après confirmation de la disponibilité. Vous pouvez venir d’une commune voisine ; le lieu de retrait reste Montpellier.']
   ];
   const content = {
@@ -17,7 +17,7 @@ export function productEditorial(p) {
         ['Reels, TikTok et vidéos YouTube', 'Un même enregistrement peut servir à préparer un cadrage vertical ou horizontal. C’est utile lorsque vous souhaitez publier une sortie sur plusieurs réseaux. La résolution 8K concerne la vidéo à 360° entière : un extrait recadré ne correspond pas à une image plane 8K.']
       ],
       preparation: 'Indiquez le type de fixation souhaité, votre durée de tournage et votre besoin de carte microSD. Pour une sortie longue, demandez la disponibilité d’une batterie supplémentaire. Au retour, prévoyez d’avoir copié vos fichiers sur votre propre support, surtout si vous avez loué la carte avec la caméra.',
-      related: [['/visite-virtuelle-360', 'Découvrir aussi nos prestations de visite virtuelle'], ['/location-ray-ban-meta-montpellier', 'Comparer avec les lunettes Ray-Ban Meta pour filmer en POV']],
+      related: [['/visite-virtuelle-360', 'Découvrir aussi la visite virtuelle 360°'], ['/location-ray-ban-meta-montpellier', 'Comparer avec les lunettes Ray-Ban Meta pour filmer en POV']],
       faqs: [shared[0],
         ['La perche invisible est-elle comprise dans la location ?', 'La caméra est proposée avec une batterie, un câble et une protection. La perche invisible et la carte microSD sont à confirmer lors de la réservation. Vous pouvez sélectionner la perche dans les accessoires souhaités ; sa disponibilité et son prix vous seront précisés.'],
         ['Peut-on louer une Insta360 avec une ventouse pour voiture ?', 'Oui, vous pouvez demander le pack road trip ou sélectionner le support voiture dans les options. Le tarif du support est sur demande. Le montage doit être adapté au véhicule, sécurisé et conforme aux consignes du fabricant.'],
@@ -49,7 +49,7 @@ export function productEditorial(p) {
       intro: 'Le DJI Mini 2 SE s’adresse aux personnes qui souhaitent réaliser elles-mêmes leurs prises de vue. Cette offre porte sur le matériel à retirer à Montpellier. Le projet doit être préparé en fonction du lieu, de la météo et des règles applicables au vol envisagé.',
       uses: [
         ['Paysages et souvenirs de voyage', 'Une vue aérienne permet de situer un lieu dans son environnement. Avant de choisir votre date, vérifiez que la zone et les conditions permettent le vol prévu. La disponibilité du drone ne vaut pas autorisation de décoller sur le lieu de votre projet.'],
-        ['Immobilier et contenu automobile', 'Pour présenter une propriété ou un véhicule dans son environnement, préparez les plans et les conditions d’accès au site. Si vous souhaitez confier le tournage à l’agence, consultez notre prestation photo et vidéo par drone : le pilote n’est pas inclus dans cette location.'],
+        ['Immobilier et contenu automobile', 'Pour présenter une propriété ou un véhicule dans son environnement, préparez les plans et les conditions d’accès au site. Si vous souhaitez confier le tournage à l’agence, consultez la prestation photo et vidéo par drone : le pilote n’est pas inclus dans cette location.'],
         ['Un appareil compact pour la vidéo 2,7K', 'Le Mini 2 SE filme jusqu’en 2,7K et stabilise l’image avec une nacelle mécanique sur trois axes. Ce modèle ne filme pas en 4K. Tenez compte du format final souhaité et du temps de tournage lorsque vous choisissez le matériel et les batteries.']
       ],
       preparation: 'Précisez votre projet, vos dates et votre besoin de batteries ou de carte microSD. Vérifiez les exigences de l’application DJI Fly et la compatibilité de votre téléphone auprès de DJI. Prenez connaissance du manuel et des règles officielles avant le retrait, puis contrôlez les restrictions de la zone et les conditions météo avant chaque vol.',

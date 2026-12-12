@@ -1,0 +1,127 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.2, 1.6, 0.4, 1)",
+        "createdAt": "2026-12-08T16:27:04.948Z",
+        "reason": "Agent: coup de tampon « Bon pour accord » qui frappe le papier, le léger rebond est le sujet de l'animation (0,42 s, coupé en mouvement réduit)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-10T13:30:53.267Z"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "3.1cqw",
+        "createdAt": "2026-12-10T14:13:36.889Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": ".7cqw",
+        "createdAt": "2026-12-10T14:13:37.101Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "1cqw",
+        "createdAt": "2026-12-10T14:13:37.308Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "1.25cqw",
+        "createdAt": "2026-12-10T14:13:37.485Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": ".2cqw",
+        "createdAt": "2026-12-10T14:13:37.687Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": ".3cqw",
+        "createdAt": "2026-12-10T14:13:45.427Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "1.4cqw",
+        "createdAt": "2026-12-10T14:13:45.928Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "11.8cqw",
+        "createdAt": "2026-12-10T14:13:46.091Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "14.5cqw",
+        "createdAt": "2026-12-10T14:13:46.263Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "15.8cqw",
+        "createdAt": "2026-12-10T14:13:46.432Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "2.3cqw",
+        "createdAt": "2026-12-10T14:13:46.807Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "3.4cqw",
+        "createdAt": "2026-12-10T14:13:47.217Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "5cqw",
+        "createdAt": "2026-12-10T14:13:47.416Z",
+        "reason": "agent decision: radius of the CSS-drawn MacBook/iPhone frames (container units), documented in DESIGN.md as device drawings"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgb(31, 58, 44)",
+        "createdAt": "2026-12-10T14:14:01.412Z",
+        "reason": "agent decision: Client Tile Exception documented in DESIGN.md (Iksee real-work tile uses the client's green)"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgb(169, 220, 186)",
+        "createdAt": "2026-12-10T14:14:01.593Z",
+        "reason": "agent decision: Client Tile Exception documented in DESIGN.md (Iksee real-work tile uses the client's green)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "instrument serif",
+        "files": [
+          "visites/**"
+        ],
+        "createdAt": "2026-12-10T14:18:30.988Z",
+        "reason": "agent decision: the 360° tour player under /visites/ is a separate demo product with its own type (Instrument Serif, Space Grotesk), outside the Vitrine site; predates this session"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "space grotesk",
+        "files": [
+          "visites/**"
+        ],
+        "createdAt": "2026-12-10T14:18:31.179Z",
+        "reason": "agent decision: the 360° tour player under /visites/ is a separate demo product with its own type (Instrument Serif, Space Grotesk), outside the Vitrine site; predates this session"
+      }
+    ]
+  }
+}

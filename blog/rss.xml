@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Le blog de L'Agence du Sud</title>
+  <link>https://lagencedusud.com/blog</link>
+  <atom:link href="https://lagencedusud.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>Sites internet pour artisans et commerçants à Montpellier.</description>
+  <language>fr-fr</language>
+  <item>
+    <title>Maquette de site internet gratuite : ce que vous voyez avant de payer</title>
+    <link>https://lagencedusud.com/blog/maquette-site-internet-gratuite</link>
+    <guid>https://lagencedusud.com/blog/maquette-site-internet-gratuite</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Une maquette gratuite de votre page d'accueil, avant tout paiement : ce qu'elle contient, ce qu'elle ne contient pas et comment la demander à Montpellier.</description>
+  </item>
+</channel>
+</rss>

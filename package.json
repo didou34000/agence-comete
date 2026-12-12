@@ -7,7 +7,9 @@
     "nodemailer": "^7.0.6"
   },
   "scripts": {
-    "build": "node scripts/construire-location.mjs",
-    "test:location": "node scripts/test-location-api.mjs"
+    "build": "node scripts/assembler.mjs",
+    "test:location": "node scripts/test-location-api.mjs",
+    "build:location": "node scripts/construire-location.mjs && node scripts/assembler.mjs",
+    "blog": "node scripts/construire-blog.mjs && node scripts/assembler.mjs"
   }
 }

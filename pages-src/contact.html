@@ -1,0 +1,63 @@
+<!--page {
+  "sortie": "contact.html",
+  "chemin": "/contact",
+  "titre": "Contact : téléphone, WhatsApp ou rappel | L'Agence du Sud",
+  "description": "Pour parler de votre site : appelez le 07 67 37 70 14, écrivez sur WhatsApp ou laissez votre numéro, je vous rappelle moi-même.",
+  "nav": "contact",
+  "priorite": 0.7,
+  "fil": [
+    [
+      "Accueil",
+      "/"
+    ],
+    [
+      "Contact",
+      ""
+    ]
+  ],
+  "style": "vitrine"
+} -->
+<section class="tete simple" aria-labelledby="t-h1" style="padding-bottom:56px">
+  <h1 id="t-h1">On en parle&nbsp;?</h1>
+  <p class="sous">Le plus simple, c'est de m'appeler. Sinon, laissez votre numéro&nbsp;: je vous rappelle moi-même, pour parler de votre métier et de ce que vous voulez montrer.</p>
+  <a class="tel-geant num" href="{{TEL_HREF}}" style="display:inline-block;margin-top:28px">{{TEL}}</a>
+</section>
+
+<section class="bloc gris" aria-label="Me joindre" style="padding-top:24px">
+  <div class="wrap resa">
+    <div class="moyens"><h2 class="sr-only">Me joindre</h2>
+      <div class="carte"><h3>Téléphone</h3><p>C'est moi qui décroche. Si je suis en rendez-vous, je rappelle.</p><a class="lien" href="{{TEL_HREF}}">{{TEL}}</a></div>
+      <div class="carte"><h3>WhatsApp</h3><p>Pratique pour m'envoyer une photo, un lien, une question rapide.</p><a class="lien" href="{{WHATSAPP}}">Écrire sur WhatsApp</a></div>
+      <div class="carte"><h3>E-mail</h3><p><a href="mailto:{{EMAIL}}">bonjour@<wbr>lagencedusud.com</a></p></div>
+      <div class="carte"><h3>Rendez-vous</h3><p>Un appel ou une visio, au moment qui vous arrange. Pas de local à visiter&nbsp;: je travaille de chez moi, à Montferrier-sur-Lez.</p><a class="lien" href="https://cal.com/lagencedusud/appel-decouverte" rel="noopener">Choisir un créneau</a></div>
+    </div>
+    <div class="form-loc rappel-complet" id="contact" data-boite>
+      <h2 class="h3-bloc" style="margin:0">Demande de rappel</h2>
+      <form action="/api/contact" method="post" data-rappel>
+        <div class="champs">
+          <label><span>Prénom</span><input name="prenom" autocomplete="given-name" placeholder="Julie" maxlength="120"></label>
+          <label><span>Téléphone</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" required maxlength="40"></label>
+        </div>
+        <label><span>Métier et commune</span><input name="metier" placeholder="Garage à Saint-Gély-du-Fesc" maxlength="120"></label>
+        <label><span>E-mail <small>(facultatif)</small></span><input name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" maxlength="160"></label>
+        <label><span>Votre message <small>(facultatif)</small></span><textarea name="message" rows="3" maxlength="5000" placeholder="Votre site actuel, vos idées, le meilleur moment pour vous appeler…"></textarea></label>
+        <div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit">Rappelez-moi</button>
+        <p class="form-err" role="alert"></p>
+      </form>
+      <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même. Dorian</p>
+      <p class="note">Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite">Confidentialité</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" aria-labelledby="t-faq">
+  <div class="wrap">
+    <h2 class="centre" id="t-faq">Avant d'appeler.</h2>
+    <div class="faq">
+      <details><summary>L'appel m'engage-t-il à quelque chose&nbsp;?</summary><p>Non. On parle de votre métier et de ce que vous attendez d'un site. Si on continue, je vous envoie un devis écrit, et rien ne commence sans votre accord.</p></details>
+      <details><summary>Qu'est-ce que je dois préparer&nbsp;?</summary><p>Rien d'obligatoire. Si vous avez déjà un site, un logo, des photos de votre travail ou une fiche Google, gardez-les sous la main.</p></details>
+      <details><summary>Je ne suis pas à Montpellier, c'est possible&nbsp;?</summary><p>Oui. Le premier contact se fait par téléphone ou en visio, et tout le reste peut se faire à distance. <a href="/zone-intervention">Voir la zone d'intervention</a>.</p></details>
+    </div>
+  </div>
+</section>
