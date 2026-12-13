@@ -35,32 +35,47 @@
 <section class="hero essai" id="demos" aria-labelledby="t-hero" data-essai>
   <div class="essai-grille">
     <div class="essai-texte">
-      <h1 id="t-hero">Le site internet de <em>votre commerce</em>, pour <span class="prix">499&nbsp;€</span>.</h1>
-      <p class="sous">Je m'appelle Dorian. Je crée les sites des artisans et des commerçants de Montpellier et alentours. Seul, du premier appel à la mise en ligne.</p>
-      <p class="sous"><strong>La maquette est gratuite.</strong> Vous voyez votre page d'accueil terminée avant de payer quoi que ce soit. Si elle ne vous plaît pas, vous ne devez rien.</p>
+      <h1 id="t-hero">Votre site internet pour <span class="prix">499&nbsp;€</span>. <em class="cadeau">La maquette est gratuite.</em></h1>
       <div class="actions">
-        <a class="btn" href="#contact">Demander mon site</a>
-        <a class="lien num" href="{{TEL_HREF}}">Appeler le {{TEL}}</a>
+        <a class="btn grand" href="#contact">Recevoir ma maquette gratuite</a>
+        <a class="lien num" href="{{TEL_HREF}}">ou appeler le {{TEL}}</a>
       </div>
     </div>
-    <div class="essai-scene" aria-hidden="true">
-      <div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue"><div class="mini" data-m="barbier"><header><b data-m-nom>L'Atelier du Barbier</b><i></i></header>
-          <div class="m-hero"><img src="/assets/img/demos/barbier/hero-900.webp" srcset="/assets/img/demos/barbier/hero-900.webp 900w, /assets/img/demos/barbier/hero-1800.webp 1800w" sizes="(max-width:980px) 90vw, 560px" alt="" width="900" height="617" fetchpriority="high" data-m-photo><p class="m-lieu" data-m-lieu>Barbier · Montpellier</p><p class="m-titre" data-m-nom>L'Atelier du Barbier</p><p class="m-ligne" data-m-ligne>Coupe, barbe et rasage à l'ancienne. Sans rendez-vous le samedi.</p><span class="m-btn" data-m-btn>Prendre rendez-vous</span></div>
-          <div class="m-infos"><div><b>Horaires</b><span data-m-h>Mar–sam, 9 h–19 h</span></div><div><b>Où</b><span data-m-a>Centre de Montpellier</span></div></div><span class="m-demo">DÉMO</span></div></div></div><div class="mac-socle"></div></div>
-      <div class="iphone"><div class="corps"><i class="b-action"></i><i class="b-plus"></i><i class="b-moins"></i><i class="b-veille"></i><i class="b-camera"></i><div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue"><div class="mini" data-m="barbier"><header><b data-m-nom>L'Atelier du Barbier</b><i></i></header>
-          <div class="m-hero"><img src="/assets/img/demos/barbier/hero-900.webp" alt="" width="900" height="617" decoding="async" data-m-photo><p class="m-lieu" data-m-lieu>Barbier · Montpellier</p><p class="m-titre" data-m-nom>L'Atelier du Barbier</p><p class="m-ligne" data-m-ligne>Coupe, barbe et rasage à l'ancienne. Sans rendez-vous le samedi.</p><span class="m-btn" data-m-btn>Prendre rendez-vous</span></div>
-          <div class="m-infos"><div><b>Horaires</b><span data-m-h>Mar–sam, 9 h–19 h</span></div><div><b>Où</b><span data-m-a>Centre de Montpellier</span></div></div><span class="m-demo">DÉMO</span></div></div></div></div></div>
-    </div>
-    <div class="essai-boite">
-      <label class="essai-label" for="essai-nom">Essayez&nbsp;: tapez le nom de votre commerce</label>
-      <input id="essai-nom" class="essai-champ" autocomplete="organization" maxlength="34" placeholder="L'Atelier du Barbier" enterkeyhint="done">
-      <div class="segment essai-metiers" role="group" aria-label="Votre métier">
+    <div class="essai-scene">
+      <div class="essai-metiers" role="group" aria-label="Voir un exemple de site pour votre métier">
         <button type="button" data-m="barbier" aria-pressed="true">Barbier</button><button type="button" data-m="bistrot" aria-pressed="false">Bistrot</button><button type="button" data-m="paysagiste" aria-pressed="false">Paysagiste</button><button type="button" data-m="hotel" aria-pressed="false">Hôtel</button><button type="button" data-m="jetski" aria-pressed="false">Jet-ski</button>
       </div>
-      <p class="essai-nb"><span class="tampon">DÉMO</span> Un aperçu pour se faire une idée&nbsp;: rien n'est envoyé. Votre vrai site s'écrit avec vous. <a class="lien" href="/demos/barbier" data-m-lien>Voir la démo complète</a></p>
+      <div class="ecrans">
+        <div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue" data-ecran="ordi"><img class="affiche" src="/assets/img/vitrine/long-barbier-d.webp" alt="Démo : le site d'un barbier, sur ordinateur" width="960" height="3600" fetchpriority="high"></div></div><div class="mac-socle"></div></div>
+        <div class="iphone"><div class="corps"><i class="b-action"></i><i class="b-plus"></i><i class="b-moins"></i><i class="b-veille"></i><i class="b-camera"></i><div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue" data-ecran="tel"><img class="affiche" src="/assets/img/vitrine/long-barbier-m.webp" alt="Démo : le site d'un barbier, sur téléphone" width="520" height="4200"></div></div></div></div>
+      </div>
+      <div class="essai-bas">
+        <label class="essai-nom"><span>Votre nom dans la démo</span><input id="essai-nom" class="essai-champ" autocomplete="organization" maxlength="34" placeholder="L'Atelier du Barbier" enterkeyhint="done"></label>
+        <p class="essai-nb"><span class="tampon">DÉMO</span> Faites défiler les écrans. <a class="lien" href="/demos/barbier" data-m-lien>Ouvrir la démo</a></p>
+      </div>
     </div>
   </div>
 </section>
+
+<ul class="garanties" aria-label="Mes engagements">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Maquette gratuite</b>, sans engagement</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v4M20.5 12v3"/></svg><span><b>Domaine à votre nom</b>, dès le premier jour</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.4-4.2 4.3-6 7.5-6s6.1 1.8 7.5 6"/></svg><span><b>Un seul interlocuteur</b>, de l'appel à la mise en ligne</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span><b>Entrepreneur déclaré</b>, <a href="/mentions-legales">SIRET 940&nbsp;102&nbsp;262</a></span></li>
+</ul>
+
+<section class="tuile apport" aria-labelledby="t-apport">
+  <div class="wrap">
+    <h2 id="t-apport">Un site qui travaille <em>pendant que vous travaillez</em>.</h2>
+    <ol class="apports">
+      <li><h3>On vous trouve.</h3><p>Quand quelqu'un cherche votre métier près de chez lui, votre site et votre fiche Google se renforcent l'un l'autre. Titres, vitesse et zone d'intervention sont soignés pour ça.</p></li>
+      <li><h3>On vous appelle.</h3><p>Sur téléphone, le bouton d'appel, WhatsApp et le formulaire restent sous le pouce. Personne n'a à recopier votre numéro.</p></li>
+      <li><h3>On vous fait confiance.</h3><p>Vos photos, vos prix et vos horaires sont là, clairs. Le client sait à quoi s'attendre avant de pousser la porte.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Avis Google : à ajouter ici dès qu'il y a de vrais avis (jamais d'avis inventés). -->
 
 <section class="tuile noir centre" id="tarif" aria-labelledby="t-prix">
   <div class="wrap">

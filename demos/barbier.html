@@ -9,346 +9,471 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <title>Démo · L'Atelier du Barbier, Montpellier | L'Agence du Sud</title>
-<link rel="preload" as="image" href="/assets/img/demos/barbier/hero-1800.avif" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/assets/img/demos/barbier/salon-hero-m-800.webp" media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/demos/barbier/salon-hero-1100.webp 1100w, /assets/img/demos/barbier/salon-hero-1800.webp 1800w" imagesizes="100vw" media="(min-width: 700px)" fetchpriority="high">
 <link rel="stylesheet" href="/assets/fonts/demos/barbier.css">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --noir:#0B0908; --noir-2:#131010; --noir-3:#1C1815;
   --or:#C9A227; --or-clair:#E8CB74; --cuivre:#8C5A2B;
-  --sable:#F0E9DC; --sable-2:#B8AE9E; --sable-3:#7C7468;
+  --sable:#F0E9DC; --sable-2:#B8AE9E; --sable-3:#958C7E;
+  --encre:#1A1410; --encre-2:#5A4E42; --or-encre:#7A5A10;
+  --filet:rgba(240,233,220,.14); --filet-fort:rgba(240,233,220,.26);
   --px:clamp(1.25rem,5vw,5rem);
   --page:1340px;
-  --t:.55s; --t-vif:.28s; --e:cubic-bezier(.22,1,.36,1);
+  --t:.6s; --t-vif:.25s; --e:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+  accent-color:var(--or);
 }
-html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;
+  scrollbar-color:#3a322a var(--noir);scrollbar-width:thin}
 body{
-  font-family:'Oswald',system-ui,sans-serif;font-weight:300;
+  font-family:'Oswald',system-ui,sans-serif;font-weight:300;font-size:1.0625rem;
   background:var(--noir);color:var(--sable);line-height:1.6;
-  overflow-x:clip;padding-bottom:5.5rem;
+  overflow-x:clip;padding-bottom:4.5rem;
+  -webkit-font-smoothing:antialiased;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+::selection{background:var(--or);color:var(--noir)}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
+input,textarea{caret-color:var(--or-clair)}
 :focus-visible{outline:2px solid var(--or-clair);outline-offset:3px}
+svg.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:var(--page);margin-inline:auto;padding-inline:var(--px)}
-.section{padding-block:clamp(4.5rem,9vw,8.5rem);position:relative;z-index:2}
+.section{padding-block:clamp(5rem,10vw,9rem);position:relative}
+h1,h2,h3{font-weight:400;line-height:1;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:.98}
+h2 em{display:block;font-family:'Lora',Georgia,serif;font-style:italic;font-weight:400;color:var(--or-clair);
+  font-size:.62em;line-height:1.15;margin-top:.25em;letter-spacing:0}
+h3{font-size:1.5rem;line-height:1.15}
+p{max-width:64ch;text-wrap:pretty}
 .serif{font-family:'Lora',Georgia,serif}
-.eyebrow{font-family:'Lora',Georgia,serif;font-style:italic;color:var(--or);font-size:1.05rem;font-weight:400}
-h1,h2,h3{font-weight:400;line-height:1.02;letter-spacing:-.005em}
-h2{font-size:clamp(2.4rem,5.4vw,4.4rem)}
-h3{font-size:1.45rem;line-height:1.2}
-p{max-width:62ch}
-.mesure{max-width:46ch}
+.chapo{color:var(--sable-2);font-size:1.12rem;max-width:44ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- barre de progression ---------- */
-.progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;z-index:60;transform-origin:0 50%;
-  transform:scaleX(0);background:linear-gradient(90deg,var(--cuivre),var(--or-clair))}
+/* ---------- boutons ---------- */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:3rem;
+  background:var(--or);color:var(--noir);padding:.75rem 1.5rem;font-weight:500;font-size:1rem;letter-spacing:.02em;
+  border:1px solid var(--or);cursor:pointer;position:relative;overflow:hidden;isolation:isolate;
+  transition:color var(--t) var(--e),border-color var(--t) var(--e)}
+.bouton::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sable);
+  transform:translateY(101%);transition:transform var(--t) var(--e)}
+.bouton:hover::before{transform:translateY(0)}
+.bouton:hover{border-color:var(--sable)}
+.bouton:active{transform:translateY(1px)}
+.bouton.creux{background:rgba(11,9,8,.35);color:var(--sable);border-color:var(--filet-fort)}
+.bouton.creux::before{background:var(--or)}
+.bouton.creux:hover{color:var(--noir);border-color:var(--or)}
+.lien{display:inline-flex;align-items:center;gap:.5rem;color:var(--or-clair);font-weight:400;
+  text-decoration:underline;text-decoration-color:rgba(232,203,116,.35);text-underline-offset:.3em;text-decoration-thickness:1px;
+  transition:text-decoration-color var(--t-vif),gap var(--t) var(--e)}
+.lien:hover{text-decoration-color:var(--or-clair);gap:.8rem}
 
 /* ---------- entête ---------- */
 .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--or);color:var(--noir);padding:.7rem 1.2rem}
 .skip:focus{left:.5rem;top:.5rem}
 header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:1.5rem;
-  padding:1.15rem var(--px);transition:background var(--t) var(--e),padding var(--t) var(--e),border-color var(--t)}
-header::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:rgba(240,233,220,.12);
-  transform:scaleX(1);transition:opacity var(--t)}
-header.colle{background:rgba(11,9,8,.88);backdrop-filter:blur(14px);padding-block:.75rem}
-.marque{font-size:1.1rem;letter-spacing:.02em;line-height:1.15;flex:none}
-.marque b{display:block;color:var(--or);font-weight:500;font-size:1.35rem}
-.marque span{font-family:'Lora',serif;font-style:italic;font-size:.82rem;color:var(--sable-2);font-weight:400}
-nav{margin-left:auto;display:flex;align-items:center;gap:2rem}
-nav a{font-size:.98rem;color:var(--sable-2);position:relative;padding-block:.2rem;transition:color var(--t-vif)}
+  padding:1.1rem var(--px);transition:background var(--t) var(--e),padding var(--t) var(--e),box-shadow var(--t)}
+header.colle{background:rgba(11,9,8,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-block:.7rem;
+  box-shadow:0 1px 0 var(--filet)}
+.marque{display:flex;flex-direction:column;line-height:1.1;min-width:0;flex:0 1 auto}
+.marque b{color:var(--or-clair);font-weight:500;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marque span{font-family:'Lora',serif;font-style:italic;font-size:.82rem;color:var(--sable-2);font-weight:400;margin-top:.2rem}
+nav{margin-left:auto;display:flex;align-items:center;gap:1.9rem}
+nav a{font-size:1rem;color:var(--sable-2);position:relative;padding-block:.3rem;white-space:nowrap;transition:color var(--t-vif)}
 nav a::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--or);
   transform:scaleX(0);transform-origin:100% 50%;transition:transform var(--t) var(--e)}
 nav a:hover{color:var(--sable)}
 nav a:hover::after{transform:scaleX(1);transform-origin:0 50%}
-.tel{color:var(--sable);font-size:.98rem}
-.bouton{display:inline-flex;align-items:center;gap:.6rem;background:var(--or);color:var(--noir);
-  padding:.72rem 1.5rem;font-weight:500;font-size:.95rem;border:1px solid var(--or);cursor:pointer;
-  position:relative;overflow:hidden;transition:color var(--t) var(--e)}
-.bouton span{position:relative;z-index:2}
-.bouton::before{content:"";position:absolute;inset:0;background:var(--sable);
-  transform:translateY(101%);transition:transform var(--t) var(--e)}
-.bouton:hover::before{transform:translateY(0)}
-.bouton.creux{background:transparent;color:var(--sable);border-color:rgba(240,233,220,.32)}
-.bouton.creux::before{background:var(--or)}
-.bouton.creux:hover{color:var(--noir)}
-.burger{display:none;background:none;border:1px solid rgba(240,233,220,.28);padding:.55rem .7rem;cursor:pointer}
-.burger i{display:block;width:20px;height:1px;background:var(--sable);margin:4px 0;transition:transform var(--t-vif),opacity var(--t-vif)}
-
-/* ---------- rideau d'ouverture ---------- */
-.rideau{position:fixed;inset:0;z-index:90;background:var(--noir);display:grid;place-items:center;
-  animation:leve .8s .3s var(--e) forwards}
-.rideau p{font-family:'Lora',serif;font-style:italic;color:var(--or);font-size:1.5rem;
-  animation:fondu .5s .1s var(--e) both}
-@keyframes leve{to{transform:translateY(-101%)}}
-@keyframes fondu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav .nav-actions{display:none}
+.entete-tel{display:inline-flex;align-items:center;gap:.5rem;color:var(--sable);font-size:1rem;white-space:nowrap;transition:color var(--t-vif)}
+.entete-tel:hover{color:var(--or-clair)}
+header .bouton{min-height:2.75rem;padding:.6rem 1.3rem}
+.icone-btn{display:none;width:2.75rem;height:2.75rem;place-items:center;border:1px solid var(--filet-fort);background:rgba(11,9,8,.35);cursor:pointer}
+.icone-btn svg{width:1.25rem;height:1.25rem}
+.burger i{display:block;width:20px;height:1.5px;background:var(--sable);margin:4px auto;transition:transform var(--t) var(--e),opacity var(--t-vif)}
+.burger[aria-expanded="true"] i:first-child{transform:translateY(4.75px) rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{transform:translateY(-4.75px) rotate(-45deg)}
 
 /* ---------- héros ---------- */
-.hero{position:relative;min-height:calc(100svh - 5.5rem);display:flex;align-items:flex-end;overflow:clip;isolation:isolate}
-.hero-fond{position:absolute;inset:-8% 0 -8% 0;z-index:-2}
-.hero-fond img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.06) brightness(.72)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(11,9,8,.86) 0%,rgba(11,9,8,.36) 34%,rgba(11,9,8,.82) 76%,var(--noir) 100%)}
-.hero .wrap{width:100%;padding-bottom:clamp(3rem,7vw,6rem);padding-top:8rem}
-.hero-eyebrow{margin-bottom:1.4rem}
-.hero h1{font-size:clamp(3.4rem,12vw,10rem);line-height:.86;font-weight:400}
-.hero h1 .l{display:block;overflow:hidden}
-.hero h1 .l>span{display:block;transform:translateY(105%);animation:monte 1s var(--e) forwards}
-.hero h1 .l:nth-child(1)>span{animation-delay:.62s}
-.hero h1 .l:nth-child(2)>span{animation-delay:.74s}
-.hero h1 em{font-family:'Lora',serif;font-style:italic;color:var(--or);font-size:.68em}
-@keyframes monte{to{transform:translateY(0)}}
-.hero-bas{margin-top:clamp(2rem,4vw,3.4rem);display:flex;flex-wrap:wrap;align-items:flex-end;
-  gap:2rem 3rem;opacity:0;animation:fondu .8s 1.05s var(--e) forwards}
-.hero-bas p{color:var(--sable-2);font-size:1.05rem;max-width:34ch}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
-.hero-meta{margin-left:auto;text-align:right;font-size:.92rem;color:var(--sable-3);line-height:1.9}
-.hero-meta b{color:var(--sable);font-weight:400}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;isolation:isolate;overflow:clip;background:var(--noir)}
+.hero-photo img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:50% 38%;z-index:-2;
+  will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(11,9,8,.94) 0%,rgba(11,9,8,.78) 32%,rgba(11,9,8,.22) 62%,rgba(11,9,8,.3) 100%),
+    linear-gradient(180deg,rgba(11,9,8,.6) 0%,rgba(11,9,8,0) 20%,rgba(11,9,8,0) 60%,rgba(11,9,8,.85) 100%)}
+.hero-contenu{align-self:end;width:100%;padding-top:7.5rem;padding-bottom:clamp(2.2rem,4.5vw,3.6rem)}
+.hero-nom{display:block;font-weight:500;font-size:clamp(3rem,8.4vw,6rem);line-height:.92;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 2px 28px rgba(11,9,8,.5)}
+.hero-devise{display:flex;align-items:center;gap:.55em;margin-top:.45em;font-family:'Lora',Georgia,serif;font-style:italic;font-weight:400;
+  color:var(--or-clair);font-size:clamp(1.45rem,3vw,2.5rem);line-height:1.1;letter-spacing:0;text-transform:none}
+.hero-devise::before{content:"";width:2.4em;height:1px;background:var(--or);flex:none;transform-origin:0 50%}
+.hero-texte{margin-top:1.5rem;color:#DDD4C4;font-size:1.12rem;max-width:42ch}
+.geste{margin-top:2rem;display:grid;justify-items:start;gap:.9rem}
+.geste-choix{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem}
+.choix{display:flex;align-items:baseline;gap:.7rem;min-height:3rem;padding:.7rem 1.1rem;
+  border:1px solid var(--filet-fort);background:rgba(11,9,8,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-size:1rem;cursor:pointer;transition:background var(--t) var(--e),border-color var(--t) var(--e),color var(--t-vif)}
+.choix b{font-weight:500;color:var(--or-clair);transition:color var(--t-vif)}
+.choix:hover{background:var(--or);border-color:var(--or);color:var(--noir)}
+.choix:hover b{color:var(--noir)}
+.geste-note{font-family:'Lora',serif;font-style:italic;font-size:.98rem;color:#CFC6B6}
+.geste-note a{color:var(--sable);text-decoration:underline;text-decoration-color:rgba(240,233,220,.35);text-underline-offset:.25em}
+.geste-note a:hover{text-decoration-color:var(--or-clair)}
+.hero-infos{border-top:1px solid var(--filet);background:linear-gradient(180deg,rgba(11,9,8,.35),rgba(11,9,8,.7))}
+.hero-infos .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2.8rem;padding-block:1.1rem;font-size:.98rem;color:var(--sable-2)}
+.hero-infos .wrap>span,.hero-infos .wrap>a>span{display:inline-flex;align-items:center;gap:.6rem}
+.hero-infos svg{color:var(--or)}
+.hero-infos a:hover{color:var(--sable)}
+.statut::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--sable-3);flex:none}
+.statut.ouvert::before{background:#7FBF6A;box-shadow:0 0 0 3px rgba(127,191,106,.2)}
+.statut b{color:var(--sable);font-weight:400}
+.hero-infos .defiler{margin-left:auto}
+
+/* entrée du héros : un seul moment, la photo se pose et le nom se dévoile */
+@media (prefers-reduced-motion: no-preference){
+  .hero-photo img{animation:pose 2.2s var(--e) both}
+  .hero-nom{animation:devoile 1.2s .15s var(--e) both}
+  .hero-devise{animation:apparait 1s .45s var(--e) both}
+  .hero-devise::before{animation:trace 1.1s .55s var(--e) both}
+  .hero-texte,.geste{animation:apparait 1s .65s var(--e) both}
+  .hero-infos{animation:apparait 1s .85s var(--e) both}
+  @keyframes pose{from{transform:scale(1.08);filter:brightness(.55) saturate(.7)}to{transform:none;filter:none}}
+  @keyframes devoile{from{clip-path:inset(0 0 100% 0);translate:0 .25em}to{clip-path:inset(-20% -20% -20% -20%);translate:0 0}}
+  @keyframes apparait{from{opacity:0;translate:0 14px;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+  @keyframes trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
 
 /* ---------- bandeau défilant ---------- */
-.ruban{border-block:1px solid rgba(240,233,220,.14);background:var(--noir-2);
-  padding-block:1.1rem;overflow:clip;position:relative;z-index:2}
-.ruban-piste{display:flex;width:max-content;animation:glisse 46s linear infinite}
+.ruban{border-bottom:1px solid var(--filet);background:var(--noir-2);padding-block:1.05rem;overflow:clip}
+.ruban-piste{display:flex;width:max-content;animation:glisse 50s linear infinite}
 .ruban:hover .ruban-piste{animation-play-state:paused}
-.ruban span{font-size:1.15rem;color:var(--sable-2);padding-inline:1.6rem;white-space:nowrap;display:flex;align-items:center;gap:1.6rem}
-.ruban span::after{content:"";width:5px;height:5px;background:var(--or);border-radius:50%;flex:none}
+.ruban span{font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sable-2);padding-inline:1.7rem;
+  white-space:nowrap;display:flex;align-items:center;gap:1.7rem}
+.ruban span::after{content:"";width:6px;height:6px;background:var(--or);transform:rotate(45deg);flex:none}
 @keyframes glisse{to{transform:translateX(-50%)}}
 
-/* ---------- révélations ---------- */
-/* Apparition au défilement, pilotée par le défilement lui-même, sans JavaScript.
-   Le contenu est visible par défaut : si le navigateur ne connaît pas
-   animation-timeline, il ne se passe rien et rien ne manque. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-anim]{
-      animation: apparition linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 24%;
-    }
-    [data-anim="masque"]{ animation-name: devoile }
-    @keyframes apparition{ from{opacity:0;translate:0 20px} to{opacity:1;translate:0 0} }
-    @keyframes devoile{ from{opacity:0;clip-path:inset(0 0 100% 0)} to{opacity:1;clip-path:inset(0 0 0 0)} }
+/* ---------- révélations au défilement (CSS seul, contenu visible par défaut) ---------- */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    [data-anim]{animation:monte linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+    [data-anim="photo"]{animation-name:cadre}
+    @keyframes monte{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+    @keyframes cadre{from{clip-path:inset(12% 6% 12% 6%);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
   }
 }
 
 /* ---------- la maison ---------- */
-.maison{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.maison-img{position:relative;overflow:hidden}
-.maison-img img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.4s var(--e)}
-.maison-img:hover img{transform:scale(1.045)}
-.maison-img figcaption{position:absolute;inset:auto 0 0 0;padding:1.4rem;background:linear-gradient(transparent,rgba(11,9,8,.9));
-  font-family:'Lora',serif;font-style:italic;font-size:.95rem;color:var(--sable-2)}
-.maison h2{margin:1rem 0 1.6rem}
-.maison p+p{margin-top:1.1rem}
+.maison{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+.collage{position:relative;padding:0 12% 14% 0}
+.collage figure{overflow:hidden;background:var(--noir-3)}
+.collage .grand img{width:100%;aspect-ratio:5/6;object-fit:cover;object-position:60% 50%;transition:transform 1.6s var(--e)}
+.collage .petit{position:absolute;right:0;bottom:0;width:52%;border:10px solid var(--noir);box-sizing:content-box}
+.collage .petit img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.6s var(--e)}
+.collage figure:hover img{transform:scale(1.05)}
+.collage figcaption{position:absolute;left:0;bottom:0;width:44%;font-family:'Lora',serif;font-style:italic;
+  font-size:.95rem;color:var(--sable-2);line-height:1.5}
+.maison h2{margin-bottom:1.8rem}
 .maison p{color:var(--sable-2)}
-.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.6rem;
-  border-top:1px solid rgba(240,233,220,.14);padding-top:1.8rem}
-.chiffres b{display:block;font-size:clamp(2rem,3.6vw,2.9rem);color:var(--or);font-weight:400;line-height:1}
-.chiffres span{font-size:.92rem;color:var(--sable-3);display:block;margin-top:.4rem}
+.maison p+p{margin-top:1.1rem}
+.frise{list-style:none;margin-top:2.6rem;display:grid;border-top:1px solid var(--filet)}
+.frise li{display:grid;grid-template-columns:7.5rem 1fr;gap:1.2rem;align-items:baseline;padding-block:1rem;border-bottom:1px solid var(--filet)}
+.frise b{font-weight:400;font-size:1.6rem;color:var(--or);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.frise span{color:var(--sable-2)}
 
-/* ---------- prestations ---------- */
-.presta{background:var(--noir-2);border-block:1px solid rgba(240,233,220,.1)}
-.presta-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:3rem}
-.presta-tete p{color:var(--sable-2);max-width:38ch}
-.liste{border-top:1px solid rgba(240,233,220,.14)}
-.ligne{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:1.4rem;
-  padding:1.5rem .4rem;border-bottom:1px solid rgba(240,233,220,.1);position:relative;cursor:default;
-  transition:padding-inline var(--t) var(--e),background var(--t) var(--e)}
-.ligne::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(201,162,39,.11),transparent 70%);
-  opacity:0;transition:opacity var(--t) var(--e)}
-.ligne:hover{padding-inline:1.2rem .8rem}
-.ligne:hover::before{opacity:1}
-.ligne>*{position:relative}
-.ligne .nom{font-size:clamp(1.15rem,2vw,1.55rem);font-weight:400}
-.ligne .det{font-family:'Lora',serif;font-size:.93rem;color:var(--sable-3);font-weight:400;line-height:1.5}
-.ligne .duree{font-family:'Lora',serif;font-style:italic;color:var(--sable-3);font-size:.92rem;text-align:right;white-space:nowrap}
-.ligne .prix{font-size:clamp(1.15rem,2vw,1.5rem);color:var(--or);white-space:nowrap}
-.apercu{position:fixed;top:0;left:0;width:250px;aspect-ratio:4/3;z-index:40;pointer-events:none;
-  opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .35s var(--e),transform .35s var(--e);
-  overflow:hidden;border:1px solid rgba(201,162,39,.4)}
-.apercu.actif{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* ---------- prestations : la carte, sur papier ---------- */
+.carte{background:var(--sable);color:var(--encre)}
+.carte ::selection{background:var(--encre);color:var(--sable)}
+.carte h2 em{color:var(--cuivre)}
+.carte :focus-visible{outline-color:var(--encre)}
+.carte-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.carte-tete p{color:var(--encre-2);max-width:40ch;font-size:1.05rem}
+.menu{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2.5rem,6vw,6rem)}
+.ligne{display:grid;grid-template-columns:1fr auto;column-gap:.9rem;padding:1.25rem 0;border-bottom:1px solid rgba(26,20,16,.14);
+  position:relative;transition:padding var(--t) var(--e)}
+.ligne-haut{display:flex;align-items:baseline;gap:.9rem;min-width:0}
+.ligne .nom{font-size:clamp(1.25rem,1.9vw,1.5rem);font-weight:400;white-space:nowrap;transition:color var(--t-vif)}
+.ligne .points{flex:1;min-width:1.5rem;border-bottom:1px dotted rgba(26,20,16,.35);translate:0 -.3em;transition:border-color var(--t-vif)}
+.ligne .prix{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:500;color:var(--or-encre);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.ligne .det{grid-column:1/-1;font-family:'Lora',serif;font-size:.95rem;color:var(--encre-2);margin-top:.2rem;
+  display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+.ligne .det i{font-style:italic}
+.ligne .resa{grid-column:2;grid-row:1;align-self:center;font-size:.9rem;font-weight:400;letter-spacing:.04em;color:var(--encre);
+  display:inline-flex;align-items:center;gap:.35rem;opacity:0;translate:-6px 0;transition:opacity var(--t-vif),translate var(--t) var(--e);
+  position:absolute;right:0;top:-.05rem;background:var(--sable);padding-left:.6rem}
+.ligne:hover .nom,.ligne:focus-visible .nom{color:var(--cuivre)}
+.ligne:hover .points{border-bottom-color:var(--cuivre)}
+.ligne:hover .resa,.ligne:focus-visible .resa{opacity:1;translate:0 0}
+.ligne-vedette{grid-column:1/-1;background:var(--encre);color:var(--sable);border:0;margin-top:1.6rem;
+  padding:clamp(1.4rem,3vw,2.2rem) clamp(1.3rem,3vw,2.4rem);display:grid;grid-template-columns:1fr auto;gap:.4rem 2rem;align-items:center}
+.ligne-vedette .nom{font-size:clamp(1.6rem,3vw,2.4rem);color:var(--sable);white-space:normal}
+.ligne-vedette .tag{font-family:'Lora',serif;font-style:italic;color:var(--or-clair);font-size:1rem;display:block;margin-bottom:.3rem}
+.ligne-vedette .det{color:var(--sable-2);font-family:'Lora',serif;font-size:.98rem}
+.ligne-vedette .prix{font-size:clamp(2rem,4vw,3rem);color:var(--or-clair);grid-row:1/3;grid-column:2;align-self:center}
+.ligne-vedette .bouton{grid-column:1/-1;justify-self:start;margin-top:.9rem}
+.ligne-vedette:hover .nom{color:var(--sable)}
+.carte-note{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;font-family:'Lora',serif;font-style:italic;color:var(--encre-2);font-size:1rem}
+.carte-note span{display:inline-flex;align-items:center;gap:.5rem}
+.apercu{position:fixed;top:0;left:0;width:240px;aspect-ratio:4/5;z-index:40;pointer-events:none;
+  opacity:0;scale:.85;rotate:-3deg;transition:opacity .35s var(--e),scale .45s var(--e),rotate .6s var(--e);
+  overflow:hidden;box-shadow:0 30px 60px -20px rgba(26,20,16,.55),0 10px 20px -10px rgba(26,20,16,.35)}
+.apercu.actif{opacity:1;scale:1;rotate:2deg}
 .apercu img{width:100%;height:100%;object-fit:cover}
-.presta-note{margin-top:2rem;font-family:'Lora',serif;font-style:italic;color:var(--sable-3);font-size:.98rem}
 
-/* ---------- galerie ---------- */
-.galerie-grille{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(.6rem,1.4vw,1.2rem);margin-top:3rem}
-.gal{position:relative;overflow:hidden;background:var(--noir-3)}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e),filter .6s var(--e);filter:saturate(.85)}
-.gal:hover img{transform:scale(1.06);filter:saturate(1)}
-.gal figcaption{position:absolute;inset:auto 0 0 0;padding:1rem 1.1rem;font-size:.9rem;
-  background:linear-gradient(transparent,rgba(11,9,8,.88));transform:translateY(100%);
-  transition:transform var(--t) var(--e)}
-.gal:hover figcaption{transform:translateY(0)}
-.g1{grid-column:span 7}
-.g2{grid-column:span 5}
-.g1,.g2{height:clamp(18rem,30vw,28rem)}
-.g3{grid-column:span 4;aspect-ratio:1}
-.g4{grid-column:span 4;aspect-ratio:1}
-.g5{grid-column:span 4;aspect-ratio:1}
+/* ---------- interlude ---------- */
+.interlude{position:relative;min-height:clamp(26rem,72vh,44rem);display:grid;align-items:end;overflow:clip;isolation:isolate}
+.interlude picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.8)}
+.interlude::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(11,9,8,.55),rgba(11,9,8,.35) 40%,rgba(11,9,8,.92))}
+.interlude blockquote{padding-block:clamp(3rem,7vw,6rem)}
+.interlude blockquote p{font-family:'Lora',serif;font-style:italic;font-size:clamp(1.9rem,4.6vw,3.8rem);line-height:1.15;max-width:22ch;color:var(--sable)}
+.interlude cite{display:block;margin-top:1.4rem;font-style:normal;color:var(--sable-2);letter-spacing:.04em}
+.interlude cite b{color:var(--or-clair);font-weight:400}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .interlude picture img{animation:derive linear both;animation-timeline:view()}
+    @keyframes derive{from{transform:translateY(-6%) scale(1.12)}to{transform:translateY(6%) scale(1.12)}}
+  }
+}
 
 /* ---------- équipe ---------- */
-.equipe{background:var(--noir-2);border-block:1px solid rgba(240,233,220,.1)}
-.equipe-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,2rem);margin-top:3rem}
-.tete{position:relative;overflow:hidden;background:var(--noir-3)}
-.tete img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.05);
-  transition:filter .8s var(--e),transform 1.2s var(--e)}
-.tete:hover img{filter:grayscale(0);transform:scale(1.04)}
-.tete-txt{position:absolute;inset:auto 0 0 0;padding:1.4rem;
-  background:linear-gradient(transparent,rgba(11,9,8,.94) 55%)}
-.tete-txt h3{font-size:1.5rem}
-.tete-txt .role{font-family:'Lora',serif;font-style:italic;color:var(--or);font-size:.95rem;margin-top:.15rem}
-.tete-txt .plus{color:var(--sable-2);font-size:.92rem;max-height:0;opacity:0;overflow:hidden;
-  transition:max-height .6s var(--e),opacity .5s var(--e),margin-top .6s var(--e)}
-.tete:hover .tete-txt .plus,.tete:focus-within .tete-txt .plus{max-height:7rem;opacity:1;margin-top:.7rem}
+.equipe{background:var(--noir-2)}
+.equipe-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.6rem);margin-top:clamp(2.5rem,5vw,4rem)}
+.barbier figure{overflow:hidden;background:var(--noir-3)}
+.barbier img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.85) contrast(1.05);
+  transition:filter .9s var(--e),transform 1.4s var(--e)}
+.barbier:hover img{filter:grayscale(0);transform:scale(1.04)}
+.barbier h3{margin-top:1.4rem;font-size:1.75rem}
+.barbier .role{font-family:'Lora',serif;font-style:italic;color:var(--or-clair);font-size:1rem;margin-top:.25rem}
+.barbier p.bio{color:var(--sable-2);margin-top:.8rem;font-size:1rem}
+.barbier .lien{margin-top:1rem}
 
 /* ---------- produits ---------- */
-.produits-grille{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;margin-top:2.5rem}
-.produits-liste{display:grid;gap:1.1rem}
-.prod{display:flex;align-items:baseline;gap:1rem;padding-bottom:1.1rem;border-bottom:1px solid rgba(240,233,220,.12)}
-.prod b{font-weight:400;font-size:1.1rem}
-.prod span{font-family:'Lora',serif;font-size:.92rem;color:var(--sable-3);flex:1}
-.prod .p{color:var(--or);white-space:nowrap}
+.produits-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
 .produits figure{overflow:hidden}
-.produits figure img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform 1.3s var(--e)}
-.produits figure:hover img{transform:scale(1.05)}
+.produits figure img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.6s var(--e)}
+.produits figure:hover img{transform:scale(1.04)}
+.produits h2{margin-bottom:1.4rem}
+.prods{list-style:none;margin-top:2.4rem;border-top:1px solid var(--filet)}
+.prod{display:grid;grid-template-columns:1fr auto;gap:.15rem 1.5rem;padding-block:1.05rem;border-bottom:1px solid var(--filet)}
+.prod b{font-weight:400;font-size:1.2rem}
+.prod span{font-family:'Lora',serif;font-size:.95rem;color:var(--sable-3);grid-column:1}
+.prod .p{grid-column:2;grid-row:1/3;align-self:center;color:var(--or-clair);font-size:1.25rem;font-family:'Oswald',sans-serif;font-variant-numeric:lining-nums tabular-nums}
 
 /* ---------- avis ---------- */
-.avis{background:var(--noir-2);border-block:1px solid rgba(240,233,220,.1);overflow:clip}
-.avis-tete{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between}
-.note{display:flex;align-items:center;gap:.7rem;font-size:.98rem;color:var(--sable-2)}
-.note svg{width:16px;height:16px;fill:var(--or)}
-.avis-piste{display:flex;gap:1.4rem;width:max-content;margin-top:3rem;animation:glisse 62s linear infinite}
-.avis:hover .avis-piste{animation-play-state:paused}
-.carte-avis{width:min(84vw,25rem);flex:none;background:var(--noir);border:1px solid rgba(240,233,220,.13);padding:1.9rem}
-.carte-avis p{font-family:'Lora',serif;font-size:1.03rem;color:var(--sable);line-height:1.65}
-.carte-avis .qui{margin-top:1.3rem;font-size:.92rem;color:var(--sable-3)}
-.carte-avis .qui b{display:block;color:var(--sable);font-weight:400;font-size:1rem}
+.avis{background:var(--noir-2)}
+.avis-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem}
+.fictif{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--filet-fort);padding:.45rem .9rem;
+  font-size:.92rem;color:var(--sable-2)}
+.fictif svg{color:var(--or)}
+.avis-grille{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,4vw,3.5rem);margin-top:clamp(2.5rem,5vw,4rem);align-items:start}
+.avis-vedette{margin:0}
+.avis-vedette>p:first-child{font-family:'Lora',serif;font-style:italic;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.3;color:var(--sable);max-width:24ch}
+.avis-vedette>p:first-child::before{content:"«\00a0"}
+.avis-vedette>p:first-child::after{content:"\00a0»"}
+.qui{margin-top:1.4rem;font-size:.98rem;color:var(--sable-3)}
+.qui b{color:var(--sable);font-weight:400;margin-right:.6rem}
+.avis-liste{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;border-top:1px solid var(--filet)}
+.avis-liste blockquote{padding-block:1.4rem;border-bottom:1px solid var(--filet)}
+.avis-liste p{font-family:'Lora',serif;font-size:1.02rem;line-height:1.6;color:var(--sable)}
+.avis-liste .qui{margin-top:.8rem;font-size:.92rem}
 
 /* ---------- faq ---------- */
-.faq-liste{margin-top:2.5rem;border-top:1px solid rgba(240,233,220,.14)}
-.faq-item{border-bottom:1px solid rgba(240,233,220,.12)}
-.faq-q{width:100%;background:none;border:0;text-align:left;cursor:pointer;padding:1.4rem .2rem;
-  display:flex;align-items:center;gap:1.5rem;font-size:clamp(1.05rem,1.8vw,1.3rem);font-weight:300;
-  transition:color var(--t-vif)}
+.faq-grille{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.faq-cote{position:sticky;top:7rem}
+.faq-cote p{color:var(--sable-2);margin-top:1.4rem;max-width:32ch}
+.faq-cote .lien{margin-top:1.2rem}
+.faq-liste{border-top:1px solid var(--filet)}
+.faq-item{border-bottom:1px solid var(--filet)}
+.faq-q{width:100%;background:none;border:0;text-align:left;cursor:pointer;padding:1.45rem .1rem;min-height:3rem;
+  display:flex;align-items:center;gap:1.5rem;font-size:clamp(1.12rem,1.8vw,1.35rem);font-weight:300;transition:color var(--t-vif)}
 .faq-q:hover{color:var(--or-clair)}
 .faq-q i{margin-left:auto;flex:none;width:14px;height:14px;position:relative}
-.faq-q i::before,.faq-q i::after{content:"";position:absolute;background:var(--or);inset:50% 0 auto 0;height:1px;transition:transform var(--t) var(--e)}
+.faq-q i::before,.faq-q i::after{content:"";position:absolute;background:var(--or);inset:50% 0 auto 0;height:1.5px;transition:transform var(--t) var(--e)}
 .faq-q i::after{transform:rotate(90deg)}
 .faq-q[aria-expanded="true"] i::after{transform:rotate(0)}
-.faq-r{overflow:hidden;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}
+.faq-r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}
 .faq-item.ouvert .faq-r{grid-template-rows:1fr}
-.faq-r>div{min-height:0}
-.faq-r p{font-family:'Lora',serif;color:var(--sable-2);padding:0 .2rem 1.5rem;max-width:64ch}
+.faq-r>div{min-height:0;overflow:hidden}
+.faq-r p{font-family:'Lora',serif;color:var(--sable-2);padding:0 .1rem 1.5rem;max-width:60ch}
 
 /* ---------- rendez-vous ---------- */
-.rdv-grille{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);margin-top:3rem}
-form{display:grid;gap:1.2rem}
+.rdv{background:var(--noir-2);border-top:1px solid var(--filet)}
+.rdv-grille{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2.5rem,6vw,6rem);margin-top:clamp(2.5rem,5vw,4rem)}
+form{display:grid;gap:1.2rem;align-content:start;border:1px solid rgba(201,162,39,.35);padding:clamp(1.4rem,3.5vw,2.6rem);background:var(--noir)}
+.choisi{font-family:'Lora',serif;font-style:italic;color:var(--or-clair);font-size:1rem}
+.choisi:empty{display:none}
 .champ{display:grid;gap:.45rem}
-.champ label{font-size:.92rem;color:var(--sable-2)}
-.champ input,.champ select,.champ textarea{background:var(--noir-2);border:1px solid rgba(240,233,220,.2);
-  padding:.85rem 1rem;font-weight:300;transition:border-color var(--t-vif),background var(--t-vif)}
-.champ input:focus,.champ select:focus,.champ textarea:focus{border-color:var(--or);background:var(--noir-3);outline:none}
+.champ label{font-size:.95rem;color:var(--sable-2)}
+.champ input,.champ select,.champ textarea{width:100%;background:var(--noir-2);border:1px solid var(--filet-fort);min-height:3rem;
+  padding:.8rem 1rem;font-weight:300;font-size:1rem;border-radius:0;transition:border-color var(--t-vif),background var(--t-vif)}
+.champ textarea{resize:vertical;min-height:6rem}
+.champ input:hover,.champ select:hover,.champ textarea:hover{border-color:rgba(240,233,220,.42)}
+.champ input:focus,.champ select:focus,.champ textarea:focus{border-color:var(--or);background:var(--noir-3);outline:none;box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.champ [aria-invalid="true"]{border-color:#E0806B}
+.champ .erreur{font-size:.9rem;color:#F0A08F;display:none}
+.champ.faux .erreur{display:block}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .pot{position:absolute;left:-9999px}
-form .bouton{justify-content:center;margin-top:.4rem}
-.form-note{font-size:.86rem;color:var(--sable-3);font-family:'Lora',serif}
-.form-etat{font-size:.95rem;padding:.9rem 1.1rem;border:1px solid rgba(201,162,39,.4);background:rgba(201,162,39,.08);display:none}
+form .bouton{width:100%;margin-top:.4rem;font-size:1.05rem}
+.form-note{font-size:.92rem;color:var(--sable-3);font-family:'Lora',serif}
+.form-etat{font-size:1rem;padding:1rem 1.1rem;border:1px solid rgba(201,162,39,.45);background:rgba(201,162,39,.09);display:none}
 .form-etat.montre{display:block}
-.infos{display:grid;gap:1.8rem;align-content:start}
-.bloc-info h3{font-size:1.15rem;margin-bottom:.8rem}
-.horaires{display:grid;gap:.55rem}
-.horaires div{display:flex;justify-content:space-between;gap:1rem;font-size:.98rem;color:var(--sable-2);
-  padding-bottom:.55rem;border-bottom:1px dotted rgba(240,233,220,.16)}
+.infos{display:grid;gap:2.4rem;align-content:start}
+.infos h3{font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1rem;color:var(--sable)}
+.horaires{display:grid}
+.horaires div{display:flex;justify-content:space-between;gap:1rem;font-size:1rem;color:var(--sable-2);
+  padding-block:.6rem;border-bottom:1px solid var(--filet)}
 .horaires div.ferme{color:var(--sable-3)}
-.horaires b{font-weight:300;color:var(--sable)}
-.acces{display:grid;gap:.7rem;font-size:.96rem;color:var(--sable-2)}
+.horaires b{font-weight:300;color:var(--sable);font-variant-numeric:lining-nums tabular-nums}
+.horaires div.ferme b{color:var(--sable-3)}
+.horaires div.auj{color:var(--or-clair)}
+.horaires div.auj span::after{content:" · aujourd'hui";font-family:'Lora',serif;font-style:italic;font-size:.92rem}
+.acces{display:grid;gap:.9rem;font-size:1rem;color:var(--sable-2)}
 .acces div{display:flex;gap:.8rem;align-items:flex-start}
-.acces svg{width:18px;height:18px;flex:none;margin-top:.3rem;stroke:var(--or);fill:none;stroke-width:1.4}
+.acces svg{margin-top:.25rem;color:var(--or)}
+.gros-tel{display:inline-flex;align-items:center;gap:.7rem;font-size:clamp(1.7rem,3vw,2.2rem);font-weight:400;color:var(--sable);
+  font-variant-numeric:lining-nums tabular-nums;transition:color var(--t-vif)}
+.gros-tel:hover{color:var(--or-clair)}
+.gros-tel svg{width:1.6rem;height:1.6rem;color:var(--or)}
 
 /* ---------- pied ---------- */
-footer{background:var(--noir-2);border-top:1px solid rgba(240,233,220,.14);position:relative;z-index:2}
-.pied{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;padding-block:clamp(3rem,6vw,5rem)}
-.pied h4{font-weight:400;font-size:1rem;color:var(--sable);margin-bottom:1rem}
-.pied ul{list-style:none;display:grid;gap:.6rem}
-.pied a,.pied li{color:var(--sable-3);font-size:.96rem}
-.pied a:hover{color:var(--or)}
-.pied .marque b{font-size:1.8rem}
-.pied .mot{font-family:'Lora',serif;font-style:italic;color:var(--sable-3);margin-top:1rem;max-width:32ch}
-.bas{border-top:1px solid rgba(240,233,220,.1);padding-block:1.4rem;display:flex;flex-wrap:wrap;
-  gap:.6rem 2rem;font-size:.86rem;color:var(--sable-3)}
+footer{background:var(--noir);border-top:1px solid var(--filet)}
+.pied{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem;padding-block:clamp(3.5rem,7vw,6rem)}
+.pied h4{font-weight:400;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sable);margin-bottom:1.1rem}
+.pied ul{list-style:none;display:grid;gap:.65rem}
+.pied a,.pied li{color:var(--sable-3);font-size:1rem}
+.pied a{transition:color var(--t-vif)}
+.pied a:hover{color:var(--or-clair)}
+.pied .marque b{font-size:clamp(1.8rem,3.4vw,2.6rem);white-space:normal}
+.pied .mot{font-family:'Lora',serif;font-style:italic;color:var(--sable-3);margin-top:1rem;max-width:34ch}
+.bas{border-top:1px solid var(--filet);padding-block:1.4rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;font-size:.9rem;color:var(--sable-3)}
+
+/* ---------- barre d'action téléphone ---------- */
+.dock{display:none}
 
 /* ---------- responsive ---------- */
-@media(max-width:1000px){
-  .maison,.rdv-grille,.produits-grille{grid-template-columns:1fr}
-  .equipe-grille{grid-template-columns:1fr 1fr}
-  .g1,.g2{grid-column:span 12;height:auto;aspect-ratio:16/10}
-  .g3,.g4,.g5{grid-column:span 4}
-  .pied{grid-template-columns:1fr 1fr}
+@media (min-width:700px){
+  .hero-infos .wrap{padding-bottom:calc(1.1rem + 50px)}
 }
-@media(max-width:760px){
-  nav{position:fixed;inset:0 0 auto 0;flex-direction:column;align-items:flex-start;gap:1.2rem;
-    background:var(--noir-2);padding:6rem var(--px) 2.5rem;transform:translateY(-101%);
-    transition:transform var(--t) var(--e);border-bottom:1px solid rgba(240,233,220,.14)}
-  nav.ouvert{transform:translateY(0)}
-  nav a{font-size:1.35rem}
-  .tel{display:none}
-  .burger{display:block;margin-left:auto;position:relative;z-index:2}
-  header .bouton{display:none}
-  .hero-meta{margin-left:0;text-align:left}
+@media (max-width:1080px){
+  nav{gap:1.4rem}
+  .entete-tel{display:none}
+}
+@media (max-width:1000px){
+  .maison,.rdv-grille,.produits-grille,.avis-grille,.faq-grille{grid-template-columns:1fr}
+  .faq-cote{position:static}
+  .menu{grid-template-columns:1fr}
+  .equipe-grille{grid-template-columns:1fr 1fr}
+  .pied{grid-template-columns:1fr 1fr}
+  .produits figure{max-width:30rem}
+}
+@media (max-width:820px){
+  header{gap:.6rem;padding-block:.8rem}
+  header.colle{padding-block:.6rem}
+  header > .bouton{display:none}
+  .icone-btn{display:grid}
+  .icone-btn.tel-btn{margin-left:auto}
+  nav{position:fixed;inset:0;z-index:-1;flex-direction:column;align-items:flex-start;justify-content:center;gap:.4rem;margin:0;
+    background:var(--noir);padding:6rem var(--px) 7rem;opacity:0;visibility:hidden;
+    transition:opacity var(--t) var(--e),visibility 0s linear var(--t)}
+  nav.ouvert{opacity:1;visibility:visible;transition:opacity var(--t) var(--e)}
+  nav a{font-size:clamp(2rem,9vw,2.6rem);color:var(--sable);font-weight:400;padding-block:.15rem}
+  nav a::after{display:none}
+  nav .nav-actions{display:grid;gap:.7rem;width:100%;margin-top:2rem}
+  nav .nav-actions a{font-size:1.05rem}
+  nav .nav-actions .bouton{color:var(--noir)}
+  nav .nav-actions .bouton.creux{color:var(--sable)}
+  body.menu-ouvert{overflow:hidden}
+}
+@media (max-width:699px){
+  body{font-size:1rem;padding-bottom:8.5rem}
+  .marque b{font-size:1.12rem}
+  .marque span{font-size:.78rem}
+  .hero-photo img{object-position:50% 30%}
+  .hero::after{background:linear-gradient(180deg,rgba(11,9,8,.55) 0%,rgba(11,9,8,.05) 18%,rgba(11,9,8,.1) 32%,rgba(11,9,8,.72) 50%,rgba(11,9,8,.95) 66%,var(--noir) 100%)}
+  .hero-contenu{padding-top:12rem;padding-bottom:1.6rem}
+  .hero-texte{font-size:1.02rem;margin-top:1.1rem}
+  .geste{margin-top:1.5rem}
+  .geste-choix{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;width:100%}
+  .choix{justify-content:space-between;padding:.65rem .9rem;font-size:.98rem}
+  .hero-infos .wrap{padding-block:.9rem;font-size:.92rem;gap:.4rem 1.6rem}
+  .hero-infos .adresse,.hero-infos .defiler{display:none}
+  .collage{padding:0 8% 18% 0}
+  .collage figcaption{display:none}
+  .frise li{grid-template-columns:5rem 1fr}
+  .ligne .resa{display:none}
+  .ligne-vedette{grid-template-columns:1fr}
+  .ligne-vedette .prix{grid-row:auto;grid-column:1}
   .equipe-grille{grid-template-columns:1fr}
-  .g3,.g4,.g5{grid-column:span 12;aspect-ratio:4/3}
+  .barbier img{aspect-ratio:5/4}
+  .avis-liste{grid-template-columns:1fr}
   .duo{grid-template-columns:1fr}
   .pied{grid-template-columns:1fr}
   .apercu{display:none}
+  .dock{display:grid;grid-template-columns:auto 1fr;gap:.5rem;position:fixed;z-index:60;left:10px;right:10px;
+    bottom:calc(58px + env(safe-area-inset-bottom));padding:.45rem;background:rgba(19,16,16,.94);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--filet-fort);
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.7);
+    translate:0 calc(100% + 80px);transition:translate .5s var(--e)}
+  .dock.visible{translate:0 0}
+  .dock .bouton{min-height:2.9rem;padding:.6rem 1rem}
 }
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important}
-  .rideau{display:none}
-  .hero h1 .l>span{transform:none}
-  .hero-bas,.defile{opacity:1}
+  .ruban-piste{animation:none}
 }
 
-/* Bandeau L'Agence du Sud posé sur les démos */
-.comete-bandeau{position:fixed;inset:auto 0 0 0;z-index:9999;display:flex;flex-wrap:wrap;
- align-items:center;gap:.4rem 1.25rem;padding:.7rem clamp(1rem,4vw,3.5rem) calc(.7rem + env(safe-area-inset-bottom));
- background:#17130E;color:#FAF5EC;border-top:2px solid #FF4D00;
- font-family:system-ui,-apple-system,sans-serif;font-size:.8125rem;line-height:1.4;
- font-weight:400;letter-spacing:0;text-transform:none}
-.comete-bandeau b{color:#FF4D00;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;flex:none}
-.comete-bandeau p{margin:0;opacity:.8;max-width:52ch}
-.comete-bandeau a{margin-left:auto;background:#FF4D00;color:#17130E;font-weight:700;text-decoration:none;
- padding:.5rem 1.1rem;border-radius:100px;white-space:nowrap;font-size:.8125rem}
+/* Bandeau L'Agence du Sud posé sur les démos : une pastille fine, toujours visible */
+.comete-bandeau{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;
+ display:flex;align-items:center;gap:.6rem;max-width:calc(100% - 20px);padding:.35rem .35rem .35rem .85rem;
+ background:rgba(23,19,14,.94);color:#FAF5EC;border-radius:100px;box-shadow:0 10px 26px -12px rgba(0,0,0,.6);
+ font:500 .78rem/1.2 system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+.comete-bandeau b{color:#FF8A57;font-weight:700;font-size:.68rem;letter-spacing:.12em;flex:none}
+.comete-bandeau span{opacity:.85;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.comete-bandeau a{flex:none;background:#FF4D00;color:#17130E;font-weight:700;text-decoration:none;padding:.42rem .85rem;border-radius:100px}
 .comete-bandeau a:hover{background:#FAF5EC}
-@media(max-width:640px){.comete-bandeau a{margin-left:0;width:100%;text-align:center}}
 </style>
 </head>
 <body>
-<div class="rideau" aria-hidden="true"><p>L'Atelier du Barbier</p></div>
-<div class="progress" id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4.5C5 3.7 5.7 3 6.5 3h2.1c.7 0 1.3.5 1.4 1.2l.6 3c.1.6-.1 1.2-.6 1.5l-1.3.9a11.5 11.5 0 005.7 5.7l.9-1.3c.3-.5.9-.7 1.5-.6l3 .6c.7.1 1.2.7 1.2 1.4v2.1c0 .8-.7 1.5-1.5 1.5A14.5 14.5 0 015 4.5z"/></symbol>
+  <symbol id="i-lieu" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-heure" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-tram" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 1.5M15 20l2 1.5M8.5 13h.01M15.5 13h.01M9 16l-1 4h8l-1-4"/></symbol>
+  <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 16.5v-9h3.2a2.7 2.7 0 010 5.4H9.5"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-carte" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14.5h3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+</svg>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header id="entete">
-  <a class="marque" href="#haut">
+  <a class="marque" href="#haut" aria-label="L'Atelier du Barbier, retour en haut">
     <b>L'Atelier du Barbier</b>
     <span>Montpellier, depuis 1998</span>
   </a>
-  <nav id="menu">
+  <nav id="menu" aria-label="Navigation principale">
     <a href="#maison">La maison</a>
     <a href="#prestations">Prestations</a>
     <a href="#equipe">Les barbiers</a>
-    <a href="#galerie">En images</a>
+    <a href="#produits">Produits</a>
     <a href="#rdv">Rendez-vous</a>
+    <div class="nav-actions">
+      <a class="bouton" href="#rdv"><span>Prendre rendez-vous</span></a>
+      <a class="bouton creux" href="tel:+33467000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg><span>04 67 00 00 00</span></a>
+    </div>
   </nav>
-  <a class="tel" href="tel:+33467000000">04 67 00 00 00</a>
+  <a class="entete-tel" href="tel:+33467000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>04 67 00 00 00</a>
   <a class="bouton" href="#rdv"><span>Prendre rendez-vous</span></a>
-  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+  <a class="icone-btn tel-btn" href="tel:+33467000000" aria-label="Appeler le 04 67 00 00 00"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg></a>
+  <button class="icone-btn burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
     <i></i><i></i>
   </button>
 </header>
@@ -356,33 +481,33 @@ footer{background:var(--noir-2);border-top:1px solid rgba(240,233,220,.14);posit
 <main id="contenu">
 
 <section class="hero" id="haut">
-  <div class="hero-fond" id="heroFond">
-    <picture>
-      <source type="image/avif" srcset="/assets/img/demos/barbier/hero-900.avif 900w, /assets/img/demos/barbier/hero-1800.avif 1800w" sizes="100vw">
-      <source type="image/webp" srcset="/assets/img/demos/barbier/hero-900.webp 900w, /assets/img/demos/barbier/hero-1800.webp 1800w" sizes="100vw">
-      <img src="/assets/img/demos/barbier/hero-1800.jpg" alt="Salon de barbier, fauteuils en cuir alignés devant les miroirs" width="1800" height="1200" fetchpriority="high">
-    </picture>
-  </div>
-  <div class="wrap">
-    <p class="eyebrow hero-eyebrow">Coupe, barbe et rasage à l'ancienne</p>
+  <picture class="hero-photo">
+    <source media="(max-width: 699px)" type="image/webp" srcset="/assets/img/demos/barbier/salon-hero-m-800.webp" width="800" height="1416">
+    <source type="image/webp" srcset="/assets/img/demos/barbier/salon-hero-1100.webp 1100w, /assets/img/demos/barbier/salon-hero-1800.webp 1800w" sizes="100vw">
+    <img src="/assets/img/demos/barbier/salon-hero-1800.webp" alt="Le salon le soir : trois fauteuils de barbier en cuir noir sous des suspensions, devant un mur de briques" width="1800" height="1196" fetchpriority="high" decoding="async" id="heroImg">
+  </picture>
+  <div class="wrap hero-contenu">
     <h1>
-      <span class="l"><span>Le rasoir</span></span>
-      <span class="l"><span><em>et le temps</em></span></span>
+      <span class="hero-nom">L'Atelier du Barbier</span>
+      <span class="hero-devise">Le rasoir et le temps</span>
     </h1>
-    <div class="hero-bas">
-      <div>
-        <p>Douze minutes de tondeuse ne font pas une coupe. Ici on prend trois quarts d'heure,
-           serviette chaude comprise.</p>
-        <div class="hero-actions" style="margin-top:1.6rem">
-          <a class="bouton" href="#rdv"><span>Réserver un créneau</span></a>
-          <a class="bouton creux" href="#prestations"><span>Voir les prestations</span></a>
-        </div>
-      </div>
-      <div class="hero-meta">
-        <b>12 rue de l'Aiguillerie</b><br>
-        Écusson, Montpellier<br>
-        Mardi au samedi, 9h à 19h
-      </div>
+    <p class="hero-texte">Coupe, barbe et rasage à l'ancienne dans l'Écusson. Ici, un rendez-vous dure trois quarts d'heure, serviette chaude comprise.</p>
+    <div class="geste">
+      <p class="sr" id="geste-titre">Réserver en choisissant une prestation</p>
+      <ul class="geste-choix" aria-labelledby="geste-titre">
+        <li><a class="choix" href="#rdv" data-presta="Coupe classique">Coupe <b>28&nbsp;€</b></a></li>
+        <li><a class="choix" href="#rdv" data-presta="Taille de barbe">Barbe <b>22&nbsp;€</b></a></li>
+        <li><a class="choix" href="#rdv" data-presta="Rasage traditionnel">Rasage <b>35&nbsp;€</b></a></li>
+        <li><a class="choix" href="#rdv" data-presta="Coupe et barbe">Coupe + barbe <b>45&nbsp;€</b></a></li>
+      </ul>
+      <p class="geste-note">Choisissez, on vous rappelle pour l'heure. Ou appelez le <a href="tel:+33467000000">04&nbsp;67&nbsp;00&nbsp;00&nbsp;00</a>.</p>
+    </div>
+  </div>
+  <div class="hero-infos">
+    <div class="wrap">
+      <span class="statut" id="statut"><span>Mardi au samedi, <b>9h à 19h</b></span></span>
+      <span class="adresse"><svg class="i" aria-hidden="true"><use href="#i-lieu"/></svg>12 rue de l'Aiguillerie, Écusson</span>
+      <a class="defiler" href="#maison"><span><svg class="i" aria-hidden="true"><use href="#i-bas"/></svg>Découvrir la maison</span></a>
     </div>
   </div>
 </section>
@@ -390,296 +515,259 @@ footer{background:var(--noir-2);border-top:1px solid rgba(240,233,220,.14);posit
 <div class="ruban" aria-hidden="true">
   <div class="ruban-piste">
     <span>Coupe classique</span><span>Rasage à la serviette chaude</span><span>Taille de barbe</span>
-    <span>Coloration</span><span>Soin du visage</span><span>Sans rendez-vous le mardi</span>
+    <span>Dégradés</span><span>Soin du visage</span><span>Sans rendez-vous le mardi</span>
     <span>Coupe classique</span><span>Rasage à la serviette chaude</span><span>Taille de barbe</span>
-    <span>Coloration</span><span>Soin du visage</span><span>Sans rendez-vous le mardi</span>
+    <span>Dégradés</span><span>Soin du visage</span><span>Sans rendez-vous le mardi</span>
   </div>
 </div>
 
 <section class="section" id="maison">
   <div class="wrap maison">
-    <div>
-      <p class="eyebrow" data-anim>La maison</p>
-      <h2 data-anim>Vingt-sept ans<br>au même comptoir.</h2>
-      <p data-anim>Jean-Pierre a ouvert la boutique en 1998, rue de l'Aiguillerie, avec deux fauteuils
-        rachetés à un coiffeur de Nîmes qui partait à la retraite. Ils sont toujours là, regarnis deux fois.</p>
-      <p data-anim>On travaille au rasoir et à la tondeuse manuelle quand la coupe le demande, avec des
-        produits qu'on utilise nous-mêmes. Pas de forfait à la minute, pas de vente forcée : vous repartez avec la coupe
-        que vous vouliez, et on vous dit franchement quand une idée ne tiendra pas sur vos cheveux.</p>
-      <div class="chiffres">
-        <div data-anim><b data-compteur="27">0</b><span>ans rue de l'Aiguillerie</span></div>
-        <div data-anim><b data-compteur="3">0</b><span>barbiers au fauteuil</span></div>
-        <div data-anim><b data-compteur="45">0</b><span>minutes par rendez-vous</span></div>
-      </div>
-    </div>
-    <figure class="maison-img" data-anim="masque">
-      <picture>
-        <source type="image/avif" srcset="/assets/img/demos/barbier/salon-900.avif">
-        <source type="image/webp" srcset="/assets/img/demos/barbier/salon-900.webp">
-        <img src="/assets/img/demos/barbier/salon-900.jpg" alt="Fauteuil de barbier en cuir noir devant un mur de briques" width="900" height="1125" loading="lazy">
-      </picture>
-      <figcaption>Le fauteuil du fond, celui que tout le monde demande.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="section presta" id="prestations">
-  <div class="wrap">
-    <div class="presta-tete">
-      <div>
-        <p class="eyebrow" data-anim>Prestations</p>
-        <h2 data-anim>Ce qu'on fait,<br>et ce que ça coûte.</h2>
-      </div>
-      <p data-anim>Les prix sont affichés en boutique et ne bougent pas selon le barbier
-        qui vous reçoit. Paiement carte ou espèces.</p>
-    </div>
-
-    <div class="liste" id="liste">
-      <div class="ligne" data-anim data-img="/assets/img/demos/barbier/coupe-900.avif">
-        <span class="nom">Coupe classique<span class="det" style="display:block">Shampooing, coupe, coiffage</span></span>
-        <span class="duree">30 min</span>
-        <span class="prix">28&nbsp;€</span>
-      </div>
-      <div class="ligne" data-anim data-img="/assets/img/demos/barbier/barbe-900.avif">
-        <span class="nom">Taille de barbe<span class="det" style="display:block">Tondeuse, contours au rasoir, huile</span></span>
-        <span class="duree">25 min</span>
-        <span class="prix">22&nbsp;€</span>
-      </div>
-      <div class="ligne" data-anim data-img="/assets/img/demos/barbier/rasage-900.avif">
-        <span class="nom">Rasage traditionnel<span class="det" style="display:block">Serviette chaude, blaireau, rasoir droit, baume</span></span>
-        <span class="duree">40 min</span>
-        <span class="prix">35&nbsp;€</span>
-      </div>
-      <div class="ligne" data-anim data-img="/assets/img/demos/barbier/coupe-900.avif">
-        <span class="nom">Coupe et barbe<span class="det" style="display:block">Le rendez-vous complet, une heure au fauteuil</span></span>
-        <span class="duree">60 min</span>
-        <span class="prix">45&nbsp;€</span>
-      </div>
-      <div class="ligne" data-anim data-img="/assets/img/demos/barbier/outils-900.avif">
-        <span class="nom">Contour et finitions<span class="det" style="display:block">Entre deux coupes, nuque et contours repris</span></span>
-        <span class="duree">15 min</span>
-        <span class="prix">14&nbsp;€</span>
-      </div>
-      <div class="ligne" data-anim data-img="/assets/img/demos/barbier/produit-900.avif">
-        <span class="nom">Soin du visage<span class="det" style="display:block">Gommage, masque à l'argile, massage</span></span>
-        <span class="duree">30 min</span>
-        <span class="prix">32&nbsp;€</span>
-      </div>
-      <div class="ligne" data-anim data-img="/assets/img/demos/barbier/salon-900.avif">
-        <span class="nom">Coupe enfant<span class="det" style="display:block">Jusqu'à 12 ans, sans shampooing</span></span>
-        <span class="duree">20 min</span>
-        <span class="prix">18&nbsp;€</span>
-      </div>
-    </div>
-    <p class="presta-note" data-anim>Le mardi, deux fauteuils restent libres pour ceux qui passent sans avoir réservé.</p>
-  </div>
-  <div class="apercu" id="apercu" aria-hidden="true"><img alt="" width="250" height="188"></div>
-</section>
-
-<section class="section" id="galerie">
-  <div class="wrap">
-    <p class="eyebrow" data-anim>En images</p>
-    <h2 data-anim>La boutique<br>et ce qui s'y passe.</h2>
-    <div class="galerie-grille">
-      <figure class="gal g1" data-anim="masque">
+    <div class="collage">
+      <figure class="grand" data-anim="photo">
         <picture>
           <source type="image/avif" srcset="/assets/img/demos/barbier/coupe-900.avif">
           <source type="image/webp" srcset="/assets/img/demos/barbier/coupe-900.webp">
-          <img src="/assets/img/demos/barbier/coupe-900.jpg" alt="Client installé dans le fauteuil pendant une coupe" width="900" height="619" loading="lazy">
+          <img src="/assets/img/demos/barbier/coupe-900.jpg" alt="Client renversé dans le fauteuil pendant une coupe" width="900" height="600" loading="lazy" decoding="async">
         </picture>
-        <figcaption>Coupe classique, tondeuse et ciseaux</figcaption>
       </figure>
-      <figure class="gal g2" data-anim="masque">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/demos/barbier/rasage-900.avif">
-          <source type="image/webp" srcset="/assets/img/demos/barbier/rasage-900.webp">
-          <img src="/assets/img/demos/barbier/rasage-900.jpg" alt="Rasage du visage devant le miroir" width="900" height="675" loading="lazy">
-        </picture>
-        <figcaption>Rasage au coupe-chou</figcaption>
-      </figure>
-      <figure class="gal g3" data-anim="masque">
+      <figure class="petit" data-anim="photo">
         <picture>
           <source type="image/avif" srcset="/assets/img/demos/barbier/barbe-900.avif">
           <source type="image/webp" srcset="/assets/img/demos/barbier/barbe-900.webp">
-          <img src="/assets/img/demos/barbier/barbe-900.jpg" alt="Contours à la tondeuse sur la tempe d'un client barbu" width="900" height="900" loading="lazy">
+          <img src="/assets/img/demos/barbier/barbe-900.jpg" alt="Contours à la tondeuse sur la tempe d'un client" width="900" height="600" loading="lazy" decoding="async">
         </picture>
-        <figcaption>Taille de barbe</figcaption>
       </figure>
-      <figure class="gal g4" data-anim="masque">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/demos/barbier/outils-900.avif">
-          <source type="image/webp" srcset="/assets/img/demos/barbier/outils-900.webp">
-          <img src="/assets/img/demos/barbier/outils-900.jpg" alt="Ciseaux et peigne posés sur le plan de travail" width="900" height="900" loading="lazy">
-        </picture>
-        <figcaption>Les ciseaux, affûtés tous les deux mois</figcaption>
-      </figure>
-      <figure class="gal g5" data-anim="masque">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/demos/barbier/produit-900.avif">
-          <source type="image/webp" srcset="/assets/img/demos/barbier/produit-900.webp">
-          <img src="/assets/img/demos/barbier/produit-900.jpg" alt="Flacons en verre ambré alignés sur une étagère" width="900" height="900" loading="lazy">
-        </picture>
-        <figcaption>Les huiles préparées à Aniane</figcaption>
-      </figure>
+      <figcaption>Les deux fauteuils du fond, rachetés en 1998, regarnis deux fois.</figcaption>
     </div>
+    <div>
+      <h2 data-anim>Depuis 1998, <em>au même comptoir.</em></h2>
+      <p>Jean-Pierre a ouvert la boutique rue de l'Aiguillerie avec deux fauteuils rachetés à un coiffeur de Nîmes
+        qui partait à la retraite. Ils sont toujours là.</p>
+      <p>On travaille au rasoir et aux ciseaux quand la coupe le demande, avec des produits qu'on utilise nous-mêmes.
+        Pas de forfait à la minute, pas de vente forcée&nbsp;: vous repartez avec la coupe que vous vouliez, et on vous dit
+        franchement quand une idée ne tiendra pas sur vos cheveux.</p>
+      <ol class="frise">
+        <li><b>1998</b><span>Ouverture rue de l'Aiguillerie, deux fauteuils et un rasoir droit.</span></li>
+        <li><b>2016</b><span>Malik arrive, et avec lui les dégradés très courts.</span></li>
+        <li><b>Auj.</b><span>Trois barbiers, et toujours trois quarts d'heure par rendez-vous.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section carte" id="prestations">
+  <div class="wrap">
+    <div class="carte-tete">
+      <h2 data-anim>Ce qu'on fait, <em>et ce que ça coûte.</em></h2>
+      <p>Les mêmes prix quel que soit le barbier qui vous reçoit. Touchez une prestation pour la réserver.</p>
+    </div>
+
+    <div class="menu" id="liste">
+      <a class="ligne" href="#rdv" data-presta="Coupe classique" data-img="/assets/img/demos/barbier/coupe-900.webp">
+        <span class="ligne-haut"><span class="nom">Coupe classique</span><span class="points" aria-hidden="true"></span><span class="prix">28&nbsp;€</span></span>
+        <span class="det">Shampooing, coupe, coiffage <i>30 min</i></span>
+      </a>
+      <a class="ligne" href="#rdv" data-presta="Taille de barbe" data-img="/assets/img/demos/barbier/barbe-900.webp">
+        <span class="ligne-haut"><span class="nom">Taille de barbe</span><span class="points" aria-hidden="true"></span><span class="prix">22&nbsp;€</span></span>
+        <span class="det">Tondeuse, contours au rasoir, huile <i>25 min</i></span>
+      </a>
+      <a class="ligne" href="#rdv" data-presta="Rasage traditionnel" data-img="/assets/img/demos/barbier/equipe-1-640.webp">
+        <span class="ligne-haut"><span class="nom">Rasage traditionnel</span><span class="points" aria-hidden="true"></span><span class="prix">35&nbsp;€</span></span>
+        <span class="det">Serviette chaude, blaireau, rasoir droit, baume <i>40 min</i></span>
+      </a>
+      <a class="ligne" href="#rdv" data-presta="Soin du visage" data-img="/assets/img/demos/barbier/equipe-3-640.webp">
+        <span class="ligne-haut"><span class="nom">Soin du visage</span><span class="points" aria-hidden="true"></span><span class="prix">32&nbsp;€</span></span>
+        <span class="det">Gommage, masque à l'argile, massage <i>30 min</i></span>
+      </a>
+      <a class="ligne" href="#rdv" data-presta="Contour et finitions" data-img="/assets/img/demos/barbier/equipe-2-640.webp">
+        <span class="ligne-haut"><span class="nom">Contour et finitions</span><span class="points" aria-hidden="true"></span><span class="prix">14&nbsp;€</span></span>
+        <span class="det">Entre deux coupes, nuque et contours repris <i>15 min</i></span>
+      </a>
+      <a class="ligne" href="#rdv" data-presta="Coupe enfant" data-img="/assets/img/demos/barbier/coupe-900.webp">
+        <span class="ligne-haut"><span class="nom">Coupe enfant</span><span class="points" aria-hidden="true"></span><span class="prix">18&nbsp;€</span></span>
+        <span class="det">Jusqu'à 12 ans, sans shampooing <i>20 min</i></span>
+      </a>
+      <div class="ligne-vedette" data-anim>
+        <div>
+          <span class="tag">Le rendez-vous complet</span>
+          <span class="nom">Coupe et barbe</span>
+        </div>
+        <span class="prix">45&nbsp;€</span>
+        <span class="det">Coupe, taille de barbe, serviette chaude et finitions au rasoir <i>60 min</i></span>
+        <a class="bouton" href="#rdv" data-presta="Coupe et barbe"><span>Réserver la formule</span><svg class="i" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      </div>
+    </div>
+    <p class="carte-note">
+      <span><svg class="i" aria-hidden="true"><use href="#i-heure"/></svg>Le mardi, deux fauteuils restent libres pour ceux qui passent sans réserver.</span>
+      <span><svg class="i" aria-hidden="true"><use href="#i-carte"/></svg>Carte ou espèces.</span>
+    </p>
+  </div>
+  <div class="apercu" id="apercu" aria-hidden="true"><img alt="" width="240" height="300"></div>
+</section>
+
+<section class="interlude" aria-label="Le mot du patron">
+  <picture>
+    <source type="image/avif" srcset="/assets/img/demos/barbier/hero-900.avif 900w, /assets/img/demos/barbier/hero-1800.avif 1800w" sizes="100vw">
+    <source type="image/webp" srcset="/assets/img/demos/barbier/hero-900.webp 900w, /assets/img/demos/barbier/hero-1800.webp 1800w" sizes="100vw">
+    <img src="/assets/img/demos/barbier/hero-1800.jpg" alt="" width="1800" height="1233" loading="lazy" decoding="async">
+  </picture>
+  <div class="wrap">
+    <blockquote data-anim>
+      <p>Douze minutes de tondeuse ne font pas une coupe.</p>
+      <cite><b>Jean-Pierre</b>, le patron</cite>
+    </blockquote>
   </div>
 </section>
 
 <section class="section equipe" id="equipe">
   <div class="wrap">
-    <p class="eyebrow" data-anim>Au fauteuil</p>
-    <h2 data-anim>Trois paires de mains,<br>trois façons de couper.</h2>
+    <h2 data-anim>Trois paires de mains, <em>trois façons de couper.</em></h2>
     <div class="equipe-grille">
-      <figure class="tete" data-anim="masque">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/demos/barbier/equipe-1-640.avif">
-          <source type="image/webp" srcset="/assets/img/demos/barbier/equipe-1-640.webp">
-          <img src="/assets/img/demos/barbier/equipe-1-640.jpg" alt="Mains tatouées tenant un rasoir droit sur la nuque d'un client" width="640" height="853" loading="lazy">
-        </picture>
-        <figcaption class="tete-txt">
-          <h3>Jean-Pierre</h3>
-          <p class="role">Le patron, depuis 1998</p>
-          <p class="plus">Formé à Marseille, il tient le rasoir droit mieux que personne ici et refuse toujours
-            de couper à la tondeuse ce qui peut se couper aux ciseaux.</p>
-        </figcaption>
-      </figure>
-      <figure class="tete" data-anim="masque">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/demos/barbier/equipe-2-640.avif">
-          <source type="image/webp" srcset="/assets/img/demos/barbier/equipe-2-640.webp">
-          <img src="/assets/img/demos/barbier/equipe-2-640.jpg" alt="Mains d'un barbier coupant aux ciseaux les cheveux d'un client" width="640" height="853" loading="lazy">
-        </picture>
-        <figcaption class="tete-txt">
-          <h3>Malik</h3>
-          <p class="role">Dégradés et coupes courtes</p>
-          <p class="plus">Arrivé en 2016. C'est lui qu'on demande pour les dégradés très courts et les contours nets,
-            et il travaille vite sans jamais bâcler la finition.</p>
-        </figcaption>
-      </figure>
-      <figure class="tete" data-anim="masque">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/demos/barbier/equipe-3-640.avif">
-          <source type="image/webp" srcset="/assets/img/demos/barbier/equipe-3-640.webp">
-          <img src="/assets/img/demos/barbier/equipe-3-640.jpg" alt="Serviette chaude posée sur le visage d'un client" width="640" height="853" loading="lazy">
-        </picture>
-        <figcaption class="tete-txt">
-          <h3>Théo</h3>
-          <p class="role">Barbe et soin du visage</p>
-          <p class="plus">Il s'occupe des barbes longues, des rasages complets et des soins. Prenez rendez-vous
-            en fin de journée, c'est là qu'il prend le plus son temps.</p>
-        </figcaption>
-      </figure>
+      <article class="barbier">
+        <figure data-anim="photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/demos/barbier/equipe-1-640.avif">
+            <source type="image/webp" srcset="/assets/img/demos/barbier/equipe-1-640.webp">
+            <img src="/assets/img/demos/barbier/equipe-1-640.jpg" alt="Mains tatouées tenant un rasoir droit sur la nuque d'un client" width="640" height="853" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <h3>Jean-Pierre</h3>
+        <p class="role">Le patron, depuis 1998</p>
+        <p class="bio">Formé à Marseille, il tient le rasoir droit mieux que personne ici et refuse toujours
+          de couper à la tondeuse ce qui peut se couper aux ciseaux.</p>
+        <a class="lien" href="#rdv" data-barbier="Jean-Pierre">Réserver avec Jean-Pierre <svg class="i" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      </article>
+      <article class="barbier">
+        <figure data-anim="photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/demos/barbier/equipe-2-640.avif">
+            <source type="image/webp" srcset="/assets/img/demos/barbier/equipe-2-640.webp">
+            <img src="/assets/img/demos/barbier/equipe-2-640.jpg" alt="Mains d'un barbier coupant aux ciseaux les cheveux d'un client" width="640" height="853" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <h3>Malik</h3>
+        <p class="role">Dégradés et coupes courtes</p>
+        <p class="bio">Arrivé en 2016. C'est lui qu'on demande pour les dégradés très courts et les contours nets.
+          Il travaille vite, sans jamais bâcler la finition.</p>
+        <a class="lien" href="#rdv" data-barbier="Malik">Réserver avec Malik <svg class="i" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      </article>
+      <article class="barbier">
+        <figure data-anim="photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/demos/barbier/equipe-3-640.avif">
+            <source type="image/webp" srcset="/assets/img/demos/barbier/equipe-3-640.webp">
+            <img src="/assets/img/demos/barbier/equipe-3-640.jpg" alt="Serviette chaude posée sur le visage d'un client" width="640" height="853" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <h3>Théo</h3>
+        <p class="role">Barbe et soin du visage</p>
+        <p class="bio">Il s'occupe des barbes longues, des rasages complets et des soins. Venez en fin de journée,
+          c'est là qu'il prend le plus son temps.</p>
+        <a class="lien" href="#rdv" data-barbier="Théo">Réserver avec Théo <svg class="i" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="section produits" id="produits">
-  <div class="wrap">
-    <p class="eyebrow" data-anim>À emporter</p>
-    <h2 data-anim>Ce qu'on utilise,<br>vous pouvez le rapporter chez vous.</h2>
-    <div class="produits-grille">
-      <div class="produits-liste">
-        <div class="prod" data-anim><b>Huile à barbe</b><span>cèdre et petit grain, 30 ml</span><span class="p">19&nbsp;€</span></div>
-        <div class="prod" data-anim><b>Baume après-rasage</b><span>sans alcool, 100 ml</span><span class="p">16&nbsp;€</span></div>
-        <div class="prod" data-anim><b>Pommade coiffante</b><span>tenue moyenne, effet mat, 100 ml</span><span class="p">18&nbsp;€</span></div>
-        <div class="prod" data-anim><b>Savon de rasage</b><span>bol en céramique de Saint-Jean-de-Fos</span><span class="p">24&nbsp;€</span></div>
-        <div class="prod" data-anim><b>Blaireau</b><span>poils synthétiques, manche en olivier</span><span class="p">39&nbsp;€</span></div>
-        <div class="prod" data-anim><b>Peigne en corne</b><span>fabriqué dans l'Ariège</span><span class="p">22&nbsp;€</span></div>
-      </div>
-      <figure data-anim="masque">
-        <picture>
-          <source type="image/avif" srcset="/assets/img/demos/barbier/produit-900.avif">
-          <source type="image/webp" srcset="/assets/img/demos/barbier/produit-900.webp">
-          <img src="/assets/img/demos/barbier/produit-900.jpg" alt="Flacons en verre ambré sur une étagère" width="900" height="900" loading="lazy">
-        </picture>
-      </figure>
+  <div class="wrap produits-grille">
+    <figure data-anim="photo">
+      <img src="/assets/img/demos/barbier/huile-900.webp" alt="Une goutte d'huile tombe d'une pipette dans un flacon en verre ambré" width="900" height="1126" loading="lazy" decoding="async">
+    </figure>
+    <div>
+      <h2 data-anim>Ce qu'on utilise, <em>à rapporter chez vous.</em></h2>
+      <p class="chapo">Les produits du fauteuil, en vente au comptoir. On vous montre comment vous en servir avant de partir.</p>
+      <ul class="prods">
+        <li class="prod"><b>Huile à barbe</b><span>Cèdre et petit grain, 30&nbsp;ml</span><span class="p">19&nbsp;€</span></li>
+        <li class="prod"><b>Baume après-rasage</b><span>Sans alcool, 100&nbsp;ml</span><span class="p">16&nbsp;€</span></li>
+        <li class="prod"><b>Pommade coiffante</b><span>Tenue moyenne, effet mat, 100&nbsp;ml</span><span class="p">18&nbsp;€</span></li>
+        <li class="prod"><b>Savon de rasage</b><span>Bol en céramique de Saint-Jean-de-Fos</span><span class="p">24&nbsp;€</span></li>
+        <li class="prod"><b>Blaireau</b><span>Poils synthétiques, manche en olivier</span><span class="p">39&nbsp;€</span></li>
+        <li class="prod"><b>Peigne en corne</b><span>Fabriqué dans l'Ariège</span><span class="p">22&nbsp;€</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section class="section avis" id="avis">
-  <div class="wrap avis-tete">
-    <div>
-      <p class="eyebrow" data-anim>Ce qu'on nous dit</p>
-      <h2 data-anim>Les clients parlent<br>mieux que nous.</h2>
+  <div class="wrap">
+    <div class="avis-tete">
+      <h2 data-anim>Ce qu'en disent <em>les habitués.</em></h2>
+      <p class="fictif"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>Avis inventés pour la démonstration</p>
     </div>
-    <p class="note" data-anim>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5 4.8 1.3 6.8L12 17.8 5.7 21l1.3-6.8-5-4.8 7-.9z"/></svg>
-      Avis fictifs, pour la démonstration Google
-    </p>
-  </div>
-  <div class="avis-piste">
-    <blockquote class="carte-avis"><p>« J'y vais depuis six ans. La coupe est la même à un millimètre près,
-      que ce soit Malik ou Jean-Pierre qui s'en occupe. »</p><p class="qui"><b>Renaud C.</b>Client depuis 2019</p></blockquote>
-    <blockquote class="carte-avis"><p>« Le rasage à la serviette chaude vaut largement les trente-cinq euros.
-      On sort de là avec dix ans de moins. »</p><p class="qui"><b>Tarik B.</b>Avis Google</p></blockquote>
-    <blockquote class="carte-avis"><p>« Ils ont pris mon fils de neuf ans qui avait peur de la tondeuse.
-      Vingt minutes plus tard il voulait revenir. »</p><p class="qui"><b>Sophie M.</b>Avis Google</p></blockquote>
-    <blockquote class="carte-avis"><p>« On m'a dit franchement que la coupe que je demandais ne tiendrait pas
-      sur mes cheveux. J'ai suivi le conseil, ils avaient raison. »</p><p class="qui"><b>Nicolas D.</b>Avis Google</p></blockquote>
-    <blockquote class="carte-avis"><p>« Rendez-vous à 14h, installé à 14h02. Ça paraît idiot mais chez un
-      coiffeur, ça ne l'est pas. »</p><p class="qui"><b>Julien P.</b>Avis Google</p></blockquote>
-    <blockquote class="carte-avis" aria-hidden="true"><p>« J'y vais depuis six ans. La coupe est la même à un millimètre près,
-      que ce soit Malik ou Jean-Pierre qui s'en occupe. »</p><p class="qui"><b>Renaud C.</b>Client depuis 2019</p></blockquote>
-    <blockquote class="carte-avis" aria-hidden="true"><p>« Le rasage à la serviette chaude vaut largement les trente-cinq euros.
-      On sort de là avec dix ans de moins. »</p><p class="qui"><b>Tarik B.</b>Avis Google</p></blockquote>
-    <blockquote class="carte-avis" aria-hidden="true"><p>« Ils ont pris mon fils de neuf ans qui avait peur de la tondeuse.
-      Vingt minutes plus tard il voulait revenir. »</p><p class="qui"><b>Sophie M.</b>Avis Google</p></blockquote>
-    <blockquote class="carte-avis" aria-hidden="true"><p>« On m'a dit franchement que la coupe que je demandais ne tiendrait pas
-      sur mes cheveux. J'ai suivi le conseil, ils avaient raison. »</p><p class="qui"><b>Nicolas D.</b>Avis Google</p></blockquote>
-    <blockquote class="carte-avis" aria-hidden="true"><p>« Rendez-vous à 14h, installé à 14h02. Ça paraît idiot mais chez un
-      coiffeur, ça ne l'est pas. »</p><p class="qui"><b>Julien P.</b>Avis Google</p></blockquote>
+    <div class="avis-grille">
+      <blockquote class="avis-vedette" data-anim>
+        <p>J'y vais depuis six ans. La coupe est la même à un millimètre près, que ce soit Malik ou Jean-Pierre qui s'en occupe.</p>
+        <p class="qui"><b>Renaud C.</b>client depuis 2019</p>
+      </blockquote>
+      <div class="avis-liste">
+        <blockquote><p>« Le rasage à la serviette chaude vaut largement les trente-cinq euros. On sort de là avec dix ans de moins. »</p>
+          <p class="qui"><b>Tarik B.</b>rasage du jeudi soir</p></blockquote>
+        <blockquote><p>« Ils ont pris mon fils de neuf ans qui avait peur de la tondeuse. Vingt minutes plus tard, il voulait revenir. »</p>
+          <p class="qui"><b>Sophie M.</b>coupe enfant</p></blockquote>
+        <blockquote><p>« On m'a dit franchement que la coupe que je demandais ne tiendrait pas. J'ai suivi le conseil, ils avaient raison. »</p>
+          <p class="qui"><b>Nicolas D.</b>coupe classique</p></blockquote>
+        <blockquote><p>« Rendez-vous à 14h, installé à 14h02. Ça paraît idiot, mais chez un coiffeur, ça ne l'est pas. »</p>
+          <p class="qui"><b>Julien P.</b>coupe et barbe</p></blockquote>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section" id="faq">
-  <div class="wrap">
-    <p class="eyebrow" data-anim>Questions fréquentes</p>
-    <h2 data-anim>Avant de venir.</h2>
+  <div class="wrap faq-grille">
+    <div class="faq-cote">
+      <h2 data-anim>Avant <em>de venir.</em></h2>
+      <p>Une autre question&nbsp;? Le plus simple reste d'appeler la boutique, on décroche entre deux clients.</p>
+      <a class="lien" href="tel:+33467000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>04 67 00 00 00</a>
+    </div>
     <div class="faq-liste">
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Faut-il réserver ?<i></i></button>
-        <div class="faq-r"><div><p>C'est plus sûr, surtout le samedi. Le mardi, deux fauteuils restent
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="r1" id="q1">Faut-il réserver&nbsp;?<i aria-hidden="true"></i></button>
+        <div class="faq-r" id="r1" role="region" aria-labelledby="q1"><div><p>C'est plus sûr, surtout le samedi. Le mardi, deux fauteuils restent
           réservés aux passages sans rendez-vous, de 9h à 19h.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Combien de temps dure un rendez-vous ?<i></i></button>
-        <div class="faq-r"><div><p>Trente minutes pour une coupe seule, une heure pour coupe et barbe.
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="r2" id="q2">Combien de temps dure un rendez-vous&nbsp;?<i aria-hidden="true"></i></button>
+        <div class="faq-r" id="r2" role="region" aria-labelledby="q2"><div><p>Trente minutes pour une coupe seule, une heure pour coupe et barbe.
           On ne fait pas se chevaucher deux clients sur le même fauteuil, donc l'horaire est tenu.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Est-ce que vous coupez les cheveux longs ?<i></i></button>
-        <div class="faq-r"><div><p>Oui. Coupe aux ciseaux, dégradé long, mise en forme. Comptez quarante-cinq
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="r3" id="q3">Est-ce que vous coupez les cheveux longs&nbsp;?<i aria-hidden="true"></i></button>
+        <div class="faq-r" id="r3" role="region" aria-labelledby="q3"><div><p>Oui. Coupe aux ciseaux, dégradé long, mise en forme. Comptez quarante-cinq
           minutes et prévenez à la réservation pour qu'on bloque le créneau.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Vous acceptez les enfants ?<i></i></button>
-        <div class="faq-r"><div><p>À partir de cinq ans, et la coupe enfant est à 18&nbsp;€ jusqu'à douze ans.
-          Le samedi matin, il y a du monde et de l'attente : le mercredi après-midi est plus calme.</p></div></div>
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="r4" id="q4">Vous acceptez les enfants&nbsp;?<i aria-hidden="true"></i></button>
+        <div class="faq-r" id="r4" role="region" aria-labelledby="q4"><div><p>À partir de cinq ans, et la coupe enfant est à 18&nbsp;€ jusqu'à douze ans.
+          Le samedi matin, il y a du monde et de l'attente&nbsp;: le mercredi après-midi est plus calme.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false">Où se garer ?<i></i></button>
-        <div class="faq-r"><div><p>Parking Pastourelle à trois minutes à pied, ou tram L1 arrêt Comédie puis
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="r5" id="q5">Où se garer&nbsp;?<i aria-hidden="true"></i></button>
+        <div class="faq-r" id="r5" role="region" aria-labelledby="q5"><div><p>Parking Pastourelle à trois minutes à pied, ou tram arrêt Comédie puis
           cinq minutes de marche. La rue de l'Aiguillerie est piétonne.</p></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section presta" id="rdv">
+<section class="section rdv" id="rdv">
   <div class="wrap">
-    <p class="eyebrow" data-anim>Rendez-vous</p>
-    <h2 data-anim>Choisissez votre créneau.</h2>
+    <h2 data-anim>Choisissez <em>votre créneau.</em></h2>
     <div class="rdv-grille">
-      <form id="formulaire" data-anim novalidate>
+      <form id="formulaire" novalidate>
+        <p class="choisi" id="choisi" aria-live="polite"></p>
         <div class="duo">
           <div class="champ">
             <label for="nom">Votre nom</label>
-            <input id="nom" name="nom" type="text" autocomplete="name" required>
+            <input id="nom" name="nom" type="text" autocomplete="name" required aria-describedby="nom-err">
+            <span class="erreur" id="nom-err">Indiquez votre nom pour qu'on sache qui attendre.</span>
           </div>
           <div class="champ">
             <label for="tel">Téléphone</label>
-            <input id="tel" name="tel" type="tel" autocomplete="tel" required>
+            <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="tel-err">
+            <span class="erreur" id="tel-err">Il nous faut un numéro pour vous rappeler.</span>
           </div>
         </div>
         <div class="champ">
@@ -710,39 +798,38 @@ footer{background:var(--noir-2);border-top:1px solid rgba(240,233,220,.14);posit
           </div>
         </div>
         <div class="champ">
-          <label for="mot">Une précision ?</label>
+          <label for="mot">Une précision&nbsp;? <span class="serif" style="font-style:italic">(facultatif)</span></label>
           <textarea id="mot" name="message" rows="3"></textarea>
         </div>
         <input class="pot" type="text" name="societe" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="bouton" type="submit"><span>Envoyer la demande</span></button>
+        <button class="bouton" type="submit"><span>Envoyer la demande</span><svg class="i" aria-hidden="true"><use href="#i-fleche"/></svg></button>
         <p class="form-note">On rappelle dans la demi-journée pour confirmer l'heure exacte.</p>
         <p class="form-etat" id="etat" role="status"></p>
       </form>
 
       <div class="infos">
-        <div class="bloc-info" data-anim>
+        <div>
+          <h3>Par téléphone</h3>
+          <a class="gros-tel" href="tel:+33467000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>04 67 00 00 00</a>
+        </div>
+        <div>
           <h3>Horaires</h3>
-          <div class="horaires">
-            <div class="ferme"><span>Lundi</span><b>Fermé</b></div>
-            <div><span>Mardi</span><b>9h à 19h</b></div>
-            <div><span>Mercredi</span><b>9h à 19h</b></div>
-            <div><span>Jeudi</span><b>9h à 21h</b></div>
-            <div><span>Vendredi</span><b>9h à 19h</b></div>
-            <div><span>Samedi</span><b>8h30 à 18h</b></div>
-            <div class="ferme"><span>Dimanche</span><b>Fermé</b></div>
+          <div class="horaires" id="horaires">
+            <div class="ferme" data-j="1"><span>Lundi</span><b>Fermé</b></div>
+            <div data-j="2"><span>Mardi</span><b>9h – 19h</b></div>
+            <div data-j="3"><span>Mercredi</span><b>9h – 19h</b></div>
+            <div data-j="4"><span>Jeudi</span><b>9h – 21h</b></div>
+            <div data-j="5"><span>Vendredi</span><b>9h – 19h</b></div>
+            <div data-j="6"><span>Samedi</span><b>8h30 – 18h</b></div>
+            <div class="ferme" data-j="0"><span>Dimanche</span><b>Fermé</b></div>
           </div>
         </div>
-        <div class="bloc-info" data-anim>
+        <div>
           <h3>Venir</h3>
           <div class="acces">
-            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-              <span>12 rue de l'Aiguillerie, 34000 Montpellier</span></div>
-            <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M8 21h8M9 17v4M15 17v4"/></svg>
-              <span>Tram L1 ou L2, arrêt Comédie, puis 5 minutes à pied</span></div>
-            <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16V8h3.5a2.5 2.5 0 010 5H9"/></svg>
-              <span>Parking Pastourelle, 3 minutes</span></div>
-            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h2.2c.7 0 1.3.5 1.4 1.2l.6 3c.1.6-.1 1.2-.6 1.5l-1.4 1a12 12 0 005.6 5.6l1-1.4c.3-.5.9-.7 1.5-.6l3 .6c.7.1 1.2.7 1.2 1.4v2.2c0 .8-.7 1.5-1.5 1.5A15.5 15.5 0 014 5.5z"/></svg>
-              <span><a href="tel:+33467000000">04 67 00 00 00</a></span></div>
+            <div><svg class="i" aria-hidden="true"><use href="#i-lieu"/></svg><span>12 rue de l'Aiguillerie, 34000 Montpellier</span></div>
+            <div><svg class="i" aria-hidden="true"><use href="#i-tram"/></svg><span>Tram L1 ou L2, arrêt Comédie, puis 5 minutes à pied</span></div>
+            <div><svg class="i" aria-hidden="true"><use href="#i-parking"/></svg><span>Parking Pastourelle, 3 minutes</span></div>
           </div>
         </div>
       </div>
@@ -784,125 +871,157 @@ footer{background:var(--noir-2);border-top:1px solid rgba(240,233,220,.14);posit
   </div>
 </footer>
 
-<div class="comete-bandeau">
-  <b>Démo</b>
-  <p>Ce site n'existe pas&nbsp;: c'est une démonstration de L'Agence du Sud. Le commerce, les noms, les avis et les chiffres sont inventés.</p>
-  <a href="/creation-site-internet">Le site vitrine à 599&nbsp;€</a>
+<div class="dock" id="dock">
+  <a class="bouton creux" href="tel:+33467000000" aria-label="Appeler la boutique"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg><span>Appeler</span></a>
+  <a class="bouton" href="#rdv"><span>Prendre rendez-vous</span></a>
 </div>
+
+<div class="comete-bandeau" role="note"><b>DÉMO</b><span>Commerce inventé, avis fictifs</span><a href="/creation-site-internet" target="_top">Le vôtre à 499&nbsp;€</a></div>
 
 <script>
 (function(){
   var doux = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* révélations au défilement */
-  // les apparitions sont en CSS : rien à piloter ici
-
-  /* entête collée + barre de progression + parallaxe */
+  /* entête collée + légère parallaxe de la photo du héros */
   var entete = document.getElementById('entete');
-  var barre = document.getElementById('progress');
-  var fond = document.getElementById('heroFond');
+  var photo = document.getElementById('heroImg');
   var tic = false;
   function auDefilement(){
     var y = window.scrollY;
     entete.classList.toggle('colle', y > 40);
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    barre.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
-    if (!doux && fond && y < window.innerHeight * 1.2) {
-      fond.style.transform = 'translate3d(0,' + (y * 0.18) + 'px,0)';
-    }
+    if (!doux && photo && y < window.innerHeight * 1.2) photo.style.translate = '0 ' + (y * 0.14).toFixed(1) + 'px';
     tic = false;
   }
-  addEventListener('scroll', function(){
-    if (!tic) { tic = true; requestAnimationFrame(auDefilement); }
-  }, { passive: true });
+  addEventListener('scroll', function(){ if (!tic) { tic = true; requestAnimationFrame(auDefilement); } }, { passive: true });
   auDefilement();
 
-  /* menu mobile */
+  /* menu téléphone */
   var burger = document.getElementById('burger');
   var menu = document.getElementById('menu');
+  function fermerMenu(){
+    menu.classList.remove('ouvert'); document.body.classList.remove('menu-ouvert');
+    burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Ouvrir le menu');
+  }
   burger.addEventListener('click', function(){
     var ouvert = menu.classList.toggle('ouvert');
-    burger.setAttribute('aria-expanded', ouvert);
+    document.body.classList.toggle('menu-ouvert', ouvert);
+    burger.setAttribute('aria-expanded', String(ouvert));
     burger.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
   });
-  menu.addEventListener('click', function(e){
-    if (e.target.tagName === 'A') { menu.classList.remove('ouvert'); burger.setAttribute('aria-expanded', 'false'); }
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) fermerMenu(); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.classList.contains('ouvert')) { fermerMenu(); burger.focus(); } });
+
+  /* ouvert ou fermé, à l'heure de Montpellier */
+  var HEURES = { 0: null, 1: null, 2: [9, 19], 3: [9, 19], 4: [9, 21], 5: [9, 19], 6: [8.5, 18] };
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  function h(x){ var m = Math.round((x % 1) * 60); return Math.floor(x) + 'h' + (m ? String(m).padStart(2, '0') : ''); }
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Paris', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    var get = function(t){ return (parts.find(function(p){ return p.type === t; }) || {}).value; };
+    var jour = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    var maintenant = (parseInt(get('hour'), 10) % 24) + parseInt(get('minute'), 10) / 60;
+    var plage = HEURES[jour], texte, ouvert = false;
+    if (plage && maintenant >= plage[0] && maintenant < plage[1]) { ouvert = true; texte = '<b>Ouvert</b>, jusqu\'à ' + h(plage[1]); }
+    else if (plage && maintenant < plage[0]) { texte = '<b>Fermé</b>, ouvre à ' + h(plage[0]) + ' ce matin'; }
+    else {
+      for (var k = 1; k <= 7; k++) { var j = (jour + k) % 7; if (HEURES[j]) { texte = '<b>Fermé</b>, ouvre ' + (k === 1 ? 'demain' : JOURS[j]) + ' à ' + h(HEURES[j][0]); break; } }
+    }
+    var statut = document.getElementById('statut');
+    statut.lastElementChild.innerHTML = texte;
+    statut.classList.toggle('ouvert', ouvert);
+    var ligneAuj = document.querySelector('#horaires [data-j="' + jour + '"]');
+    if (ligneAuj) ligneAuj.classList.add('auj');
+  } catch (err) {}
+
+  /* réserver en un geste : la prestation ou le barbier choisi arrive déjà sélectionné */
+  var form = document.getElementById('formulaire');
+  var choisi = document.getElementById('choisi');
+  function choisir(select, debut){
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].text.indexOf(debut) === 0) { select.selectedIndex = i; return select.options[i].text; }
+    }
+  }
+  document.addEventListener('click', function(e){
+    var lien = e.target.closest('[data-presta],[data-barbier]');
+    if (!lien) return;
+    var texte = '';
+    if (lien.dataset.presta) texte = choisir(form.prestation, lien.dataset.presta);
+    if (lien.dataset.barbier) { choisir(form.barbier, lien.dataset.barbier); texte = 'Avec ' + lien.dataset.barbier; }
+    if (texte) choisi.textContent = 'Votre choix : ' + texte + '. Il ne reste que votre nom et votre numéro.';
+    setTimeout(function(){ form.nom.focus({ preventScroll: true }); }, doux ? 0 : 650);
   });
 
-  /* compteurs */
-  var compteurs = document.querySelectorAll('[data-compteur]');
-  var ioc = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if (!e.isIntersecting) return;
-      ioc.unobserve(e.target);
-      var cible = parseInt(e.target.dataset.compteur, 10), debut = null;
-      if (doux) { e.target.textContent = cible; return; }
-      function pas(t){
-        if (!debut) debut = t;
-        var p = Math.min((t - debut) / 1100, 1);
-        e.target.textContent = Math.round(cible * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(pas);
-      }
-      requestAnimationFrame(pas);
-    });
-  }, { threshold: .5 });
-  compteurs.forEach(function(el){ ioc.observe(el); });
-
-  /* aperçu photo qui suit le curseur sur la liste des prestations */
+  /* aperçu photo qui suit le curseur sur la carte */
   var apercu = document.getElementById('apercu');
   var apercuImg = apercu.querySelector('img');
   var liste = document.getElementById('liste');
   var sx = 0, sy = 0, cx = 0, cy = 0, anime = false;
   function boucle(){
-    cx += (sx - cx) * .16; cy += (sy - cy) * .16;
-    apercu.style.translate = cx + 'px ' + cy + 'px';
+    cx += (sx - cx) * .14; cy += (sy - cy) * .14;
+    var dx = cx > innerWidth * .55 ? -268 : 28;
+    apercu.style.transform = 'translate(' + (cx + dx) + 'px,' + (cy - 150) + 'px)';
     if (anime) requestAnimationFrame(boucle);
   }
-  if (!doux && matchMedia('(hover: hover)').matches) {
+  if (!doux && matchMedia('(hover: hover) and (min-width: 700px)').matches) {
     liste.addEventListener('pointermove', function(e){ sx = e.clientX; sy = e.clientY; });
     liste.querySelectorAll('.ligne').forEach(function(ligne){
       ligne.addEventListener('pointerenter', function(e){
         apercuImg.src = ligne.dataset.img;
-        sx = cx = e.clientX; sy = cy = e.clientY;
+        if (!apercu.classList.contains('actif')) { sx = cx = e.clientX; sy = cy = e.clientY; }
         apercu.classList.add('actif');
         if (!anime) { anime = true; requestAnimationFrame(boucle); }
       });
-      ligne.addEventListener('pointerleave', function(){
-        apercu.classList.remove('actif');
-      });
+      ligne.addEventListener('pointerleave', function(){ apercu.classList.remove('actif'); });
     });
-    liste.addEventListener('pointerleave', function(){ anime = false; });
+    liste.addEventListener('pointerleave', function(){ setTimeout(function(){ anime = apercu.classList.contains('actif'); }, 400); });
   }
 
   /* questions fréquentes */
   document.querySelectorAll('.faq-q').forEach(function(bouton){
     bouton.addEventListener('click', function(){
-      var item = bouton.parentElement;
-      var ouvert = item.classList.toggle('ouvert');
-      bouton.setAttribute('aria-expanded', ouvert);
+      var ouvert = bouton.parentElement.classList.toggle('ouvert');
+      bouton.setAttribute('aria-expanded', String(ouvert));
     });
   });
 
+  /* barre d'action en bas sur téléphone : après le héros, cachée près du formulaire */
+  var dock = document.getElementById('dock');
+  var vus = { haut: true, rdv: false };
+  var iod = new IntersectionObserver(function(es){
+    es.forEach(function(e){ vus[e.target.id] = e.isIntersecting; });
+    dock.classList.toggle('visible', !vus.haut && !vus.rdv);
+  }, { threshold: 0 });
+  iod.observe(document.getElementById('haut'));
+  iod.observe(document.getElementById('rdv'));
+
   /* formulaire */
-  var form = document.getElementById('formulaire');
   var etat = document.getElementById('etat');
+  var jour = document.getElementById('jour');
+  var auj = new Date(); auj.setMinutes(auj.getMinutes() - auj.getTimezoneOffset());
+  jour.min = auj.toISOString().slice(0, 10);
+  function verifier(champ){
+    var vide = !champ.value.trim();
+    champ.setAttribute('aria-invalid', String(vide));
+    champ.parentElement.classList.toggle('faux', vide);
+    return !vide;
+  }
+  [form.nom, form.tel].forEach(function(c){ c.addEventListener('blur', function(){ if (c.getAttribute('aria-invalid')) verifier(c); }); });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (form.societe.value) return;
-    if (!form.nom.value.trim() || !form.tel.value.trim()) {
-      etat.textContent = 'Il nous faut au moins votre nom et un numéro pour vous rappeler.';
-      etat.classList.add('montre'); return;
-    }
-    etat.textContent = 'Demande enregistrée. Sur un vrai site, elle arriverait dans la boîte mail de la boutique.';
+    var ok = verifier(form.nom) & verifier(form.tel);
+    if (!ok) { (form.nom.value.trim() ? form.tel : form.nom).focus(); etat.classList.remove('montre'); return; }
+    etat.textContent = 'Merci ' + form.nom.value.trim().split(' ')[0] + ', demande bien reçue. Sur un vrai site, elle arriverait dans la boîte mail de la boutique, et on vous rappellerait pour l\'heure.';
     etat.classList.add('montre');
-    form.reset();
+    form.reset(); choisi.textContent = '';
+    [form.nom, form.tel].forEach(function(c){ c.removeAttribute('aria-invalid'); });
   });
 })();
 </script>
 
 <!-- mesure d'audience, servie par l'hébergeur -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
+<script>/* statistiques seulement hors de l'aperçu de l'accueil (pas de fausses visites) */
+if (self === top) ['/_vercel/insights/script.js', '/_vercel/speed-insights/script.js'].forEach(function (u) { var s = document.createElement('script'); s.defer = true; s.src = u; document.head.appendChild(s); });</script>
 
 </body>
 </html>

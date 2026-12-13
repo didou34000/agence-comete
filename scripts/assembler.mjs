@@ -41,8 +41,10 @@ try {
   }
 } catch (e) { if (e.code !== 'ENOENT') throw e; }
 articles.sort((a, b) => b.date.localeCompare(a.date) || a.titre.localeCompare(b.titre));
+// Image d'un article : article.image (ex. /assets/img/blog/slug.webp), sa vignette slug-480.webp à côté
+const vignette = (src) => src.replace(/\.webp$/, '-480.webp');
 const listeArticles = (liste) => `<ol class="articles">${liste.map((a) => `
-  <li><a href="${a.chemin}"><time datetime="${a.date}">${dateFr(a.date)}</time><h2>${a.titre}</h2><p>${a.chapeau}</p><span class="lien">Lire l'article</span></a></li>`).join('')}
+  <li><a href="${a.chemin}"${a.image ? ' class="avec-image"' : ''}>${a.image ? `<img src="${vignette(a.image)}" alt="" width="480" height="320" loading="lazy" decoding="async">` : ''}<div><time datetime="${a.date}">${dateFr(a.date)}</time><h2>${a.titre}</h2><p>${a.chapeau}</p><span class="lien">Lire l'article</span></div></a></li>`).join('')}
 </ol>`;
 composants.ARTICLES = () => articles.length ? listeArticles(articles) : '<p class="vide">Le premier article arrive bientôt.</p>';
 
@@ -53,7 +55,7 @@ function habillerArticle(fm, contenu, url) {
   <h1 id="t-h1">${a.titre}</h1>
   <p class="sous">${a.chapeau}</p>
   <p class="meta">Par Dorian · <time datetime="${a.date}">${dateFr(a.date)}</time> · ${a.minutes}&nbsp;min de lecture</p>
-</section>
+${a.image ? `  <figure class="article-image"><img src="${a.image}" alt="${a.imageAlt || ''}" fetchpriority="high" decoding="async">${a.credit ? `<figcaption>Photo&nbsp;: ${a.creditUrl ? `<a href="${a.creditUrl}" rel="nofollow noopener" target="_blank">${a.credit}</a>` : a.credit}</figcaption>` : ''}</figure>\n` : ''}</section>
 <article class="bloc" aria-labelledby="t-h1">
   <div class="wrap prose texte-article">
 ${contenu}
@@ -72,7 +74,7 @@ ${composants.RAPPEL({ titre: 'Une question sur votre site&nbsp;?', texte: 'Laiss
     author: { '@id': `${SITE}/#dorian` },
     publisher: { '@id': `${SITE}/#entreprise` },
     mainEntityOfPage: { '@id': `${url}#page` },
-    image: `${SITE}${fm.image || '/assets/img/og-vitrine.jpg'}`,
+    image: `${SITE}${a.image || fm.image || '/assets/img/og-vitrine.jpg'}`,
   };
   return { html, schema };
 }

@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "lagencedusud.com-audit/**"
+    ],
     "ignoreValues": [
       {
         "rule": "bounce-easing",
@@ -121,6 +123,22 @@
         ],
         "createdAt": "2026-12-10T14:18:31.179Z",
         "reason": "agent decision: the 360° tour player under /visites/ is a separate demo product with its own type (Instrument Serif, Space Grotesk), outside the Vitrine site; predates this session"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-13T16:21:28.843Z",
+        "reason": "Police de l'identité touche du Sud, choisie"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html",
+          "pages-src/index.html"
+        ],
+        "createdAt": "2026-12-13T16:21:34.535Z",
+        "reason": "Style touche du Sud choisi (PR #2)"
       }
     ]
   }

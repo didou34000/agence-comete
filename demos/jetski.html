@@ -301,17 +301,15 @@ footer{background:var(--nuit-2);border-top:1px solid rgba(157,184,204,.18)}
   .hero .eyebrow,.hero p.intro,.hero-actions,.hero-chiffres{opacity:1}
 }
 
-/* Bandeau L'Agence du Sud posé sur les démos */
-.comete-bandeau{position:fixed;inset:auto 0 0 0;z-index:9999;display:flex;flex-wrap:wrap;
- align-items:center;gap:.4rem 1.25rem;padding:.7rem clamp(1rem,4vw,3.5rem) calc(.7rem + env(safe-area-inset-bottom));
- background:#17130E;color:#FAF5EC;border-top:2px solid #FF4D00;
- font-family:system-ui,-apple-system,sans-serif;font-size:.8125rem;line-height:1.4;font-weight:400}
-.comete-bandeau b{color:#FF4D00;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;flex:none}
-.comete-bandeau p{margin:0;opacity:.8;max-width:52ch}
-.comete-bandeau a{margin-left:auto;background:#FF4D00;color:#17130E;font-weight:700;text-decoration:none;
- padding:.5rem 1.1rem;border-radius:100px;white-space:nowrap;font-size:.8125rem}
+/* Bandeau L'Agence du Sud posé sur les démos : une pastille fine, toujours visible */
+.comete-bandeau{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;
+ display:flex;align-items:center;gap:.6rem;max-width:calc(100% - 20px);padding:.35rem .35rem .35rem .85rem;
+ background:rgba(23,19,14,.94);color:#FAF5EC;border-radius:100px;box-shadow:0 10px 26px -12px rgba(0,0,0,.6);
+ font:500 .78rem/1.2 system-ui,-apple-system,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+.comete-bandeau b{color:#FF8A57;font-weight:700;font-size:.68rem;letter-spacing:.12em;flex:none}
+.comete-bandeau span{opacity:.85;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.comete-bandeau a{flex:none;background:#FF4D00;color:#17130E;font-weight:700;text-decoration:none;padding:.42rem .85rem;border-radius:100px}
 .comete-bandeau a:hover{background:#FAF5EC}
-@media(max-width:640px){.comete-bandeau a{margin-left:0;width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -749,11 +747,7 @@ footer{background:var(--nuit-2);border-top:1px solid rgba(157,184,204,.18)}
   </div>
 </footer>
 
-<div class="comete-bandeau">
-  <b>Démo</b>
-  <p>Ce site n'existe pas&nbsp;: c'est une démonstration de L'Agence du Sud. Le commerce, les noms, les avis et les chiffres sont inventés.</p>
-  <a href="/creation-site-internet">Le site vitrine à 599&nbsp;€</a>
-</div>
+<div class="comete-bandeau" role="note"><b>DÉMO</b><span>Commerce inventé, avis fictifs</span><a href="/creation-site-internet" target="_top">Le vôtre à 499&nbsp;€</a></div>
 
 <script>
 (function(){
@@ -817,8 +811,8 @@ footer{background:var(--nuit-2);border-top:1px solid rgba(157,184,204,.18)}
 </script>
 
 <!-- mesure d'audience, servie par l'hébergeur -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
+<script>/* statistiques seulement hors de l'aperçu de l'accueil (pas de fausses visites) */
+if (self === top) ['/_vercel/insights/script.js', '/_vercel/speed-insights/script.js'].forEach(function (u) { var s = document.createElement('script'); s.defer = true; s.src = u; document.head.appendChild(s); });</script>
 
 </body>
 </html>

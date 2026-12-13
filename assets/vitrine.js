@@ -26,13 +26,6 @@
     new IntersectionObserver(([e]) => barre.classList.toggle('cachee', e.isIntersecting)).observe(haut);
   }
 
-  // Changer ce qu'affichent les écrans dessinés : fondu des écrans seulement
-  const changerEcran = (maj) => {
-    if (!d.startViewTransition || calme) { maj(); return; }
-    racine.classList.add('vt-ecran');
-    d.startViewTransition(maj).finished.finally(() => racine.classList.remove('vt-ecran'));
-  };
-
   // Un seul bouton pause pour tout ce qui bouge tout seul (WCAG 2.2.2)
   const videos = [...d.querySelectorAll('video[data-loop]')];
   d.querySelectorAll('[data-pause]').forEach((btn) => {
@@ -57,59 +50,91 @@
     videos.forEach((v) => vues.observe(v));
   }
 
-  // Accueil : le site de démo s'écrit au nom du visiteur (rien n'est envoyé)
-  const SITES = {
-    barbier: { nom: "L'Atelier du Barbier", lieu: 'Barbier · Montpellier', ligne: "Coupe, barbe et rasage à l'ancienne. Sans rendez-vous le samedi.", btn: 'Prendre rendez-vous', h: 'Mar–sam, 9 h–19 h', a: 'Centre de Montpellier', hauteur: 617 },
-    bistrot: { nom: 'Le Comptoir du Peyrou', lieu: 'Bistrot · Montpellier', ligne: 'La cuisine du marché, tous les jours, midi et soir.', btn: 'Réserver une table', h: 'Lun–sam, 12 h–14 h 30', a: 'Près du Peyrou', hauteur: 603 },
-    paysagiste: { nom: 'Racines & Cie', lieu: 'Paysagiste · Montpellier', ligne: 'Création et entretien de jardins au nord de Montpellier.', btn: 'Demander un devis', h: 'Lun–ven, 8 h–18 h', a: 'Montpellier et alentours', hauteur: 600 },
-    hotel: { nom: 'Hôtel des Cigales', lieu: 'Hôtel · Sète', ligne: "Des chambres face à l'étang, petit-déjeuner maison.", btn: 'Voir les dates libres', h: 'Accueil 7 h–22 h', a: 'Sète', hauteur: 600 },
-    jetski: { nom: 'Bluewave', lieu: 'Location de jet-ski · Palavas', ligne: 'Balades de 30 min à 2 h, avec ou sans permis.', btn: 'Réserver un créneau', h: "D'avril à octobre", a: 'Port de Palavas', hauteur: 600 },
-  };
+  // Accueil : la vraie démo du métier choisi, dans les écrans, qu'on peut faire défiler.
+  // Les pages de démo sont chargées après la page (elles ne ralentissent pas l'accueil).
+  // Sur téléphone, seul l'écran du téléphone est chargé.
+  const NOMS = { barbier: "L'Atelier du Barbier", bistrot: 'Le Comptoir du Peyrou', paysagiste: 'Racines & Cie', hotel: 'Hôtel des Cigales', jetski: 'Bluewave' };
+  const METIERS = { barbier: 'un barbier', bistrot: 'un bistrot', paysagiste: 'un paysagiste', hotel: 'un hôtel', jetski: 'une location de jet-ski' };
+  const LARGEUR = { ordi: 1280, tel: 390 };
   d.querySelectorAll('[data-essai]').forEach((bloc) => {
     const champ = bloc.querySelector('.essai-champ');
     const boutons = [...bloc.querySelectorAll('button[data-m]')];
-    const minis = [...bloc.querySelectorAll('.mini')];
     const lienDemo = bloc.querySelector('[data-m-lien]');
+    const vues = [...bloc.querySelectorAll('.vue[data-ecran]')];
     let metier = 'barbier';
-    let touche = calme;
-    let demoFaite = false;
-    const nom = () => champ.value.trim() || SITES[metier].nom;
-    const remplir = (cle, texte) => minis.forEach((m) => m.querySelectorAll(`[data-m-${cle}]`).forEach((n) => { n.textContent = texte; }));
-    const ecrireNom = () => remplir('nom', nom());
-    const appliquer = () => {
-      const s = SITES[metier];
-      minis.forEach((m) => {
-        m.dataset.m = metier;
-        const img = m.querySelector('[data-m-photo]');
-        const base = `/assets/img/demos/${metier}/hero-`;
-        img.src = `${base}900.webp`;
-        if (img.srcset) img.srcset = `${base}900.webp 900w, ${base}1800.webp 1800w`;
-        img.height = s.hauteur;
+    const nomVoulu = () => champ.value.trim() || NOMS[metier];
+    // Remplace le nom du commerce dans le texte de la démo (même site : la page est lisible)
+    const renommer = (cadre) => {
+      const doc = cadre.contentDocument;
+      if (!doc || !doc.body) return;
+      const ancien = cadre.dataset.nom;
+      const nouveau = nomVoulu();
+      if (ancien === nouveau) return;
+      // Nom découpé en plusieurs balises (« Racines &amp; <em>Cie</em> ») : on réécrit la balise entière
+      // (le nom peut être suivi d'un sous-titre dans la même balise : on ne remplace que les premiers morceaux)
+      doc.body.querySelectorAll('a, b, strong, span, p, h1, h2, h3, div').forEach((el) => {
+        if (!el.children.length) return;
+        let texte = '';
+        const morceaux = [];
+        for (const n of el.childNodes) {
+          texte += n.textContent;
+          morceaux.push(n);
+          if (texte.trim() === ancien && morceaux.length > 1) {
+            morceaux[0].replaceWith(doc.createTextNode(nouveau));
+            morceaux.slice(1).forEach((m) => m.remove());
+            return;
+          }
+          if (!ancien.startsWith(texte.trimStart())) return;
+        }
       });
-      ['lieu', 'ligne', 'btn', 'h', 'a'].forEach((c) => remplir(c, s[c]));
-      ecrireNom();
-      champ.placeholder = s.nom;
-      if (lienDemo) lienDemo.href = `/demos/${metier}`;
-      boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === metier)));
+      const marche = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+      for (let n = marche.nextNode(); n; n = marche.nextNode()) {
+        if (n.nodeValue.includes(ancien)) n.nodeValue = n.nodeValue.split(ancien).join(nouveau);
+      }
+      cadre.dataset.nom = nouveau;
     };
-    const arreterDemo = () => { touche = true; };
-    champ.addEventListener('input', () => { arreterDemo(); ecrireNom(); });
-    champ.addEventListener('focus', () => { if (demoFaite && !touche) champ.select(); arreterDemo(); });
+    const ajuster = (vue) => {
+      const cadre = vue.querySelector('iframe');
+      if (!cadre) return;
+      const k = vue.clientWidth / LARGEUR[vue.dataset.ecran];
+      cadre.style.transform = `scale(${k})`;
+      cadre.style.height = `${vue.clientHeight / k}px`;
+    };
+    const charger = (vue) => {
+      if (!vue.offsetParent) return; // écran caché (l'ordinateur sur téléphone)
+      let cadre = vue.querySelector('iframe');
+      if (!cadre) {
+        cadre = d.createElement('iframe');
+        cadre.style.width = `${LARGEUR[vue.dataset.ecran]}px`;
+        cadre.addEventListener('load', () => {
+          cadre.dataset.nom = NOMS[cadre.dataset.m];
+          renommer(cadre);
+          vue.classList.add('prete');
+        });
+        vue.append(cadre);
+        new ResizeObserver(() => ajuster(vue)).observe(vue);
+      }
+      if (cadre.dataset.m === metier) return;
+      vue.classList.remove('prete');
+      cadre.dataset.m = metier;
+      cadre.title = `Démo : le site d'${METIERS[metier]}, version ${vue.dataset.ecran === 'ordi' ? 'ordinateur' : 'téléphone'}`;
+      cadre.src = `/demos/${metier}`;
+      const affiche = vue.querySelector('.affiche');
+      affiche.src = `/assets/img/vitrine/long-${metier}-${vue.dataset.ecran === 'ordi' ? 'd' : 'm'}.webp`;
+      ajuster(vue);
+    };
+    const tout = () => vues.forEach(charger);
     boutons.forEach((b) => b.addEventListener('click', () => {
-      arreterDemo();
       if (b.dataset.m === metier) return;
       metier = b.dataset.m;
-      changerEcran(appliquer);
+      boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      champ.placeholder = NOMS[metier];
+      if (lienDemo) lienDemo.href = `/demos/${metier}`;
+      tout();
     }));
-    // Une seule démonstration au chargement : un nom s'écrit tout seul dans le champ et dans le site.
-    const tape = (texte, i = 0) => {
-      if (touche) return;
-      champ.value = texte.slice(0, i);
-      ecrireNom();
-      if (i < texte.length) setTimeout(() => tape(texte, i + 1), 70);
-      else demoFaite = true;
-    };
-    if (!touche) setTimeout(() => { if (!touche && scrollY < innerHeight) tape('Le Salon de Karim'); }, 1200);
+    champ.addEventListener('input', () => vues.forEach((v) => { const c = v.querySelector('iframe'); if (c) renommer(c); }));
+    if (d.readyState === 'complete') tout(); else addEventListener('load', tout, { once: true });
+    matchMedia('(min-width: 981px)').addEventListener('change', tout);
   });
 
   // Accueil : le récit « du croquis au site », piloté par le défilement
