@@ -139,7 +139,7 @@ export function navVitrine(actif, accueil) {
   const a = ([cle, href, texte]) => `<a href="${href}"${cle === actif ? ' aria-current="page"' : ''}>${texte}</a>`;
   return `<header class="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="/"><span class="logo-soleil" aria-hidden="true"></span>${NOM}</a>
+    <a class="logo" href="/"><img class="logo-mark" src="/assets/img/logo-mark.png" alt="" width="202" height="240">${NOM}</a>
     <nav class="nav-liens" aria-label="Principal">${liens.map(a).join('')}</nav>
     <a class="nav-tel num" href="${TEL_HREF}">${TEL}</a>
     <a class="btn petit" href="${accueil ? '#contact' : '/contact'}">Me rappeler</a>

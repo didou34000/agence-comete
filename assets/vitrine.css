@@ -1,5 +1,5 @@
 /* L'Agence du Sud : style « Vitrine ».
-   Touche du Sud (13/12) : fond sable chaud, terre cuite pour les actions, un mot en serif italique dans les grands titres, soleil devant le nom.
+   Touche du Sud (13/12) : fond sable chaud, terre cuite pour les actions, un mot en serif italique dans les grands titres, logo (logo-mark.png) devant le nom.
    Clair, calme, les sites montrés dans de vrais écrans (MacBook Pro, iPhone 17 Pro dessinés en CSS).
    Police Geist. Un bleu pour les actions, du noir pour les moments forts. */
 
@@ -37,7 +37,8 @@ h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-
 .nav-in{display:flex;align-items:center;gap:26px;height:52px}
 .logo{font-weight:650;letter-spacing:-.03em;color:var(--encre);font-size:17px;margin-right:auto;white-space:nowrap}
 .logo:hover{text-decoration:none}
-.logo-soleil{display:inline-block;width:.62em;height:.62em;margin-right:.42em;border-radius:50%;vertical-align:.02em;background:radial-gradient(circle at 35% 35%,#f4a677,#b4441c 75%);box-shadow:0 0 0 .14em rgba(180,68,28,.14)}
+.logo{display:inline-flex;align-items:center}
+.logo-mark{width:auto;height:1.7em;margin-right:.45em}
 .nav-liens{display:flex;gap:24px}
 .nav-liens a{color:var(--encre);font-size:13px;opacity:.8;transition:opacity .2s}
 .nav-liens a:hover,.nav-liens a[aria-current]{opacity:1;text-decoration:none}
