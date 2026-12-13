@@ -19,7 +19,7 @@ lagencedusud.com est le site de L'Agence du Sud, un studio web d'une seule perso
 ## Positioning
 
 - Un vrai interlocuteur unique, basé à Montferrier-sur-Lez, au nord de Montpellier, qui fait le site lui-même du début à la fin.
-- Un site vitrine à prix fixe et affiché : **599 €, TVA non applicable** (franchise de TVA). Une formule mensuelle sans frais de départ est en préparation (montant de base 59 €/mois sur 12 mois, conditions à valider à l'étape 3).
+- Un site vitrine à prix fixe et affiché : **499 €, TVA non applicable** (franchise de TVA). Une formule mensuelle sans frais de départ est en préparation (montant de base 59 €/mois sur 12 mois, conditions à valider à l'étape 3).
 - Le domaine au nom du client.
 - Une culture de l'image (photo, drone, 360°) que les studios web voisins n'ont pas, au service des sites des clients.
 
