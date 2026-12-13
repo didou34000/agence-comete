@@ -14,11 +14,11 @@ const racine = new URL('../', import.meta.url);
 const sources = new URL('pages-src/', racine);
 const MAJ_DEFAUT = '2026-12-07';
 
-// Adresse et médiateur : obligatoires en ligne. Tant qu'ils manquent, l'aperçu montre
+// Adresse : obligatoire en ligne (médiateur facultatif, choix du 13/12/2026). Tant qu'ils manquent, l'aperçu montre
 // un repère visible et le build de production refuse de partir.
 const aCompleter = (quoi) => `<mark>[${quoi} à compléter avant la mise en ligne]</mark>`;
-if (process.env.VERCEL_ENV === 'production' && (!ADRESSE || !MEDIATEUR)) {
-  throw new Error("Adresse de l'éditeur ou médiateur de la consommation manquant dans scripts/gabarit.mjs : mise en ligne refusée.");
+if (process.env.VERCEL_ENV === 'production' && !ADRESSE) {
+  throw new Error("Adresse de l'éditeur manquante dans scripts/gabarit.mjs : mise en ligne refusée.");
 }
 const mediateur = MEDIATEUR
   ? `${esc(MEDIATEUR.nom)}, ${esc(MEDIATEUR.adresse)}, <a href="${esc(MEDIATEUR.site)}" rel="noopener">${esc(MEDIATEUR.site.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>`
