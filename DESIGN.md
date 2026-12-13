@@ -2,9 +2,9 @@
 name: L'Agence du Sud
 description: Sites vitrines à 599 € pour les commerces et artisans autour de Montpellier, montrés dans de vrais écrans dessinés en CSS.
 colors:
-  action-blue: "#0066cc"
-  action-blue-hover: "#0058b0"
-  action-blue-night: "#2997ff"
+  action-blue: "#b4441c"  # terre cuite depuis le 13/12 (touche du Sud)
+  action-blue-hover: "#963817"
+  action-blue-night: "#f0885a"
   ink: "#1d1d1f"
   ink-soft: "#3a3a3c"
   grey: "#6e6e73"
@@ -12,7 +12,7 @@ colors:
   hairline: "#d2d2d7"
   control-grey: "#e8e8ed"
   canvas-white: "#ffffff"
-  canvas-grey: "#f5f5f7"
+  canvas-grey: "#f6f3ee"  # sable
   stage-black: "#000000"
   error-red: "#c4001a"
   success-green: "#1a7f37"

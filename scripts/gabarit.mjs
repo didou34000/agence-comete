@@ -139,7 +139,7 @@ export function navVitrine(actif, accueil) {
   const a = ([cle, href, texte]) => `<a href="${href}"${cle === actif ? ' aria-current="page"' : ''}>${texte}</a>`;
   return `<header class="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="/">${NOM}</a>
+    <a class="logo" href="/"><span class="logo-soleil" aria-hidden="true"></span>${NOM}</a>
     <nav class="nav-liens" aria-label="Principal">${liens.map(a).join('')}</nav>
     <a class="nav-tel num" href="${TEL_HREF}">${TEL}</a>
     <a class="btn petit" href="${accueil ? '#contact' : '/contact'}">Me rappeler</a>
@@ -270,7 +270,7 @@ export function page(o) {
 <meta name="description" content="${esc(o.description)}">
 ${index ? `<link rel="canonical" href="${url}">
 <meta name="robots" content="index, follow, max-image-preview:large">` : '<meta name="robots" content="noindex, follow">'}
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#f6f3ee">
 <meta property="og:type" content="${o.ogType || 'website'}">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="${attr(NOM)}">
