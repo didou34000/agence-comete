@@ -1,7 +1,7 @@
 # Sujets d'articles (prendre le premier non coché, puis le cocher)
 
 - [x] Fiche Google ou site internet : de quoi votre commerce a besoin ? (12/12/2026)
-- [ ] Combien coûte un site internet pour un artisan à Montpellier, et qu'est-ce qui fait varier le prix ?
+- [x] Combien coûte un site internet pour un artisan à Montpellier, et qu'est-ce qui fait varier le prix ? (13/12/2026)
 - [ ] Les 5 pages qu'un site vitrine doit avoir (et celles qui ne servent à rien)
 - [ ] Nom de domaine : pourquoi il doit être à votre nom, et comment le vérifier
 - [ ] Location de site sur 4 ans : comment lire le contrat avant de signer
