@@ -86,8 +86,8 @@ export const composants = {
   TARIF() {
     return `<section class="bande-prix" aria-label="Le prix">
   <div class="wrap">
-    <p class="gros num">499&nbsp;€</p>
-    <p><strong>Maquette gratuite</strong> avant tout paiement. Puis payé une fois, à la mise en ligne. Ou, pour un professionnel, <strong>0&nbsp;€ au départ puis 59&nbsp;€ par mois</strong> pendant 12 mois.</p>
+    <p class="gros num">499&nbsp;€<small class="ttc">TTC</small></p>
+    <p><strong>Maquette gratuite</strong> avant tout paiement. Puis payé une fois, à la mise en ligne. Ou, pour un professionnel, <strong>0&nbsp;€ au départ puis 59&nbsp;€ TTC par mois</strong> pendant 12 mois.</p>
     <a class="lien" href="/combien-coute-un-site-internet-a-montpellier">Le détail des tarifs</a>
     <small>TVA non applicable, art. 293&nbsp;B du CGI.</small>
   </div>
@@ -163,7 +163,7 @@ export function piedVitrine() {
       <div><b>Moi</b><ul>${li('/a-propos', 'Qui suis-je')}${li('/contact', 'Être rappelé')}</ul></div>
       <div><b>Contact</b><ul><li><a class="num" href="${TEL_HREF}">${TEL}</a></li>${li(WHATSAPP, 'WhatsApp')}${li(`mailto:${EMAIL}`, EMAIL)}</ul></div>
     </div>
-    <div class="bas"><span>${NOM} · ${PRENOM}, entrepreneur individuel · TVA non applicable, art. 293 B du CGI</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/cgv">CGV</a></span></div>
+    <div class="bas"><span>${NOM} · ${PRENOM}, entrepreneur individuel · prix TTC, TVA non applicable, art. 293 B du CGI</span><span><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/cgv">CGV</a></span></div>
   </div>
 </footer>`;
 }
@@ -234,7 +234,7 @@ const jsonld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@g
 export function page(o) {
   const url = o.chemin === '/' ? `${SITE}/` : `${SITE}${o.chemin}`;
   const image = `${SITE}${o.image || '/assets/img/og-vitrine.jpg'}`;
-  const imageAlt = o.imageAlt || "L'Agence du Sud : le site internet de votre commerce pour 499 €, montré sur un MacBook et un iPhone (site de démo)";
+  const imageAlt = o.imageAlt || "L'Agence du Sud : le site internet de votre commerce pour 499 € TTC, montré sur un MacBook et un iPhone (site de démo)";
   const index = o.robots !== 'noindex';
   const graph = [...schemaBase(), {
     '@type': 'WebPage',
