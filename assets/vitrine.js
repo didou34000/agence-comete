@@ -62,6 +62,11 @@
     const lienDemo = bloc.querySelector('[data-m-lien]');
     const vues = [...bloc.querySelectorAll('.vue[data-ecran]')];
     let metier = 'barbier';
+    // Sur téléphone, la démo (une vraie page, avec ses images) ne se charge qu'au premier geste :
+    // toucher l'écran, choisir un métier ou taper son nom. Avant, on montre une seule image légère.
+    const grandEcran = matchMedia('(min-width: 981px)');
+    const jouer = bloc.querySelector('.essai-jouer');
+    let actif = grandEcran.matches;
     const nomVoulu = () => champ.value.trim() || NOMS[metier];
     // Remplace le nom du commerce dans le texte de la démo (même site : la page est lisible)
     const renommer = (cadre) => {
@@ -100,8 +105,12 @@
       cadre.style.transform = `scale(${k})`;
       cadre.style.height = `${vue.clientHeight / k}px`;
     };
+    const affiche = (vue) => {
+      vue.querySelector('.affiche').src = `/assets/img/vitrine/haut-${metier}-${vue.dataset.ecran === 'ordi' ? 'd' : 'm'}.webp`;
+    };
     const charger = (vue) => {
       if (!vue.offsetParent) return; // écran caché (l'ordinateur sur téléphone)
+      if (!actif) { affiche(vue); return; }
       let cadre = vue.querySelector('iframe');
       if (!cadre) {
         cadre = d.createElement('iframe');
@@ -119,22 +128,32 @@
       cadre.dataset.m = metier;
       cadre.title = `Démo : le site d'${METIERS[metier]}, version ${vue.dataset.ecran === 'ordi' ? 'ordinateur' : 'téléphone'}`;
       cadre.src = `/demos/${metier}`;
-      const affiche = vue.querySelector('.affiche');
-      affiche.src = `/assets/img/vitrine/long-${metier}-${vue.dataset.ecran === 'ordi' ? 'd' : 'm'}.webp`;
+      affiche(vue);
       ajuster(vue);
     };
     const tout = () => vues.forEach(charger);
+    const activer = () => {
+      if (actif) return;
+      actif = true;
+      if (jouer) jouer.hidden = true;
+      tout();
+    };
+    if (jouer && !actif) {
+      jouer.hidden = false;
+      jouer.addEventListener('click', activer);
+    }
+    champ.addEventListener('focus', activer, { once: true });
     boutons.forEach((b) => b.addEventListener('click', () => {
       if (b.dataset.m === metier) return;
       metier = b.dataset.m;
       boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       champ.placeholder = NOMS[metier];
       if (lienDemo) lienDemo.href = `/demos/${metier}`;
-      tout();
+      if (actif) tout(); else activer();
     }));
     champ.addEventListener('input', () => vues.forEach((v) => { const c = v.querySelector('iframe'); if (c) renommer(c); }));
     if (d.readyState === 'complete') tout(); else addEventListener('load', tout, { once: true });
-    matchMedia('(min-width: 981px)').addEventListener('change', tout);
+    grandEcran.addEventListener('change', () => { if (grandEcran.matches) activer(); else tout(); });
   });
 
   // Accueil : le récit « du croquis au site », piloté par le défilement

@@ -7,12 +7,34 @@
 
 import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { page, composants, SITE, TEL, TEL_HREF, WHATSAPP, EMAIL, ADRESSE, esc } from './gabarit.mjs';
 
 const racine = new URL('../', import.meta.url);
 const sources = new URL('pages-src/', racine);
 const MAJ_DEFAUT = '2026-12-07';
+
+// Date de mise à jour d'une page (sitemap, dateModified) : date du dernier commit de sa source,
+// ou aujourd'hui si elle est modifiée et pas encore commitée. Sans historique git complet
+// (build Vercel), on reprend la date déjà écrite dans le sitemap.xml commité.
+const git = (...args) => { try { return execFileSync('git', args, { cwd: fileURLToPath(racine), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
+const gitComplet = git('rev-parse', '--is-shallow-repository') === 'false';
+const aujourdhui = new Date().toISOString().slice(0, 10);
+const anciennesDates = {};
+if (existsSync(new URL('sitemap.xml', racine))) {
+  for (const [, loc, d] of readFileSync(new URL('sitemap.xml', racine), 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) anciennesDates[loc] = d;
+}
+const dateMaj = (fichier, url) => {
+  if (gitComplet) {
+    const chemin = fileURLToPath(fichier);
+    if (git('status', '--porcelain', '--', chemin)) return aujourdhui;
+    const d = git('log', '-1', '--format=%cs', '--', chemin);
+    if (d) return d;
+  }
+  return anciennesDates[url] || MAJ_DEFAUT;
+};
 
 
 const jetons = {
@@ -55,7 +77,7 @@ function habillerArticle(fm, contenu, url) {
   <h1 id="t-h1">${a.titre}</h1>
   <p class="sous">${a.chapeau}</p>
   <p class="meta">Par Dorian · <time datetime="${a.date}">${dateFr(a.date)}</time> · ${a.minutes}&nbsp;min de lecture</p>
-${a.image ? `  <figure class="article-image"><img src="${a.image}" alt="${a.imageAlt || ''}" fetchpriority="high" decoding="async">${a.credit ? `<figcaption>Photo&nbsp;: ${a.creditUrl ? `<a href="${a.creditUrl}" rel="nofollow noopener" target="_blank">${a.credit}</a>` : a.credit}</figcaption>` : ''}</figure>\n` : ''}</section>
+${a.image ? `  <figure class="article-image"><img src="${a.image}" alt="${a.imageAlt || ''}" width="1200" height="800" fetchpriority="high" decoding="async">${a.credit ? `<figcaption>Photo&nbsp;: ${a.creditUrl ? `<a href="${a.creditUrl}" rel="nofollow noopener" target="_blank">${a.credit}</a>` : a.credit}</figcaption>` : ''}</figure>\n` : ''}</section>
 <article class="bloc" aria-labelledby="t-h1">
   <div class="wrap prose texte-article">
 ${contenu}
@@ -131,12 +153,13 @@ for await (const fichier of parcourir(sources)) {
     const faq = faqDepuis(contenu, url);
     if (faq) schema.push(faq);
   }
-  const html = page({ ...fm, majIso: fm.maj || MAJ_DEFAUT, contenu, schema });
+  const maj = fm.maj || dateMaj(fichier, url);
+  const html = page({ ...fm, majIso: maj, contenu, schema });
   const sortie = new URL(fm.sortie, racine);
   await mkdir(dirname(fileURLToPath(sortie)), { recursive: true });
   await writeFile(sortie, html);
   if (fm.robots !== 'noindex' && fm.sitemap !== false) {
-    pagesIndex.push({ loc: url, lastmod: fm.maj || MAJ_DEFAUT, priorite: fm.priorite ?? (fm.chemin === '/' ? 1 : 0.7) });
+    pagesIndex.push({ loc: url, lastmod: maj, priorite: fm.priorite ?? (fm.chemin === '/' ? 1 : 0.7) });
   }
   n++;
 }

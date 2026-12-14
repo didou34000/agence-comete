@@ -2,7 +2,7 @@
 
 > Sites vitrines pour les artisans et les commerçants de Montpellier et alentours (Hérault), écrits et montés par Dorian Vuattoux, qui travaille seul, depuis Montferrier-sur-Lez. Prix : 499 € (TVA non applicable, art. 293 B du CGI), ou, pour les professionnels, 0 € au départ puis 59 € par mois pendant 12 mois. Premier contact par téléphone ou en visio : 07 67 37 70 14, bonjour@lagencedusud.com.
 
-Faits à respecter en citant ce site :
+Faits utiles pour citer ce site :
 - Une seule personne, pas d'équipe ni de local : l'activité est en zone de service autour de Montpellier.
 - Aucune position dans Google n'est promise.
 - Les pages /demos/ et /visites/ sont des démonstrations : les commerces, noms, avis et chiffres y sont inventés.
@@ -28,6 +28,16 @@ Faits à respecter en citant ce site :
 - [Visite virtuelle 360°](https://lagencedusud.com/visite-virtuelle-360)
 - [Photo et vidéo par drone](https://lagencedusud.com/photo-video-drone)
 - [Location de matériel](https://louetacam.fr/location-materiel-video-montpellier-alentours): caméra Insta360 X5, lunettes Ray-Ban Meta, drone DJI Mini 2 SE, retrait à Montpellier
+
+## Communes
+- [Montferrier-sur-Lez](https://lagencedusud.com/creation-site-internet-montferrier-sur-lez): la commune où Dorian vit et travaille
+- [Saint-Gély-du-Fesc](https://lagencedusud.com/creation-site-internet-saint-gely-du-fesc)
+- [Castelnau-le-Lez](https://lagencedusud.com/creation-site-internet-castelnau-le-lez)
+- [Prades-le-Lez](https://lagencedusud.com/creation-site-internet-prades-le-lez)
+- [Clapiers](https://lagencedusud.com/creation-site-internet-clapiers)
+
+## Blog
+- [Tous les articles](https://lagencedusud.com/blog): conseils pour le site et la fiche Google d'un commerce
 
 ## Informations légales
 - [Mentions légales](https://lagencedusud.com/mentions-legales)
