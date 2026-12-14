@@ -4,6 +4,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/pages-src/:chemin*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/scripts/:chemin*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/visites/appartement-temoin",
       "destination": "/visites/appartement",
       "permanent": true
