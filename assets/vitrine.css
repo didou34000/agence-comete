@@ -361,6 +361,7 @@ h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-
 
 /* Cartes (questions des clients, services) */
 .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.cartes.quatre{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .carte{background:#fff;border-radius:22px;padding:30px 28px}
 .bloc:not(.gris) .carte{background:var(--bg)}
 .carte h3{font-size:21px;letter-spacing:-.02em}
