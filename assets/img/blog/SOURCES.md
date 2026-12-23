@@ -9,5 +9,6 @@ Trouvées via Openverse (api.openverse.org), licence relue sur la page d'origine
 | `maquette-site-internet-gratuite.webp` | https://www.rawpixel.com/image/5966989/notebook-wireframe-sketch | Rawpixel | CC0 |
 | `prix-site-internet-artisan.webp` | https://stocksnap.io/photo/carpenter-workshop-YPM6VH3FCW | James Frid | CC0 |
 | `pages-site-vitrine.webp` | https://www.rawpixel.com/image/5926264/photo-image-background-public-domain-person | Rawpixel | CC0 (logo de l'écran effacé) |
+| `nom-de-domaine-a-votre-nom.webp` | https://www.rawpixel.com/image/5923224/keys-table-free-public-domain-cc0-image | Rawpixel | CC0 |
 
 Chaque image a sa vignette `-480.webp` pour la liste du blog.
