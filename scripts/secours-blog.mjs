@@ -3,7 +3,8 @@
 import { readFile, readdir, writeFile, appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-const MODELE = 'gemini-helium';
+// Tous gratuits ; le suivant prend le relais si le premier est surchargé ou à sa limite.
+const MODELES = ['gemini-helium', 'gemini-3.8-flash'];
 const JOURS_MAX = 3;
 
 const sansBalises = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
@@ -27,13 +28,13 @@ export function verifier({ titre, titreSeo, description, chapeau, corps }, chemi
   return erreurs;
 }
 
-async function demander(consigne) {
+async function demander(consigne, [modele, ...relais] = MODELES) {
   const champs = ['titre', 'titreSeo', 'description', 'chapeau', 'corps', 'aVerifier'];
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
     method: 'POST',
     headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'Content-Type': 'application/json', 'Api-Revision': '2026-05-20' },
     body: JSON.stringify({
-      model: MODELE,
+      model: modele,
       input: consigne,
       response_format: {
         type: 'text',
@@ -43,6 +44,10 @@ async function demander(consigne) {
     }),
     signal: AbortSignal.timeout(300_000),
   });
+  if (relais.length && (r.status === 429 || r.status >= 500)) {
+    console.log(`${modele} a répondu ${r.status} : relais par ${relais[0]}.`);
+    return demander(consigne, relais);
+  }
   if (!r.ok) throw new Error(`Gemini a répondu ${r.status} : ${(await r.text()).slice(0, 500)}`);
   const { steps = [] } = await r.json();
   const texte = steps.filter((s) => s.type === 'model_output').flatMap((s) => s.content).map((c) => c.text || '').join('');
