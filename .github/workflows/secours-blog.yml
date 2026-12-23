@@ -1,0 +1,51 @@
+name: Secours du blog
+
+# Chaque soir, bien après la tâche planifiée du matin sur le PC de Dorian.
+on:
+  schedule:
+    - cron: '17 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: secours-blog
+
+jobs:
+  brouillon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITRE: '[Secours blog] Un brouillon attend ta relecture'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Un brouillon attend déjà ?
+        id: attente
+        run: echo "nombre=$(gh issue list --state open --limit 200 --json title --jq '[.[] | select(.title == env.TITRE)] | length')" >> "$GITHUB_OUTPUT"
+      - name: Écrire le brouillon
+        id: ecrire
+        if: steps.attente.outputs.nombre == '0'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: node scripts/secours-blog.mjs
+      - name: Vérifier que le site se construit
+        if: steps.ecrire.outputs.brouillon == 'oui'
+        run: npm run build
+      - name: Déposer le brouillon et prévenir Dorian
+        if: steps.ecrire.outputs.brouillon == 'oui'
+        run: |
+          branche="secours-blog/$(date -u +%F)-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branche"
+          git add pages-src/blog notes-blog/sujets.md
+          git commit -m "Brouillon de secours (à relire)"
+          git push origin "$branche"
+          printf '\nBranche : `%s`\n' "$branche" >> ticket-secours.md
+          gh issue create --title "$TITRE" --body-file ticket-secours.md --assignee "$GITHUB_REPOSITORY_OWNER"
