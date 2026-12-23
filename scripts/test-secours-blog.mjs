@@ -12,6 +12,7 @@ refuse(avec('<a href="https://ailleurs.fr">a</a>'), /lien inconnu/);
 refuse(avec('{{RAPPEL}}'), /caractères/);
 refuse(avec('<p>Nous sommes là.</p>'), /expression/);
 refuse(avec('<p>Résultat garanti.</p>'), /expression/);
+assert.deepEqual(verifier({ ...bon, ...avec('<p>Personne ne peut garantir un résultat.</p>') }, ['/contact']), []);
 refuse({ titre: 'a --> b' }, /caractères/);
 refuse({ corps: '<p>court</p>' }, /mots/);
 refuse({ chapeau: '' }, /vide/);

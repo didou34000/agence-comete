@@ -22,7 +22,7 @@ export function verifier({ titre, titreSeo, description, chapeau, corps }, chemi
   if (/[<>]/.test(reste)) erreurs.push('balise ou attribut interdit dans le corps');
   const mots = sansBalises(corps).split(/\s+/).filter(Boolean).length;
   if (mots < 600 || mots > 1400) erreurs.push(`${mots} mots (attendu : 600 à 1400)`);
-  const interdit = `${titre} ${description} ${chapeau} ${sansBalises(corps)}`.match(/(?<!\p{L}|-)(nous|notre équipe|nos clients|première page|garanti\p{L}*)(?!\p{L})/iu);
+  const interdit = `${titre} ${description} ${chapeau} ${sansBalises(corps)}`.match(/(?<!\p{L}|-)(nous|notre équipe|nos clients|première page|garanti(?:e|s|es)?)(?!\p{L})/iu);
   if (interdit) erreurs.push(`expression interdite : « ${interdit[0]} »`);
   return erreurs;
 }
@@ -70,7 +70,7 @@ async function principal() {
   if (!sujet) throw new Error('Plus aucun sujet non coché dans notes-blog/sujets.md.');
 
   const chemins = entetes.filter((e) => e.robots !== 'noindex').map((e) => e.chemin);
-  const a = await demander(`Écris en français un article de blog pour lagencedusud.com.
+  const consigne = `Écris en français un article de blog pour lagencedusud.com.
 Sujet : ${sujet}
 
 Règles à suivre à la lettre :
@@ -82,9 +82,16 @@ En plus :
 - corps : seulement <p>, <h2>, <ul>, <ol>, <li>, <strong>, <em>, <a href="..."> et un <div class="encart"> final facultatif. Aucun autre attribut. Pas de titre h1.
 - Un ou deux liens internes, choisis uniquement dans cette liste : ${chemins.join(' ')}
 - titreSeo : 60 caractères environ. description : 150 caractères environ. chapeau : une ou deux phrases.
-- aVerifier : les phrases que Dorian doit contrôler avant de publier.`);
+- Expressions refusées par le contrôle automatique : « nous », « notre équipe », « nos clients », « première page », « garanti », « garantie », « garantis ». Pas de double tiret.
+- aVerifier : les phrases que Dorian doit contrôler avant de publier.`;
 
-  const erreurs = verifier(a, chemins);
+  let a = await demander(consigne);
+  let erreurs = verifier(a, chemins);
+  if (erreurs.length) {
+    console.log(`Premier brouillon refusé : ${erreurs.join(' ; ')}. Une seule correction est demandée.`);
+    a = await demander(`${consigne}\n\nTon brouillon précédent a été refusé : ${erreurs.join(' ; ')}. Corrige-le et renvoie-le en entier :\n${JSON.stringify(a)}`);
+    erreurs = verifier(a, chemins);
+  }
   if (erreurs.length) throw new Error(`Brouillon refusé : ${erreurs.join(' ; ')}`);
 
   const slug = a.titreSeo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-|-$/g, '');
