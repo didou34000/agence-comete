@@ -108,7 +108,7 @@ export const composants = {
 </section>`;
   },
   // Bloc « On en parle ? » avec le formulaire de rappel.
-  RAPPEL({ titre = 'On en parle&nbsp;?', texte = 'Laissez votre numéro, je vous rappelle moi-même.', besoin = '', metier = 'Fleuriste à Clapiers', classe = '' }) {
+  RAPPEL({ titre = 'On en parle&nbsp;?', texte = 'Laissez votre numéro, je vous rappelle moi-même.', besoin = '', metier = 'Fleuriste à Clapiers', classe = '', bouton = 'Rappelez-moi' }) {
     return `<section class="tuile centre contact rappel ${classe}" id="contact" aria-labelledby="t-contact" data-boite>
   <div class="wrap">
     <h2 id="t-contact">${titre}</h2>
@@ -119,7 +119,7 @@ export const composants = {
       <label><span>Métier et commune</span><input name="metier" placeholder="${attr(metier)}" maxlength="120"></label>
       ${besoin ? `<input type="hidden" name="besoin" value="${attr(besoin)}">` : ''}
       <div class="piege" aria-hidden="true"><label>Ne pas remplir<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-      <button class="btn" type="submit">Rappelez-moi</button>
+      <button class="btn" type="submit">${bouton}</button>
       <p class="form-err" role="alert"></p>
     </form>
     <p class="done-msg" role="status">C'est noté. Je vous rappelle moi-même. Dorian</p>
@@ -185,11 +185,12 @@ export function schemaBase() {
       url: `${SITE}/`,
       telephone: TEL_E164,
       email: EMAIL,
-      image: `${SITE}/assets/img/og-vitrine.jpg`,
+      image: `${SITE}/assets/img/og-499.jpg`,
       logo: `${SITE}/assets/img/logo.png`,
       description: 'Création de sites vitrines pour les artisans et les commerçants de Montpellier et alentours.',
       priceRange: '499 €',
       founder: { '@id': `${SITE}/#dorian` },
+      address: { '@type': 'PostalAddress', addressLocality: 'Montferrier-sur-Lez', postalCode: '34980', addressCountry: 'FR' },
       areaServed: COMMUNES.map((name) => ({ '@type': 'City', name })),
       knowsLanguage: 'fr',
     },
@@ -233,7 +234,7 @@ const jsonld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@g
  */
 export function page(o) {
   const url = o.chemin === '/' ? `${SITE}/` : `${SITE}${o.chemin}`;
-  const image = `${SITE}${o.image || '/assets/img/og-vitrine.jpg'}`;
+  const image = `${SITE}${o.image || '/assets/img/og-499.jpg'}`;
   const imageAlt = o.imageAlt || "L'Agence du Sud : le site internet de votre commerce pour 499 € TTC, montré sur un MacBook et un iPhone (site de démo)";
   const index = o.robots !== 'noindex';
   const graph = [...schemaBase(), {

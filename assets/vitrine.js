@@ -23,7 +23,10 @@
   const barre = d.querySelector('.barre-appel');
   const haut = d.querySelector('.hero .actions, .tete .actions, .tete, #contenu > :first-child');
   if (barre && haut && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => barre.classList.toggle('cachee', e.isIntersecting)).observe(haut);
+    // La barre s'efface aussi devant le formulaire, sinon elle couvre les champs.
+    const vus = new Set();
+    const guet = new IntersectionObserver((es) => { es.forEach((e) => vus[e.isIntersecting ? 'add' : 'delete'](e.target)); barre.classList.toggle('cachee', vus.size > 0); });
+    [haut, d.querySelector('form[data-rappel]')].forEach((e) => e && guet.observe(e));
   }
 
   // Un seul bouton pause pour tout ce qui bouge tout seul (WCAG 2.2.2)

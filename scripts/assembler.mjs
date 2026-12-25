@@ -96,7 +96,7 @@ ${composants.RAPPEL({ titre: 'Une question sur votre site&nbsp;?', texte: 'Laiss
     author: { '@id': `${SITE}/#dorian` },
     publisher: { '@id': `${SITE}/#entreprise` },
     mainEntityOfPage: { '@id': `${url}#page` },
-    image: `${SITE}${a.image || fm.image || '/assets/img/og-vitrine.jpg'}`,
+    image: `${SITE}${a.image || fm.image || '/assets/img/og-499.jpg'}`,
   };
   return { html, schema };
 }

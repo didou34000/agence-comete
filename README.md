@@ -68,7 +68,7 @@ d'une agence web.
 |---|---|---|
 | `/` | Visite 360, drone, vidéo | Nuit, accent `--bleu`, Space Grotesk seule |
 | `/visite-virtuelle-360` · `/photo-video-drone` | Détail du pôle image | idem |
-| `/creation-site-internet` | Site vitrine 4 pages à 699 € | Crème, accent orange, Instrument Serif |
+| `/creation-site-internet` | Site vitrine jusqu'à 5 pages à 499 € TTC | Crème, accent orange, Instrument Serif |
 
 **La DA de la vente de site n'est pas touchée** : `creation-site-internet.html`
 ne charge même pas `styles-360.css`. Toutes les règles du pôle sont portées par
