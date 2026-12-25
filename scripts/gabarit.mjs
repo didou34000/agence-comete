@@ -93,6 +93,35 @@ export const composants = {
   </div>
 </section>`;
   },
+  // Offre « site + images » à 890 € : accueil, tarifs, création, institut, Castelnau.
+  OFFRE({ texte = "Je viens chez vous une fois, avec le drone et la caméra 360°. Votre site montre votre vrai lieu et votre vrai travail, pas des photos de banque d'images.", classe = '' }) {
+    return `<section class="tuile offre ${classe}" id="site-et-images" aria-labelledby="t-offre">
+  <div class="wrap">
+    <div class="offre-tete">
+      <div><h2 id="t-offre">Le site, les photos, le drone et la <em>visite 360°</em>.</h2><p>${texte}</p></div>
+      <p class="offre-prix num">890&nbsp;€<small class="ttc">TTC</small></p>
+    </div>
+    <div class="aussi">
+      <a href="/creation-site-internet"><img src="/assets/img/vitrine/haut-paysagiste-d.webp" alt="" width="960" height="624" loading="lazy" decoding="async"><span>Le site vitrine</span></a>
+      <a href="/photo-video-drone"><video data-loop muted playsinline loop preload="none" poster="/assets/img/drone-littoral-poster.webp" aria-hidden="true"><source src="/assets/video/drone-littoral.mp4" type="video/mp4"></video><span>Les vues du ciel</span></a>
+      <a href="/visite-virtuelle-360"><img src="/assets/img/visite-piscine.webp" alt="" width="900" height="506" loading="lazy" decoding="async"><span>La visite 360°</span></a>
+    </div>
+    <p class="aussi-pause">${composants.PAUSE()}</p>
+    <div class="offre-bas">
+      <ul class="coches">
+        <li>Le site vitrine à 499&nbsp;€&nbsp;TTC, avec tout ce qu'il comprend</li>
+        <li>Les photos de votre lieu et de votre travail, triées et retouchées</li>
+        <li>Des photos et une vidéo prises du ciel, là où le vol est autorisé</li>
+        <li>Une visite 360° sur votre site, jusqu'à 15 positions, sans abonnement</li>
+      </ul>
+      <div>
+        <p>Pour un lieu de moins de 100&nbsp;m², à 30&nbsp;km au plus de Montpellier. Le devis dit combien de photos et quelle durée de vidéo vous recevez. Si le drone n'a pas le droit de voler chez vous, je vous le dis avant, et le prix est revu. Payé une fois, à la mise en ligne. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
+        <a class="btn" href="#contact">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>`;
+  },
   ETAPES({ titre = 'Quatre étapes. Une seule personne.', texte = "Pas d'agence à visiter&nbsp;: je travaille par téléphone, visio et messages. Autour de Montferrier, je peux passer vous voir." }) {
     return `<section class="tuile centre" aria-labelledby="t-etapes">
   <div class="wrap">
@@ -158,7 +187,7 @@ export function piedVitrine() {
   <div class="wrap">
     <p class="zone">Basé à Montferrier-sur-Lez. Je travaille avec les commerces et les artisans de ${COMMUNES.slice(0, -1).join(', ')}, ${COMMUNES.at(-1)} et alentours.</p>
     <div class="pied-cols">
-      <div><b>Le site vitrine</b><ul>${li('/creation-site-internet', 'Création de site internet')}${li('/combien-coute-un-site-internet-a-montpellier', 'Tarifs')}${li('/realisations', 'Réalisations')}${li('/zone-intervention', "Zone d'intervention")}${li('/blog', 'Le blog')}</ul></div>
+      <div><b>Le site vitrine</b><ul>${li('/creation-site-internet', 'Création de site internet')}${li('/combien-coute-un-site-internet-a-montpellier', 'Tarifs')}${li('/refonte-site-internet-montpellier', 'Refonte de site')}${li('/realisations', 'Réalisations')}${li('/zone-intervention', "Zone d'intervention")}${li('/blog', 'Le blog')}</ul></div>
       <div><b>Aussi</b><ul>${li('/visite-virtuelle-360', 'Visite virtuelle 360°')}${li('/photo-video-drone', 'Photo et vidéo par drone')}${li('https://louetacam.fr/location-materiel-video-montpellier-alentours', 'Location de matériel')}${li('/services/identite-visuelle', 'Identité visuelle')}${li('/services/reseaux-sociaux', 'Réseaux sociaux')}</ul></div>
       <div><b>Moi</b><ul>${li('/a-propos', 'Qui suis-je')}${li('/contact', 'Être rappelé')}</ul></div>
       <div><b>Contact</b><ul><li><a class="num" href="${TEL_HREF}">${TEL}</a></li>${li(WHATSAPP, 'WhatsApp')}${li(`mailto:${EMAIL}`, EMAIL)}</ul></div>
@@ -188,7 +217,7 @@ export function schemaBase() {
       image: `${SITE}/assets/img/og-499.jpg`,
       logo: `${SITE}/assets/img/logo.png`,
       description: 'Création de sites vitrines pour les artisans et les commerçants de Montpellier et alentours.',
-      priceRange: '499 €',
+      priceRange: '499 € - 890 €',
       founder: { '@id': `${SITE}/#dorian` },
       address: { '@type': 'PostalAddress', addressLocality: 'Montferrier-sur-Lez', postalCode: '34980', addressCountry: 'FR' },
       areaServed: COMMUNES.map((name) => ({ '@type': 'City', name })),

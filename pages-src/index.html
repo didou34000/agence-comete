@@ -27,7 +27,8 @@
       ],
       "offers": [
         { "@type": "Offer", "name": "Site vitrine, paiement comptant", "price": "499", "priceCurrency": "EUR", "url": "https://lagencedusud.com/combien-coute-un-site-internet-a-montpellier" },
-        { "@type": "Offer", "name": "Site vitrine, paiement au mois (professionnels)", "url": "https://lagencedusud.com/combien-coute-un-site-internet-a-montpellier", "eligibleCustomerType": "http://purl.org/goodrelations/v1#Business", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "59", "priceCurrency": "EUR", "unitText": "mois", "billingDuration": "P12M" } }
+        { "@type": "Offer", "name": "Site vitrine, paiement au mois (professionnels)", "url": "https://lagencedusud.com/combien-coute-un-site-internet-a-montpellier", "eligibleCustomerType": "http://purl.org/goodrelations/v1#Business", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "59", "priceCurrency": "EUR", "unitText": "mois", "billingDuration": "P12M" } },
+        { "@type": "Offer", "name": "Site vitrine, photos, drone et visite 360°", "price": "890", "priceCurrency": "EUR", "url": "https://lagencedusud.com/combien-coute-un-site-internet-a-montpellier#site-et-images" }
       ]
     }
   ]
@@ -43,7 +44,7 @@
     </div>
     <div class="essai-scene">
       <div class="essai-metiers" role="group" aria-label="Voir un exemple de site pour votre métier">
-        <button type="button" data-m="barbier" aria-pressed="true">Barbier</button><button type="button" data-m="bistrot" aria-pressed="false">Bistrot</button><button type="button" data-m="paysagiste" aria-pressed="false">Paysagiste</button><button type="button" data-m="hotel" aria-pressed="false">Hôtel</button><button type="button" data-m="jetski" aria-pressed="false">Jet-ski</button>
+        <button type="button" data-m="barbier" aria-pressed="true">Barbier</button><button type="button" data-m="bistrot" aria-pressed="false">Bistrot</button><button type="button" data-m="plombier" aria-pressed="false">Plombier</button><button type="button" data-m="paysagiste" aria-pressed="false">Paysagiste</button><button type="button" data-m="hotel" aria-pressed="false">Hôtel</button><button type="button" data-m="jetski" aria-pressed="false">Jet-ski</button>
       </div>
       <div class="ecrans">
         <div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue" data-ecran="ordi"><picture><source media="(max-width: 980px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="affiche" src="/assets/img/vitrine/haut-barbier-d.webp" alt="Démo : le site d'un barbier, sur ordinateur" width="960" height="624" fetchpriority="high"></picture></div></div><div class="mac-socle"></div></div>
@@ -119,13 +120,15 @@
   </div>
 </section>
 
+{{OFFRE}}
+
 <section class="recit" id="methode" aria-labelledby="t-steps" data-recit>
   <div class="recit-scene">
     <div class="wrap recit-tete">
       <h2 id="t-steps">Du premier appel à la <em>mise en ligne</em>.</h2>
       <ol class="recit-etapes">
         <li data-e="0"><b>Vous m'appelez.</b><span>On parle de votre métier, sans engagement. Je dessine votre page d'accueil, gratuitement.</span></li>
-        <li data-e="1"><b>J'écris, je construis.</b><span>Les textes, les photos choisies avec vous, le site. Vous relisez sur votre téléphone.</span></li>
+        <li data-e="1"><b>J'écris, je construis.</b><span>J'écris les textes avec vous. Une fois validés, et vos photos reçues, comptez 72&nbsp;heures.</span></li>
         <li data-e="2"><b>C'est en ligne.</b><span>Sur un domaine à votre nom, relié à votre fiche Google.</span></li>
       </ol>
     </div>
@@ -204,17 +207,8 @@
         </ul>
       </div>
     </div>
-    <p class="aussi-t">Et pour les images de votre site</p>
-    <p>J'ai un drone, une caméra 360° et des lunettes Ray-Ban Meta. Je peux faire les photos moi-même, et montrer du ciel <a href="/drone-domaine-viticole-herault">les vignes d'un domaine</a> ou <a href="/drone-suivi-de-chantier-montpellier">l'avancement d'un chantier</a>.</p>
-    <div class="aussi">
-      <a href="/photo-video-drone"><video data-loop muted playsinline loop preload="none" poster="/assets/img/drone-littoral-poster.webp" aria-hidden="true"><source src="/assets/video/drone-littoral.mp4" type="video/mp4"></video><span>Photo et vidéo par drone</span></a>
-      <a href="/visite-virtuelle-360"><img src="/assets/img/visite-piscine.webp" alt="" width="900" height="506" loading="lazy" decoding="async"><span>Visite virtuelle 360°</span></a>
-      <a class="produit" href="https://louetacam.fr/location-materiel-video-montpellier-alentours"><img src="/assets/img/location/insta360-x5-600.webp" alt="" width="600" height="600" loading="lazy" decoding="async"><span>Location de matériel</span></a>
-    </div>
-    <p class="aussi-pause"><button class="pause" type="button" data-pause aria-pressed="false" aria-label="Mettre les animations en pause">
-      <svg class="p1" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
-      <svg class="p2" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg>
-    </button></p>
+    <p class="aussi-t">Et pour les images seules</p>
+    <p>J'ai un drone, une caméra 360° et des lunettes Ray-Ban Meta, que je peux aussi <a href="https://louetacam.fr/location-materiel-video-montpellier-alentours">vous louer</a>. Sans refaire votre site, je peux venir filmer du ciel <a href="/drone-domaine-viticole-herault">les vignes d'un domaine</a> ou <a href="/drone-suivi-de-chantier-montpellier">l'avancement d'un chantier</a>.</p>
   </div>
 </section>
 

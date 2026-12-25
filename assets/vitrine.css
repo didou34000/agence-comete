@@ -396,7 +396,7 @@ figcaption{color:var(--gris);font-size:14px;margin-top:12px}
 .galerie .large{grid-column:span 2;aspect-ratio:auto}
 
 /* Démos dans des iPhone */
-.rangee-demos{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;align-items:end}
+.rangee-demos{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;align-items:end}
 .rangee-demos a{color:inherit;text-align:center;display:grid;gap:14px;justify-items:center}
 .rangee-demos a:hover{text-decoration:none}
 .rangee-demos .iphone{width:100%;max-width:200px;transition:transform .6s var(--sortie)}
@@ -810,3 +810,15 @@ main p a:not([class]),main dd a:not([class]),.prose li a:not([class]),.article l
 .texte-article ul,.texte-article ol{margin-top:14px}
 /* Mention TTC à côté des grands prix (point SEO du 14/12) */
 .gros-prix .ttc,.bande-prix .gros .ttc{font-size:.28em;letter-spacing:0;font-weight:500;margin-left:.25em;vertical-align:.15em}
+/* Offre « site + images » */
+.offre{background:var(--bg)}
+.offre.blanc{background:#fff}
+.offre-tete{display:grid;grid-template-columns:1fr auto;gap:32px 64px;align-items:end}
+.offre-tete p:not(.offre-prix){color:var(--gris);font-size:19px;max-width:60ch;margin-top:20px}
+.offre-prix{font-size:clamp(4rem,9vw,7rem);font-weight:600;letter-spacing:-.045em;line-height:.9;white-space:nowrap}
+.offre-prix .ttc{font-size:.26em;letter-spacing:0;font-weight:500;margin-left:.25em}
+.offre .aussi{margin-top:48px}
+.offre-bas{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;margin-top:32px}
+.offre-bas p{color:var(--gris);font-size:15px}
+.offre-bas .btn{margin-top:22px}
+@media (max-width:800px){.offre-tete,.offre-bas{grid-template-columns:1fr}.offre .aussi a{aspect-ratio:16/10}}

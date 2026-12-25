@@ -56,8 +56,8 @@
   // Accueil : la vraie démo du métier choisi, dans les écrans, qu'on peut faire défiler.
   // Les pages de démo sont chargées après la page (elles ne ralentissent pas l'accueil).
   // Sur téléphone, seul l'écran du téléphone est chargé.
-  const NOMS = { barbier: "L'Atelier du Barbier", bistrot: 'Le Comptoir du Peyrou', paysagiste: 'Racines & Cie', hotel: 'Hôtel des Cigales', jetski: 'Bluewave' };
-  const METIERS = { barbier: 'un barbier', bistrot: 'un bistrot', paysagiste: 'un paysagiste', hotel: 'un hôtel', jetski: 'une location de jet-ski' };
+  const NOMS = { barbier: "L'Atelier du Barbier", bistrot: 'Le Comptoir du Peyrou', paysagiste: 'Racines & Cie', hotel: 'Hôtel des Cigales', jetski: 'Bluewave', plombier: 'Rouge & Bleu' };
+  const METIERS = { barbier: 'un barbier', bistrot: 'un bistrot', paysagiste: 'un paysagiste', hotel: 'un hôtel', jetski: 'une location de jet-ski', plombier: 'un plombier' };
   const LARGEUR = { ordi: 1280, tel: 390 };
   d.querySelectorAll('[data-essai]').forEach((bloc) => {
     const champ = bloc.querySelector('.essai-champ');
@@ -87,6 +87,7 @@
         for (const n of el.childNodes) {
           texte += n.textContent;
           morceaux.push(n);
+          if (n.textContent.trim() === ancien) return; // le nom entier est dans un seul morceau : traité plus bas
           if (texte.trim() === ancien && morceaux.length > 1) {
             morceaux[0].replaceWith(doc.createTextNode(nouveau));
             morceaux.slice(1).forEach((m) => m.remove());
