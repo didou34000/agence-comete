@@ -15,7 +15,7 @@
 - [ ] Mentions légales : ce qu'un petit commerce doit mettre sur son site
 - [ ] Pourquoi votre site doit d'abord marcher sur téléphone
 - [ ] Bouton d'appel, WhatsApp ou formulaire : comment faire contacter vos clients
-- [ ] Mon site est vieux : refaire ou rafraîchir ?
+- [x] Mon site est vieux : refaire ou rafraîchir ? (25/12/2026, article « Refonte de site internet »)
 - [ ] Visite virtuelle 360° : à quels commerces ça sert vraiment
 - [ ] Photos par drone pour un gîte, un domaine ou un chantier : ce qu'il faut savoir
 - [ ] Les erreurs qui font fuir les visiteurs d'un site vitrine
