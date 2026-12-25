@@ -179,6 +179,7 @@ h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-
 .real:not(.large) .duo .iphone{width:24%;right:-2%}
 .duo .mac-socle{box-shadow:none}
 .real.gr{background:#0b0b0c;color:#f5f5f7}.real.gr .lien{color:var(--bleu-nuit)}
+.real.sy{background:#e6f0cc}
 .real.sc{background:#fff}
 .real.ik{background:#1f3a2c;color:#eef5ef}.real.ik .lien{color:#a9dcba}
 .toutes{margin-top:36px}
