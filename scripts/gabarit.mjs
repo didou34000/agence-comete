@@ -63,18 +63,20 @@ export const AUSSI = [
 
 // Composants des pages « Vitrine », appelés dans pages-src par {{NOM attr="valeur"}}.
 const BOUTONS_IPHONE = '<i class="b-action"></i><i class="b-plus"></i><i class="b-moins"></i><i class="b-veille"></i><i class="b-camera"></i>';
-export function mac(src, { alt = '', defile = false, prio = false, w = 900, h = 675 } = {}) {
-  return `<div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue"><img class="${defile ? 'defile' : 'fixe'}" src="${src}" alt="${attr(alt)}" width="${w}" height="${h}" ${prio ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div></div><div class="mac-socle"></div></div>`;
+export function mac(src, { alt = '', defile = false, prio = false, w = 900, h = 675, jeu = '' } = {}) {
+  return `<div class="mac"><div class="mac-ecran"><span class="mac-encoche"></span><div class="vue"><img class="${defile ? 'defile' : 'fixe'}" src="${src}"${jeu} alt="${attr(alt)}" width="${w}" height="${h}" ${prio ? (jeu ? '' : 'fetchpriority="high" ') : 'loading="lazy" '}decoding="async"></div></div><div class="mac-socle"></div></div>`;
 }
-export function iphone(src, { alt = '', defile = false, prio = false, w = 500, h = 1082 } = {}) {
-  return `<div class="iphone"><div class="corps">${BOUTONS_IPHONE}<div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue"><img class="${defile ? 'defile' : 'fixe'}" src="${src}" alt="${attr(alt)}" width="${w}" height="${h}" ${prio ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div></div></div></div>`;
+export function iphone(src, { alt = '', defile = false, prio = false, w = 500, h = 1082, jeu = '' } = {}) {
+  return `<div class="iphone"><div class="corps">${BOUTONS_IPHONE}<div class="iphone-ecran"><span class="iphone-ilot"></span><div class="vue"><img class="${defile ? 'defile' : 'fixe'}" src="${src}"${jeu} alt="${attr(alt)}" width="${w}" height="${h}" ${prio ? (jeu ? '' : 'fetchpriority="high" ') : 'loading="lazy" '}decoding="async"></div></div></div></div>`;
 }
 export const composants = {
   // Un site dans un MacBook et un iPhone. demo="barbier" prend les longues captures qui défilent.
   APPAREILS({ d, m, demo, alt = '', prio }) {
     const opts = { alt, prio: prio === 'oui' };
     if (demo) {
-      return `<div class="duo"${alt ? '' : ' aria-hidden="true"'}>${mac(`/assets/img/vitrine/long-${demo}-d.webp`, { ...opts, defile: true, w: 960, h: 3600 })}${iphone(`/assets/img/vitrine/long-${demo}-m.webp`, { ...opts, alt: '', defile: true, w: 520, h: 4200 })}</div>`;
+      // Petites versions pour téléphone. Pas de priorité haute : le titre doit s'afficher avant ces images.
+      const jeu = (l, petit, grand, sizes) => ` srcset="/assets/img/vitrine/long-${demo}-${l}-${petit}.webp ${petit}w, /assets/img/vitrine/long-${demo}-${l}.webp ${grand}w" sizes="${sizes}"`;
+      return `<div class="duo"${alt ? '' : ' aria-hidden="true"'}>${mac(`/assets/img/vitrine/long-${demo}-d.webp`, { ...opts, defile: true, w: 960, h: 3600, jeu: jeu('d', 720, 960, '(max-width: 700px) 92vw, 756px') })}${iphone(`/assets/img/vitrine/long-${demo}-m.webp`, { ...opts, alt: '', defile: true, w: 520, h: 4200, jeu: jeu('m', 320, 520, '(max-width: 700px) 26vw, 176px') })}</div>`;
     }
     return `<div class="duo"${alt ? '' : ' aria-hidden="true"'}>${mac(d, opts)}${iphone(m, { ...opts, alt: '' })}</div>`;
   },
