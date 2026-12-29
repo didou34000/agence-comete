@@ -8,7 +8,7 @@ Ordre revu le 25/12/2026 (analyse SEO). Les sujets « site internet pour paysagi
 - [x] Nom de domaine : pourquoi il doit être à votre nom, et comment le vérifier (23/12/2026)
 - [x] Mon site est vieux : refaire ou rafraîchir ? (25/12/2026, article « Refonte de site internet »)
 - [x] Comment répondre aux avis Google, bons et mauvais (27/12/2026)
-- [ ] Location de site sur 4 ans : comment lire le contrat avant de signer
+- [x] Location de site sur 4 ans : comment lire le contrat avant de signer (29/12/2026)
 - [ ] Créer son site gratuitement : ce qu'on paie quand même (sans redire la page tarifs, la lier)
 - [ ] Qui peut créer mon site : moi-même, un indépendant ou une agence ?
 - [ ] Hébergement et nom de domaine : ce qu'on paie chaque année (sans redire l'article nom de domaine, le lier)
