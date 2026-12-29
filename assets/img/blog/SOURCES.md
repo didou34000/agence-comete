@@ -11,5 +11,6 @@ Trouvées via Openverse (api.openverse.org), licence relue sur la page d'origine
 | `pages-site-vitrine.webp` | https://www.rawpixel.com/image/5926264/photo-image-background-public-domain-person | Rawpixel | CC0 (logo de l'écran effacé) |
 | `nom-de-domaine-a-votre-nom.webp` | https://www.rawpixel.com/image/5923224/keys-table-free-public-domain-cc0-image | Rawpixel | CC0 |
 | `repondre-avis-google.webp` | https://stocksnap.io/photo/business-establishments-3QX7WQCK52 | Rob Bye | CC0 |
+| `location-site-internet-contrat.webp` | https://www.rawpixel.com/image/5903963/photo-image-background-public-domain-hand | Rawpixel | CC0 |
 
 Chaque image a sa vignette `-480.webp` pour la liste du blog.

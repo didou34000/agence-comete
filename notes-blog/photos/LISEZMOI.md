@@ -8,7 +8,6 @@ Toutes en CC0, format et poids déjà bons. Crédit à écrire : « <auteur> (do
 
 | Nom | Sujet | imageAlt | Auteur | creditUrl |
 |---|---|---|---|---|
-| `contrat` | Location de site sur 4 ans | Main qui signe un contrat au stylo plume | Rawpixel | https://www.rawpixel.com/image/5903963/photo-image-background-public-domain-hand |
 | `photos-telephone` | Quelles photos mettre sur le site d'un artisan | Main tenant un téléphone en train de prendre une photo | Rawpixel | https://www.rawpixel.com/image/5957467/free-public-domain-cc0-photo |
 | `paysagiste` | Site pour paysagiste | Outils de jardinage et gants posés sur du bois | Rawpixel | https://www.rawpixel.com/image/5915645/image-public-domain-wood-free |
 | `beaute` | Site pour institut de beauté | Serviettes, galets et orchidées dans un espace de soin | Healthy Living | https://stocksnap.io/photo/spa-wellness-PL9R5H2KKH |
